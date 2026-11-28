@@ -1,0 +1,132 @@
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { JwtService } from '@nestjs/jwt';
+import { moduleOfPermission, type AppModuleKey, type PermissionKey } from '@670biz/shared';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { AccessService } from './access.service.js';
+import { clientIp, type AppRequest, type AuthContext } from './auth-context.js';
+import { CryptoService } from './crypto.service.js';
+import { IS_PUBLIC, MODULE_KEY, NO_TENANT, PERMISSIONS_KEY } from './decorators.js';
+import { forbidden, unauthorized } from './errors.js';
+
+/**
+ * Guard 1 of 3 (global): WHO is calling.
+ * Accepts `Authorization: Bearer <access JWT>` or `x-api-key: <key>`.
+ */
+@Injectable()
+export class JwtAuthGuard implements CanActivate {
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly jwt: JwtService,
+    private readonly prisma: PrismaService,
+    private readonly crypto: CryptoService,
+  ) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, [context.getHandler(), context.getClass()])) return true;
+    const req = context.switchToHttp().getRequest<AppRequest>();
+
+    const apiKey = req.headers['x-api-key'];
+    if (typeof apiKey === 'string' && apiKey) {
+      const row = await this.prisma.apiKey.findUnique({ where: { keyHash: this.crypto.sha256(apiKey) } });
+      if (!row || row.revokedAt || (row.expiresAt && row.expiresAt < new Date())) throw unauthorized('INVALID_API_KEY', 'Invalid or revoked API key');
+      // Fire-and-forget usage stamp; never block the request on it.
+      void this.prisma.apiKey.update({ where: { id: row.id }, data: { lastUsedAt: new Date() } }).catch(() => undefined);
+      req.identity = { apiKeyId: row.id, orgId: row.organizationId, scopes: row.scopes };
+      return true;
+    }
+
+    const header = req.headers.authorization;
+    if (!header?.startsWith('Bearer ')) throw unauthorized();
+    try {
+      const payload = await this.jwt.verifyAsync<{ sub: string; org: string | null; typ?: string }>(header.slice(7));
+      if (payload.typ !== 'access') throw new Error('wrong token type');
+      req.identity = { userId: payload.sub, orgId: payload.org };
+      return true;
+    } catch {
+      throw unauthorized('INVALID_TOKEN', 'Access token is invalid or expired');
+    }
+  }
+}
+
+/**
+ * Guard 2 of 3 (global): WHICH TENANT, and is the caller an active member of it?
+ * Builds `req.ctx` (permissions come from the role + per-member overrides).
+ */
+@Injectable()
+export class OrganizationGuard implements CanActivate {
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly access: AccessService,
+    private readonly prisma: PrismaService,
+  ) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const targets = [context.getHandler(), context.getClass()];
+    if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, targets)) return true;
+    if (this.reflector.getAllAndOverride<boolean>(NO_TENANT, targets)) return true;
+
+    const req = context.switchToHttp().getRequest<AppRequest>();
+    const id = req.identity;
+    if (!id) throw unauthorized();
+    if (!id.orgId) throw forbidden('NO_ORGANIZATION', 'This account is not a member of any organization');
+
+    const org = await this.access.organization(id.orgId);
+    if (!org) throw forbidden('ORGANIZATION_NOT_FOUND', 'Organization not found');
+    if (org.status !== 'ACTIVE') throw forbidden('ORGANIZATION_SUSPENDED', 'This organization is suspended');
+
+    let ctx: AuthContext;
+    if (id.userId) {
+      const m = await this.access.membership(id.userId, id.orgId);
+      if (!m) throw forbidden('NOT_A_MEMBER', 'You are not an active member of this organization');
+      ctx = { userId: id.userId, orgId: id.orgId, membershipId: m.membershipId, roleKey: m.roleKey, permissions: m.permissions, modules: org.modules, isPlatformOrg: org.isPlatformOwner };
+      if (m.roleKey === 'CLIENT') {
+        // Row-level scope: a CLIENT only ever sees the contacts linked to their login.
+        const links = await this.prisma.portalAccess.findMany({ where: { userId: id.userId, organizationId: id.orgId }, select: { contactId: true } });
+        ctx.contactIds = links.map((l) => l.contactId);
+      }
+    } else {
+      // API key: permissions are the key's scopes (a subset chosen at creation).
+      ctx = { apiKeyId: id.apiKeyId, orgId: id.orgId, roleKey: 'API_KEY', permissions: new Set(id.scopes ?? []), modules: org.modules, isPlatformOrg: org.isPlatformOwner };
+    }
+    ctx.ip = clientIp(req);
+    ctx.userAgent = req.headers['user-agent'];
+    req.ctx = ctx;
+    return true;
+  }
+}
+
+/**
+ * Guard 3 of 3 (global): MAY THEY DO THIS? Checks every `@RequirePermission` key
+ * and that the permission's module is switched on for the organization.
+ */
+@Injectable()
+export class PermissionsGuard implements CanActivate {
+  constructor(private readonly reflector: Reflector) {}
+
+  canActivate(context: ExecutionContext): boolean {
+    const targets = [context.getHandler(), context.getClass()];
+    if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, targets)) return true;
+    const required = this.reflector.getAllAndOverride<PermissionKey[] | undefined>(PERMISSIONS_KEY, targets);
+    const req = context.switchToHttp().getRequest<AppRequest>();
+
+    if (!required?.length) {
+      // Authenticated, tenant-scoped route with no explicit permission: allowed only if opted out of tenancy.
+      if (this.reflector.getAllAndOverride<boolean>(NO_TENANT, targets)) return true;
+      throw forbidden('PERMISSION_NOT_DECLARED', 'Route has no permission requirement (deny by default)');
+    }
+    const ctx = req.ctx;
+    if (!ctx) throw unauthorized();
+
+    const missing = required.filter((p) => !ctx.permissions.has(p));
+    if (missing.length) throw forbidden('MISSING_PERMISSION', `Missing permission: ${missing.join(', ')}`);
+
+    const override = this.reflector.getAllAndOverride<AppModuleKey | undefined>(MODULE_KEY, targets);
+    for (const p of required) {
+      const mod = override ?? moduleOfPermission(p);
+      if (mod !== 'CORE' && !ctx.modules.has(mod)) throw forbidden('MODULE_DISABLED', `The ${mod} module is disabled for this organization`);
+    }
+    return true;
+  }
+}
+
