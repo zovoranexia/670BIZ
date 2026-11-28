@@ -27,6 +27,38 @@ const OPEN_TICKET = ['OPEN', 'PENDING', 'IN_PROGRESS', 'ON_HOLD'] as const;
 const OPEN_BALANCE = ['SENT', 'VIEWED', 'PARTIALLY_PAID', 'OVERDUE'] as const;
 const supplierOnly = (k: Kind) => k.isSupplier && !k.isCustomer;
 
+export interface ContactFilters {
+  q?: string;
+  isCustomer?: boolean;
+  isSupplier?: boolean;
+  status?: string;
+  groupId?: string;
+  tag?: string;
+  ownerId?: string;
+  type?: 'PERSON' | 'COMPANY';
+  marketingOptOut?: boolean;
+}
+
+/** The WHERE shared by the list and the CSV export (same visibility rules: supplier-only rows need supplier:read). */
+export function contactListWhere(ctx: AuthContext, q: ContactFilters, scope: ContactScope): Prisma.ContactWhereInput {
+  const and: Prisma.ContactWhereInput[] = [{ deletedAt: null }];
+  if (scope === 'supplier') and.push({ isSupplier: true });
+  if (scope === 'contact' && !can(ctx, 'supplier:read')) and.push({ NOT: { isSupplier: true, isCustomer: false } });
+  if (q.isCustomer !== undefined) and.push({ isCustomer: q.isCustomer });
+  if (q.isSupplier !== undefined) and.push({ isSupplier: q.isSupplier });
+  if (q.status) and.push({ status: q.status as never });
+  if (q.groupId) and.push({ customerGroupId: q.groupId });
+  if (q.tag) and.push({ tags: { has: q.tag } });
+  if (q.ownerId) and.push({ ownerId: q.ownerId });
+  if (q.type) and.push({ type: q.type });
+  if (q.marketingOptOut !== undefined) and.push({ marketingOptOut: q.marketingOptOut });
+  if (q.q) {
+    const contains = { contains: q.q, mode: 'insensitive' as const };
+    and.push({ OR: [{ name: contains }, { email: contains }, { code: contains }, { phone: contains }, { mobile: contains }] });
+  }
+  return { AND: and };
+}
+
 @Injectable()
 export class ContactsService {
   private readonly logger = new Logger('Contacts');
@@ -61,20 +93,9 @@ export class ContactsService {
   }
 
   // ------------------------------------------------------------------ list / get
-  async list(ctx: AuthContext, q: PageQuery & { isCustomer?: boolean; isSupplier?: boolean; status?: string; groupId?: string }, scope: ContactScope) {
+  async list(ctx: AuthContext, q: PageQuery & ContactFilters, scope: ContactScope) {
     const db = this.prisma.tenant(ctx.orgId);
-    const and: Prisma.ContactWhereInput[] = [{ deletedAt: null }];
-    if (scope === 'supplier') and.push({ isSupplier: true });
-    if (scope === 'contact' && !can(ctx, 'supplier:read')) and.push({ NOT: { isSupplier: true, isCustomer: false } }); // hide supplier-only rows
-    if (q.isCustomer !== undefined) and.push({ isCustomer: q.isCustomer });
-    if (q.isSupplier !== undefined) and.push({ isSupplier: q.isSupplier });
-    if (q.status) and.push({ status: q.status as never });
-    if (q.groupId) and.push({ customerGroupId: q.groupId });
-    if (q.q) {
-      const contains = { contains: q.q, mode: 'insensitive' as const };
-      and.push({ OR: [{ name: contains }, { email: contains }, { code: contains }, { phone: contains }, { mobile: contains }] });
-    }
-    const where = { AND: and };
+    const where = contactListWhere(ctx, q, scope);
     const [items, total] = await Promise.all([
       db.contact.findMany({ where, orderBy: [{ name: 'asc' }, { id: 'asc' }], include: { customerGroup: { select: { id: true, name: true } } }, ...skipTake(q) }),
       db.contact.count({ where }),

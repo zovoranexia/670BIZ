@@ -1,0 +1,809 @@
+{
+  "shared": {
+    "noAccessTitle": "Apenas para a equipa da plataforma",
+    "noAccess": "Esta área só está disponível para a equipa da plataforma 670Biz. A sua organização ou função não a inclui.",
+    "copied": "Copiado para a área de transferência",
+    "yes": "Sim",
+    "no": "Não",
+    "optional": "opcional",
+    "customer": "Cliente",
+    "email": "Email",
+    "model": {
+      "PERPETUAL_LICENSE": "Licença perpétua",
+      "MANAGED_HYBRID": "Híbrido gerido"
+    },
+    "interval": {
+      "MONTHLY": "Mensal",
+      "ANNUAL": "Anual"
+    },
+    "env": {
+      "PRODUCTION": "Produção",
+      "STAGING": "Pré-produção",
+      "DEVELOPMENT": "Desenvolvimento"
+    },
+    "hostingStatus": {
+      "PROVISIONING": "Em provisionamento",
+      "ACTIVE": "Ativo",
+      "PAST_DUE": "Em atraso",
+      "SUSPENDED": "Suspenso",
+      "CANCELLED": "Cancelado"
+    }
+  },
+  "quotes": {
+    "title": "Pedidos de orçamento",
+    "subtitle": "Potenciais clientes que pediram um orçamento através do estimador. Faça avançar cada pedido no funil.",
+    "caption": "Pedidos de orçamento B2B",
+    "searchPlaceholder": "Pesquisar número, empresa, contacto ou email...",
+    "empty": "Ainda não há pedidos de orçamento",
+    "emptyBody": "Os pedidos do estimador público aparecerão aqui.",
+    "noPlan": "Nenhum plano selecionado",
+    "unassigned": "Sem responsável",
+    "perInterval": " ({interval})",
+    "interval": {
+      "MONTHLY": "mensal",
+      "ANNUAL": "anual"
+    },
+    "status": {
+      "NEW": "Novo",
+      "CONTACTED": "Contactado",
+      "QUOTED": "Orçamentado",
+      "NEGOTIATING": "Em negociação",
+      "WON": "Ganho",
+      "LOST": "Perdido",
+      "SPAM": "Spam"
+    },
+    "view": {
+      "label": "Modo de visualização",
+      "board": "Quadro",
+      "table": "Tabela"
+    },
+    "filters": {
+      "status": "Estado",
+      "allStatuses": "Todos os estados",
+      "assignee": "Responsável",
+      "allAssignees": "Todos os responsáveis"
+    },
+    "columns": {
+      "number": "Número",
+      "company": "Empresa",
+      "plan": "Plano",
+      "estimate": "Estimativa",
+      "status": "Estado",
+      "assignee": "Responsável",
+      "created": "Recebido"
+    },
+    "board": {
+      "moved": "{number} movido para {status}",
+      "limited": "A mostrar os {shown} pedidos mais recentes de {total}. Use a vista de tabela para ver todos.",
+      "dropHere": "Largue um pedido aqui",
+      "noCards": "Sem pedidos",
+      "moveTo": "Mover {number} para",
+      "hint": "Arraste um cartão para outra coluna, ou use o seletor de cada cartão para alterar o estado com o teclado."
+    },
+    "toast": {
+      "updated": "Pedido de orçamento atualizado"
+    },
+    "detail": {
+      "title": "Pedido de orçamento",
+      "back": "Voltar aos pedidos de orçamento",
+      "received": "Recebido em {date}",
+      "request": "Pedido",
+      "company": "Empresa",
+      "contactName": "Pessoa de contacto",
+      "email": "Email",
+      "phone": "Telefone",
+      "country": "País",
+      "industry": "Setor",
+      "employees": "Colaboradores",
+      "users": "Utilizadores previstos",
+      "plan": "Plano",
+      "interval": "Periodicidade de faturação",
+      "locale": "Idioma",
+      "modules": "Módulos de interesse",
+      "addons": "Extras",
+      "needs": {
+        "dataMigration": "Migração de dados",
+        "gatewayIntegration": "Integração de gateway de pagamento",
+        "training": "Formação da equipa"
+      },
+      "message": "Mensagem do potencial cliente",
+      "estimate": {
+        "title": "Estimativa apresentada ao potencial cliente",
+        "setup": "Total pontual",
+        "hosting": "Total recorrente ({interval})",
+        "firstYear": "Total do primeiro ano",
+        "caption": "Detalhe da estimativa",
+        "item": "Item",
+        "kind": "Tipo",
+        "qty": "Qtd.",
+        "amount": "Valor",
+        "recurring": "recorrente",
+        "kinds": {
+          "setup": "Configuração",
+          "addon": "Extra",
+          "hosting": "Alojamento",
+          "users": "Utilizadores",
+          "license": "Licença",
+          "renewal": "Renovação"
+        }
+      },
+      "utm": "Rastreio de campanha",
+      "pipeline": "Funil",
+      "statusLabel": "Estado",
+      "assignedTo": "Atribuído a",
+      "convert": {
+        "title": "Converter em encomenda",
+        "done": "Este pedido foi convertido numa encomenda.",
+        "openOrder": "Abrir a encomenda",
+        "body": "As encomendas são criadas quando o cliente conclui a compra. Quando este pedido for acordado, marque-o como ganho e acompanhe a encomenda resultante na lista de encomendas.",
+        "markWon": "Marcar como ganho",
+        "goOrders": "Ir para as encomendas"
+      },
+      "linkedContact": "Cliente associado"
+    }
+  },
+  "orders": {
+    "title": "Encomendas",
+    "subtitle": "Encomendas de licenças e alojamento feitas através do checkout.",
+    "caption": "Encomendas de licenças e alojamento",
+    "searchPlaceholder": "Pesquisar número, cliente ou email...",
+    "empty": "Ainda não há encomendas",
+    "columns": {
+      "number": "Encomenda",
+      "customer": "Cliente",
+      "plan": "Plano",
+      "status": "Estado",
+      "total": "Total",
+      "invoice": "Fatura",
+      "created": "Feita em"
+    },
+    "status": {
+      "PENDING_PAYMENT": "A aguardar pagamento",
+      "PAID": "Paga",
+      "PROVISIONING": "Em provisionamento",
+      "ACTIVE": "Ativa",
+      "CANCELLED": "Cancelada",
+      "REFUNDED": "Reembolsada",
+      "FAILED": "Falhou"
+    },
+    "kind": {
+      "NEW": "Nova",
+      "RENEWAL": "Renovação",
+      "UPGRADE": "Upgrade",
+      "ADDON": "Extra"
+    },
+    "invoiceStatus": {
+      "DRAFT": "Rascunho",
+      "SENT": "Enviada",
+      "VIEWED": "Vista",
+      "PARTIALLY_PAID": "Parcialmente paga",
+      "PAID": "Paga",
+      "OVERDUE": "Em atraso",
+      "VOID": "Anulada"
+    },
+    "licenseStatus": {
+      "PENDING": "Pendente",
+      "ACTIVE": "Ativa",
+      "SUSPENDED": "Suspensa",
+      "EXPIRED": "Expirada",
+      "REVOKED": "Revogada"
+    },
+    "filters": {
+      "status": "Estado",
+      "allStatuses": "Todos os estados",
+      "kind": "Tipo de encomenda",
+      "allKinds": "Todos os tipos"
+    },
+    "result": {
+      "provisioned": "A encomenda foi provisionada.",
+      "already_provisioned": "Esta encomenda já estava provisionada. Nada foi alterado.",
+      "skipped": "A encomenda está cancelada ou reembolsada, por isso não foi provisionada."
+    },
+    "actions": {
+      "issueLicense": "Emitir licença",
+      "provision": "Provisionar encomenda",
+      "issueBody": "Cria a chave de licença desta encomenda. Pode repetir sem risco: uma encomenda nunca é provisionada duas vezes.",
+      "provisionBody": "Executa o provisionamento desta encomenda (licença, renovação ou configuração de alojamento). Pode repetir sem risco: uma encomenda nunca é provisionada duas vezes.",
+      "notPaidWarning": "A fatura desta encomenda não está paga. Ative a opção abaixo para provisionar mesmo assim, por exemplo numa licença oferecida.",
+      "force": "Provisionar mesmo com a fatura por pagar",
+      "forceHint": "Use apenas em encomendas oferecidas ou liquidadas manualmente. A ação fica registada no registo de atividade.",
+      "reason": "Motivo"
+    },
+    "detail": {
+      "title": "Encomenda",
+      "back": "Voltar às encomendas",
+      "heading": "Encomenda {number}",
+      "lines": "Linhas da encomenda",
+      "linesCaption": "Linhas desta encomenda",
+      "description": "Descrição",
+      "qty": "Qtd.",
+      "unit": "Preço unitário",
+      "lineTotal": "Total",
+      "subtotal": "Subtotal",
+      "discount": "Desconto",
+      "tax": "Imposto",
+      "total": "Total",
+      "deliverables": "Entregue",
+      "licenses": "Licenças",
+      "noLicense": "Ainda não foi emitida nenhuma licença",
+      "updatesUntil": "Atualizações até {date}",
+      "hosting": "Subscrições de alojamento",
+      "noHosting": "Sem subscrição de alojamento",
+      "project": "Projeto de implementação",
+      "customer": "Cliente",
+      "plan": "Plano",
+      "kind": "Tipo de encomenda",
+      "interval": "Periodicidade de faturação",
+      "checkout": {
+        "title": "Dados do checkout",
+        "company": "Empresa",
+        "contactName": "Pessoa de contacto",
+        "phone": "Telefone",
+        "country": "País",
+        "taxId": "NIF",
+        "domain": "Domínio",
+        "paymentMethod": "Método de pagamento previsto",
+        "users": "Utilizadores",
+        "notes": "Notas do cliente"
+      },
+      "invoice": {
+        "title": "Pagamento",
+        "balance": "Saldo em dívida",
+        "payNote": "O pagamento é registado na fatura associada. Quando a fatura for paga, a encomenda é provisionada automaticamente.",
+        "open": "Abrir fatura",
+        "none": "Esta encomenda não tem fatura."
+      },
+      "timeline": {
+        "title": "Cronologia",
+        "created": "Encomenda feita",
+        "paid": "Paga",
+        "provisioned": "Provisionada"
+      }
+    }
+  },
+  "licenses": {
+    "title": "Licenças",
+    "subtitle": "Chaves de licença emitidas, os seus limites e os domínios a que estão associadas.",
+    "caption": "Licenças emitidas",
+    "searchPlaceholder": "Pesquisar chave, cliente ou email...",
+    "empty": "Ainda não foram emitidas licenças",
+    "columns": {
+      "key": "Chave de licença",
+      "customer": "Cliente",
+      "plan": "Plano",
+      "status": "Estado",
+      "installations": "Instalações",
+      "updatesUntil": "Atualizações até",
+      "lastCheckIn": "Última verificação"
+    },
+    "status": {
+      "PENDING": "Pendente",
+      "ACTIVE": "Ativa",
+      "SUSPENDED": "Suspensa",
+      "EXPIRED": "Expirada",
+      "REVOKED": "Revogada"
+    },
+    "filters": {
+      "status": "Estado",
+      "allStatuses": "Todos os estados"
+    },
+    "actions": {
+      "revoke": "Revogar",
+      "suspend": "Suspender",
+      "reactivate": "Reativar",
+      "revokeBody": "A revogação é definitiva: a chave deixa de funcionar e não pode ser reativada.",
+      "suspendBody": "Uma licença suspensa deixa de ser validada até ser reativada.",
+      "reactivateBody": "A licença voltará a ser validada.",
+      "revokeWarning": "Esta ação não pode ser anulada. As instalações do cliente deixarão de ser validadas.",
+      "reason": "Motivo",
+      "reasonHint": "Introduza pelo menos 3 caracteres."
+    },
+    "detail": {
+      "title": "Licença",
+      "back": "Voltar às licenças",
+      "heading": "Licença {plan}",
+      "key": {
+        "title": "Chave de licença",
+        "show": "Mostrar chave",
+        "hide": "Ocultar chave",
+        "copy": "Copiar chave"
+      },
+      "limits": {
+        "title": "Limites e direitos",
+        "maxInstallations": "Instalações de produção",
+        "productionUsed": "em uso",
+        "maxUsers": "Máximo de utilizadores",
+        "unlimited": "Ilimitado",
+        "whiteLabel": "Marca branca",
+        "updatesUntil": "Atualizações até",
+        "supportUntil": "Suporte até",
+        "downloads": "Transferências de versões",
+        "notes": "Notas internas"
+      },
+      "overview": "Resumo",
+      "plan": "Plano",
+      "order": "Encomenda de origem",
+      "issuedAt": "Emitida em",
+      "lastCheckIn": "Última verificação",
+      "never": "Nunca",
+      "revokedAt": "Revogada em",
+      "reason": "Motivo"
+    },
+    "edit": {
+      "title": "Editar licença",
+      "description": "Altere os limites e as datas de direitos. A chave em si nunca muda.",
+      "maxHint": "Há {used} instalação(ões) de produção ativa(s). O limite não pode ser inferior.",
+      "usersHint": "Deixe em branco para utilizadores ilimitados."
+    },
+    "activations": {
+      "title": "Ativações e associações de domínio",
+      "none": "Ainda não há domínios associados a esta licença.",
+      "caption": "Domínios associados a esta licença",
+      "domain": "Domínio",
+      "environment": "Ambiente",
+      "status": "Estado",
+      "version": "Versão",
+      "activated": "Ativado em",
+      "lastCheckIn": "Última verificação",
+      "actions": "Ações",
+      "deactivate": "Desativar",
+      "deactivated": "Domínio desativado",
+      "confirmTitle": "Desativar este domínio?",
+      "confirmBody": "{domain} deixará de ser validado e o lugar de instalação fica livre. O cliente pode ativá-lo novamente mais tarde.",
+      "state": {
+        "ACTIVE": "Ativo",
+        "DEACTIVATED": "Desativado"
+      }
+    }
+  },
+  "releases": {
+    "title": "Versões",
+    "subtitle": "Arquivos versionados do produto que os clientes com atualizações ativas podem descarregar.",
+    "new": "Nova versão",
+    "searchPlaceholder": "Pesquisar versão ou título",
+    "empty": {
+      "title": "Ainda não há versões",
+      "body": "Crie uma versão, anexe os ficheiros e publique-a."
+    },
+    "filters": {
+      "label": "Filtrar por estado",
+      "all": "Todas as versões",
+      "published": "Publicadas",
+      "draft": "Rascunhos"
+    },
+    "columns": {
+      "version": "Versão",
+      "title": "Título",
+      "channel": "Canal",
+      "status": "Estado",
+      "publishedAt": "Publicada",
+      "artifacts": "Ficheiros",
+      "downloads": "Descargas"
+    },
+    "channel": {
+      "STABLE": "Estável",
+      "BETA": "Beta"
+    },
+    "status": {
+      "PUBLISHED": "Publicada",
+      "DRAFT": "Rascunho"
+    },
+    "artifactKind": {
+      "SOURCE_ARCHIVE": "Arquivo do código-fonte",
+      "DOCKER_BUNDLE": "Pacote Docker",
+      "MIGRATION_SCRIPTS": "Scripts de migração",
+      "DOCUMENTATION": "Documentação"
+    },
+    "form": {
+      "createTitle": "Nova versão",
+      "editTitle": "Editar versão {version}",
+      "version": "Versão",
+      "versionHint": "Versão semântica, por exemplo 1.4.0. Não pode ser alterada depois.",
+      "versionLocked": "A versão não pode ser alterada após a criação.",
+      "channel": "Canal",
+      "title": "Título",
+      "optional": "opcional",
+      "notes": "Notas da versão",
+      "notesHint": "Texto simples ou Markdown. Apresentado aos clientes junto da descarga.",
+      "requirements": "Requisitos",
+      "requirementsHint": "Versões mínimas de execução, por exemplo node >=22.",
+      "reqKey": "Nome",
+      "reqValue": "Versão ou valor",
+      "addRequirement": "Adicionar requisito",
+      "removeRequirement": "Remover requisito {n}",
+      "errors": {
+        "version": "Utilize versionamento semântico, por exemplo 1.4.0",
+        "titleLong": "No máximo 200 caracteres",
+        "notesLong": "No máximo 50 000 caracteres",
+        "reqKey": "Indique um nome com até 60 caracteres",
+        "reqValue": "No máximo 120 caracteres"
+      }
+    },
+    "artifactForm": {
+      "title": "Adicionar ficheiro",
+      "description": "Registe um ficheiro que pertence a esta versão.",
+      "note": "Isto regista apenas uma referência. Não há carregamento aqui: o ficheiro tem de existir já no armazenamento de versões, no caminho indicado abaixo; caso contrário, os clientes não o conseguem descarregar.",
+      "kind": "Tipo de ficheiro",
+      "filename": "Nome do ficheiro",
+      "storageKey": "Caminho de armazenamento",
+      "storageKeyHint": "Relativo à raiz do armazenamento de versões, sem barra inicial nem \"..\".",
+      "size": "Tamanho em bytes",
+      "sizeHint": "Tamanho exato do ficheiro guardado.",
+      "sha256": "Soma de verificação SHA-256",
+      "sha256Hint": "64 caracteres hexadecimais. Os clientes podem usá-la para verificar a descarga.",
+      "errors": {
+        "filename": "Indique um nome de ficheiro sem barras nem aspas (até 200 caracteres)",
+        "storageKey": "Utilize um caminho relativo sem \"..\", barras invertidas ou letra de unidade",
+        "size": "Indique o tamanho como um número inteiro de bytes",
+        "sha256": "Indique 64 caracteres hexadecimais"
+      }
+    },
+    "detail": {
+      "back": "Todas as versões",
+      "subtitle": "Detalhes da versão, notas e ficheiros para descarregar.",
+      "overview": "Resumo",
+      "created": "Criada",
+      "noNotes": "Sem notas da versão.",
+      "publish": "Publicar",
+      "publishTitle": "Publicar esta versão?",
+      "publishBody": "Os clientes cujo período de atualizações abranja hoje podem descarregá-la de imediato. A data de publicação determina quem tem direito.",
+      "unpublish": "Anular publicação",
+      "unpublishTitle": "Anular a publicação desta versão?",
+      "unpublishBody": "Deixa de estar disponível para descarga pelos clientes até a publicar novamente.",
+      "deleteTitle": "Eliminar a versão {version}?",
+      "deleteBody": "Só podem ser eliminadas versões que nunca foram publicadas nem descarregadas. Não é possível anular esta ação.",
+      "files": "Ficheiros",
+      "filesHint": "Metadados dos arquivos guardados. Os clientes descarregam os ficheiros no Client Hub.",
+      "addFile": "Adicionar ficheiro",
+      "noFiles": "Ainda não há ficheiros",
+      "noFilesBody": "Uma versão precisa de pelo menos um ficheiro antes de poder ser publicada.",
+      "cols": {
+        "kind": "Tipo",
+        "file": "Ficheiro",
+        "size": "Tamanho",
+        "sha256": "SHA-256"
+      },
+      "copySha": "Copiar soma de verificação",
+      "copied": "Copiado",
+      "removeFileTitle": "Remover este ficheiro?",
+      "removeFileBody": "{name} deixará de constar nesta versão. Os ficheiros já descarregados são mantidos para o registo de auditoria.",
+      "removeFileAria": "Remover {name}"
+    },
+    "toast": {
+      "created": "Versão criada",
+      "updated": "Versão atualizada",
+      "published": "Versão publicada",
+      "unpublished": "Publicação anulada",
+      "deleted": "Versão eliminada",
+      "artifactAdded": "Ficheiro adicionado",
+      "artifactRemoved": "Ficheiro removido"
+    },
+    "errors": {
+      "RELEASE_VERSION_TAKEN": "Já existe uma versão com este número.",
+      "RELEASE_EMPTY": "Adicione pelo menos um ficheiro antes de publicar.",
+      "RELEASE_IN_USE": "Versões publicadas ou descarregadas não podem ser eliminadas. Anule antes a publicação.",
+      "ARTIFACT_DOWNLOADED": "Este ficheiro já foi descarregado e é mantido para o registo de auditoria.",
+      "INVALID_STORAGE_PATH": "O caminho de armazenamento não é válido."
+    }
+  },
+  "hosting": {
+    "title": "Subscrições de alojamento",
+    "subtitle": "Clientes de alojamento gerido, respetivos servidores e cópias de segurança.",
+    "searchPlaceholder": "Pesquisar número, cliente ou domínio",
+    "empty": {
+      "title": "Sem subscrições de alojamento",
+      "body": "As subscrições são criadas quando uma encomenda de alojamento gerido é paga."
+    },
+    "filters": {
+      "label": "Filtrar por estado",
+      "all": "Todos os estados"
+    },
+    "columns": {
+      "number": "Número",
+      "customer": "Cliente",
+      "plan": "Plano",
+      "status": "Estado",
+      "interval": "Faturação",
+      "amount": "Valor",
+      "periodEnd": "Fim do período",
+      "instance": "Servidor"
+    },
+    "status": {
+      "PROVISIONING": "Em provisionamento",
+      "ACTIVE": "Ativa",
+      "PAST_DUE": "Em atraso",
+      "SUSPENDED": "Suspensa",
+      "CANCELLED": "Cancelada"
+    },
+    "instanceStatus": {
+      "PROVISIONING": "Em provisionamento",
+      "ONLINE": "Online",
+      "DEGRADED": "Degradado",
+      "OFFLINE": "Offline",
+      "MAINTENANCE": "Em manutenção",
+      "DECOMMISSIONED": "Desativado"
+    },
+    "backupStatus": {
+      "SUCCESS": "Concluída",
+      "FAILED": "Falhada"
+    },
+    "interval": {
+      "MONTHLY": "Mensal",
+      "ANNUAL": "Anual"
+    },
+    "cancelsAtEnd": "(cancela)",
+    "noInstance": "Sem servidor",
+    "actions": {
+      "suspend": "Suspender",
+      "resume": "Retomar",
+      "cancelSubscription": "Cancelar subscrição"
+    },
+    "confirm": {
+      "suspendTitle": "Suspender {number}?",
+      "suspendBody": "A subscrição fica marcada como suspensa. O serviço alojado do cliente pode ser desligado de acordo com a sua política de alojamento.",
+      "resumeTitle": "Retomar {number}?",
+      "resumeBody": "A subscrição volta a ficar ativa.",
+      "cancelTitle": "Cancelar {number}?",
+      "cancelBody": "A subscrição é cancelada e a respetiva fatura recorrente termina. Não é possível anular esta ação."
+    },
+    "form": {
+      "subscriptionTitle": "Editar {number}",
+      "status": "Estado",
+      "slaTier": "Nível de serviço",
+      "slaTierHint": "Por exemplo standard ou premium.",
+      "customDomain": "Domínio personalizado",
+      "optional": "opcional",
+      "cancelAtPeriodEnd": "Cancelar no fim do período",
+      "cancelAtPeriodEndHint": "A subscrição não é renovada após o período atual.",
+      "errors": {
+        "slaTier": "No máximo 40 caracteres",
+        "domain": "No máximo 253 caracteres"
+      }
+    },
+    "instanceForm": {
+      "createTitle": "Criar servidor",
+      "editTitle": "Editar servidor",
+      "description": "A instância monitorizada que serve esta subscrição.",
+      "name": "Nome do servidor",
+      "status": "Estado do servidor",
+      "domain": "Domínio",
+      "ip": "Endereço IP",
+      "region": "Região",
+      "provider": "Fornecedor",
+      "appVersion": "Versão da aplicação",
+      "lastHealthCheck": "Última verificação de estado",
+      "uptime": "Disponibilidade (30 dias)",
+      "percentHint": "Percentagens de 0 a 100, com até duas casas decimais.",
+      "cpu": "CPU",
+      "memory": "Memória",
+      "disk": "Utilização do disco",
+      "sslExpires": "Validade do certificado SSL",
+      "notes": "Notas",
+      "errors": {
+        "long": "Demasiado longo",
+        "percent": "Indique uma percentagem de 0 a 100 com até duas casas decimais",
+        "notes": "No máximo 2000 caracteres"
+      }
+    },
+    "backupForm": {
+      "title": "Registar cópia de segurança",
+      "description": "Registe uma cópia de segurança efetuada para este servidor.",
+      "status": "Resultado",
+      "takenAt": "Efetuada em",
+      "takenAtHint": "Deixe vazio para usar a hora atual.",
+      "size": "Tamanho em bytes",
+      "sizeHint": "Número inteiro de bytes.",
+      "storageKey": "Caminho de armazenamento",
+      "retentionUntil": "Manter até",
+      "error": "Mensagem de erro",
+      "errors": {
+        "size": "Indique o tamanho como um número inteiro de bytes",
+        "storageKey": "Utilize um caminho relativo sem \"..\", barras invertidas ou letra de unidade",
+        "error": "No máximo 500 caracteres"
+      }
+    },
+    "detail": {
+      "back": "Todas as subscrições de alojamento",
+      "subscription": "Subscrição",
+      "billing": "Mensalidade recorrente",
+      "period": "Período atual",
+      "renewal": "Renovação",
+      "endsAtPeriod": "Termina em {date}, sem renovação",
+      "renewsOn": "Renova em {date}",
+      "nextInvoice": "Próxima fatura",
+      "order": "Encomenda",
+      "cancelledAt": "Cancelada em",
+      "instance": "Servidor",
+      "editInstance": "Editar servidor",
+      "noInstance": "Ainda não há servidor",
+      "noInstanceBody": "Crie o registo do servidor para monitorizar o estado e as cópias de segurança. A subscrição fica ativa quando o servidor ficar online pela primeira vez.",
+      "createInstance": "Criar servidor",
+      "location": "Fornecedor / região / IP",
+      "lastBackup": "Última cópia com sucesso",
+      "backups": "Cópias de segurança",
+      "recordBackup": "Registar cópia",
+      "noBackups": "Sem cópias de segurança registadas",
+      "noBackupsBody": "As cópias que registar aqui aparecem nesta lista e no Client Hub do cliente.",
+      "cols": {
+        "takenAt": "Efetuada",
+        "size": "Tamanho",
+        "retention": "Manter até",
+        "note": "Nota"
+      }
+    },
+    "toast": {
+      "subscriptionUpdated": "Subscrição atualizada",
+      "suspended": "Subscrição suspensa",
+      "resumed": "Subscrição retomada",
+      "instanceCreated": "Servidor criado",
+      "instanceUpdated": "Servidor atualizado",
+      "backupRecorded": "Cópia de segurança registada"
+    },
+    "errors": {
+      "INSTANCE_EXISTS": "Esta subscrição já tem um servidor."
+    }
+  },
+  "pricing": {
+    "title": "Preços",
+    "subtitle": "Planos, preços e extras apresentados no site e usados no checkout.",
+    "tabs": {
+      "plans": "Planos",
+      "addons": "Extras"
+    },
+    "model": {
+      "PERPETUAL_LICENSE": "Licença perpétua",
+      "MANAGED_HYBRID": "Híbrido gerido"
+    },
+    "priceKind": {
+      "LICENSE_ONE_TIME": "Licença (pagamento único)",
+      "SETUP_FEE": "Taxa de configuração",
+      "HOSTING_MONTHLY": "Alojamento (mensal)",
+      "HOSTING_ANNUAL": "Alojamento (anual)",
+      "SUPPORT_RENEWAL_ANNUAL": "Renovação de suporte (anual)"
+    },
+    "addonKind": {
+      "ONE_TIME": "Pagamento único",
+      "RECURRING_MONTHLY": "Mensal",
+      "RECURRING_ANNUAL": "Anual"
+    },
+    "plans": {
+      "new": "Novo plano",
+      "empty": "Ainda não há planos",
+      "emptyBody": "Crie um plano e adicione os respetivos preços.",
+      "featured": "Em destaque",
+      "installations": "Instalações",
+      "users": "Utilizadores",
+      "unlimited": "Ilimitados",
+      "updates": "Atualizações incluídas",
+      "months": "{count, plural, one {# mês} other {# meses}}",
+      "support": "Suporte",
+      "sourceCode": "Código-fonte",
+      "whiteLabel": "Marca branca",
+      "prices": "Preços",
+      "noPrices": "Ainda sem preços",
+      "managePrices": "Preços",
+      "editAria": "Editar plano {name}",
+      "deleteAria": "Eliminar plano {name}",
+      "deleteTitle": "Eliminar o plano {name}?",
+      "deleteBody": "Planos com encomendas, licenças, subscrições ou pedidos de orçamento não podem ser eliminados; desative-os."
+    },
+    "addons": {
+      "new": "Novo extra",
+      "empty": "Ainda não há extras",
+      "emptyBody": "Os extras são opcionais que os clientes podem juntar a uma encomenda.",
+      "cols": {
+        "name": "Extra",
+        "kind": "Faturação",
+        "appliesTo": "Aplica-se a",
+        "price": "Preço",
+        "status": "Estado"
+      },
+      "editAria": "Editar extra {name}",
+      "deleteAria": "Eliminar extra {name}",
+      "deleteTitle": "Eliminar o extra {name}?",
+      "deleteBody": "Extras que constam de encomendas não podem ser eliminados; desative-os."
+    },
+    "planForm": {
+      "createTitle": "Novo plano",
+      "editTitle": "Editar plano {name}",
+      "optional": "opcional",
+      "key": "Chave",
+      "keyHint": "Letras minúsculas, algarismos e hífenes. Não pode ser alterada depois.",
+      "keyLocked": "A chave não pode ser alterada após a criação.",
+      "model": "Modelo",
+      "name": "Nome",
+      "tagline": "Slogan",
+      "description": "Descrição",
+      "features": "Funcionalidades",
+      "featuresHint": "Uma linha por funcionalidade, apresentada na tabela de preços.",
+      "featureN": "Funcionalidade {n}",
+      "addFeature": "Adicionar funcionalidade",
+      "maxInstallations": "Instalações em produção",
+      "blankMeansNone": "Deixe vazio se não se aplicar.",
+      "maxUsers": "Máximo de utilizadores",
+      "blankMeansUnlimited": "Deixe vazio para ilimitados.",
+      "updateMonths": "Meses de atualizações incluídos",
+      "supportLevel": "Nível de suporte",
+      "sortOrder": "Ordem",
+      "includesSourceCode": "Inclui código-fonte",
+      "whiteLabel": "Marca branca",
+      "isFeatured": "Em destaque",
+      "isFeaturedHint": "Realçado na página de preços.",
+      "isActive": "Ativo",
+      "isActiveHint": "Os planos inativos ficam ocultos no site e no checkout.",
+      "translations": "Traduções",
+      "translationsHint": "Nome, slogan e descrição opcionais por idioma. Os campos vazios usam o inglês.",
+      "lang": {
+        "pt": "Português",
+        "tet": "Tétum",
+        "id": "Indonésio"
+      },
+      "errors": {
+        "slug": "Utilize 2 a 59 letras minúsculas, algarismos ou hífenes, começando por letra ou algarismo",
+        "name": "Indique entre 2 e 120 caracteres",
+        "tagline": "No máximo 200 caracteres",
+        "description": "No máximo 2000 caracteres",
+        "feature": "No máximo 200 caracteres",
+        "integer": "Indique um número inteiro válido dentro do intervalo permitido",
+        "supportLevel": "No máximo 30 caracteres"
+      }
+    },
+    "priceForm": {
+      "title": "Preços de {name}",
+      "description": "Um preço por tipo e moeda. Guardar uma combinação existente altera o respetivo valor.",
+      "empty": "Ainda sem preços",
+      "emptyBody": "Adicione o primeiro preço abaixo.",
+      "kind": "Tipo de preço",
+      "currency": "Moeda",
+      "amount": "Valor",
+      "amountHint": "Algarismos com até 4 casas decimais, por exemplo 1500.00.",
+      "active": "Ativo",
+      "toggleAria": "Ativo: {kind} em {currency}",
+      "editAria": "Editar {kind} em {currency}",
+      "deleteAria": "Eliminar {kind} em {currency}",
+      "deleteTitle": "Eliminar este preço?",
+      "deleteBody": "{kind} em {currency} será removido. Preços usados em encomendas não podem ser eliminados; desative-os.",
+      "addHeading": "Adicionar ou atualizar um preço",
+      "editHeading": "Editar preço",
+      "addPrice": "Guardar preço",
+      "cancelEdit": "Cancelar edição",
+      "errors": {
+        "currency": "Indique um código de moeda de 3 letras",
+        "amount": "Indique um valor com até 4 casas decimais"
+      }
+    },
+    "addonForm": {
+      "createTitle": "Novo extra",
+      "editTitle": "Editar extra {name}",
+      "kind": "Faturação",
+      "appliesTo": "Aplica-se a",
+      "bothModels": "Ambos os modelos",
+      "unit": "Unidade",
+      "unitHint": "Por exemplo por instalação, por dia ou valor fixo.",
+      "isActiveHint": "Os extras inativos ficam ocultos no checkout.",
+      "errors": {
+        "slug": "Utilize 2 a 59 letras minúsculas, algarismos ou hífenes, começando por letra ou algarismo",
+        "name": "Indique entre 2 e 120 caracteres",
+        "description": "No máximo 1000 caracteres",
+        "unit": "No máximo 40 caracteres"
+      }
+    },
+    "toast": {
+      "planCreated": "Plano criado",
+      "planUpdated": "Plano atualizado",
+      "planDeleted": "Plano eliminado",
+      "priceSaved": "Preço guardado",
+      "priceDeleted": "Preço eliminado",
+      "addonCreated": "Extra criado",
+      "addonUpdated": "Extra atualizado",
+      "addonDeleted": "Extra eliminado"
+    },
+    "errors": {
+      "PLAN_KEY_TAKEN": "Já existe um plano com esta chave.",
+      "PLAN_IN_USE": "Este plano tem encomendas, licenças, subscrições ou pedidos de orçamento. Desative-o.",
+      "PRICE_IN_USE": "Este preço consta de encomendas. Desative-o.",
+      "ADDON_KEY_TAKEN": "Já existe um extra com esta chave.",
+      "ADDON_IN_USE": "Este extra consta de encomendas. Desative-o."
+    }
+  }
+}

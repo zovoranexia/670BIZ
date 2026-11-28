@@ -154,6 +154,7 @@ export class InvoicesService {
         contact: { select: { id: true, name: true, email: true, code: true } },
         payLinks: { where: { revokedAt: null }, orderBy: { createdAt: 'desc' }, take: 1, select: { token: true, viewCount: true, lastViewedAt: true } },
         allocations: { include: { payment: { select: { id: true, number: true, method: true, paymentDate: true, status: true } } } },
+        creditAllocations: { include: { creditNote: { select: { id: true, number: true } } }, orderBy: { appliedAt: 'desc' } },
       },
     });
     if (!inv) throw notFound('Invoice');
@@ -177,6 +178,52 @@ export class InvoicesService {
       db.invoice.count({ where }),
     ]);
     return paged(items, total, q);
+  }
+
+  /** Totals strip and tab counters for the invoice list (same customer/date filters as the list, status ignored). */
+  async stats(ctx: AuthContext, q: { contactId?: string; from?: string; to?: string }) {
+    const db = this.prisma.tenant(ctx.orgId);
+    const base: Prisma.InvoiceWhereInput = {
+      ...(q.contactId ? { contactId: q.contactId } : {}),
+      ...(ctx.contactIds ? { contactId: { in: [...ctx.contactIds] }, status: { not: 'DRAFT' as never } } : {}),
+      ...(q.from || q.to ? { issueDate: { ...(q.from ? { gte: toDate(q.from) } : {}), ...(q.to ? { lte: toDate(q.to) } : {}) } } : {}),
+    };
+    const open = ['SENT', 'VIEWED', 'PARTIALLY_PAID', 'OVERDUE'] as never[];
+    const [byStatus, overdue] = await Promise.all([
+      db.invoice.groupBy({ by: ['status'], where: base, _count: { _all: true }, _sum: { total: true, balanceDue: true } }),
+      db.invoice.aggregate({ where: { ...base, status: { in: open }, dueDate: { lt: toDate(todayStr()) }, balanceDue: { gt: 0 } }, _count: { _all: true }, _sum: { balanceDue: true } }),
+    ]);
+    const counts: Record<string, number> = {};
+    let outstanding = ZERO;
+    let paid = ZERO;
+    let draft = ZERO;
+    for (const r of byStatus) {
+      counts[r.status] = r._count._all;
+      if ((open as string[]).includes(r.status)) outstanding = outstanding.plus(r._sum.balanceDue ?? 0);
+      if (r.status === 'PAID') paid = paid.plus(r._sum.total ?? 0);
+      if (r.status === 'DRAFT') draft = draft.plus(r._sum.total ?? 0);
+    }
+    const all = Object.values(counts).reduce((a, b) => a + b, 0);
+    return { counts: { ALL: all, ...counts }, outstanding: outstanding.toFixed(4), overdue: D(overdue._sum.balanceDue ?? 0).toFixed(4), overdueCount: overdue._count._all, paid: paid.toFixed(4), draft: draft.toFixed(4) };
+  }
+
+  /** Audit trail + pay-link views + reminders for one invoice, newest first. */
+  async activity(ctx: AuthContext, id: string) {
+    const db = this.prisma.tenant(ctx.orgId);
+    const inv = await db.invoice.findUnique({ where: { id }, select: { id: true, createdAt: true, sentAt: true, firstViewedAt: true, paidAt: true, voidedAt: true, voidReason: true, remindersSent: true, lastReminderAt: true } });
+    if (!inv) throw notFound('Invoice');
+    const [logs, access] = await Promise.all([
+      db.activityLog.findMany({ where: { entityType: 'Invoice', entityId: id }, orderBy: { createdAt: 'desc' }, take: 100, select: { id: true, action: true, userId: true, createdAt: true } }),
+      db.invoiceAccessLog.findMany({ where: { invoiceId: id }, orderBy: { createdAt: 'desc' }, take: 50, select: { id: true, action: true, createdAt: true } }),
+    ]);
+    const userIds = [...new Set(logs.map((l) => l.userId).filter((x): x is string => !!x))];
+    const users = userIds.length ? await this.prisma.user.findMany({ where: { id: { in: userIds } }, select: { id: true, name: true } }) : [];
+    const name = new Map(users.map((u) => [u.id, u.name]));
+    const events = [
+      ...logs.map((l) => ({ id: `log:${l.id}`, kind: 'audit' as const, action: l.action, actor: l.userId ? name.get(l.userId) ?? null : null, at: l.createdAt })),
+      ...access.map((a) => ({ id: `access:${a.id}`, kind: 'access' as const, action: String(a.action), actor: null, at: a.createdAt })),
+    ].sort((x, y) => y.at.getTime() - x.at.getTime());
+    return { events, remindersSent: inv.remindersSent, lastReminderAt: inv.lastReminderAt, firstViewedAt: inv.firstViewedAt };
   }
 
   // ------------------------------------------------------------------ issue (post to ledger)

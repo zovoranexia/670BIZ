@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import type { z } from 'zod';
 import { asLedgerTx, LedgerService, type PostLine } from '../accounting/ledger.service.js';
 import type { AuthContext } from '../common/auth-context.js';
@@ -11,7 +12,7 @@ import { ENV, type Env } from '../config/env.js';
 import { MailService } from '../mail/mail.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { WebhookDispatcher } from '../webhooks/dispatcher.service.js';
-import type { applyCreditBody, creditNoteBody, quoteBody, quotePatch } from './invoice.schemas.js';
+import type { applyCreditBody, creditNoteBody, creditRefundBody, quoteBody, quotePatch } from './invoice.schemas.js';
 import { addDays, InvoicesService } from './invoices.service.js';
 
 @Injectable()
@@ -106,6 +107,18 @@ export class QuotesService {
     return { number: q.number, status: 'ACCEPTED' };
   }
 
+  /** Staff records the customer's answer (phone, e-mail, in person). The public link does the same by token. */
+  async respond(ctx: AuthContext, id: string, outcome: 'ACCEPTED' | 'DECLINED') {
+    const db = this.prisma.tenant(ctx.orgId);
+    const q = await db.quote.findUnique({ where: { id }, select: { id: true, number: true, status: true } });
+    if (!q) throw notFound('Quote');
+    if (!['SENT', 'VIEWED'].includes(q.status)) throw conflict('QUOTE_NOT_OPEN', `Only a sent quote can be ${outcome.toLowerCase()}; this one is ${q.status.toLowerCase()}`);
+    const claimed = await db.quote.updateMany({ where: { id, status: { in: ['SENT', 'VIEWED'] } }, data: outcome === 'ACCEPTED' ? { status: 'ACCEPTED', acceptedAt: new Date() } : { status: 'DECLINED', declinedAt: new Date() } as never });
+    if (claimed.count !== 1) throw conflict('QUOTE_NOT_OPEN', 'The quote status changed; reload and try again');
+    if (outcome === 'ACCEPTED') await this.webhooks.emit(ctx.orgId, 'quote.accepted', { quoteId: id, number: q.number }, `quote.accepted:${id}`);
+    return this.get(ctx, id);
+  }
+
   /** 1-click conversion: creates a DRAFT invoice from the quote lines and marks the quote CONVERTED. */
   async convert(ctx: AuthContext, id: string) {
     const db = this.prisma.tenant(ctx.orgId);
@@ -192,10 +205,56 @@ export class CreditNotesService {
     });
   }
 
-  async list(ctx: AuthContext, q: PageQuery) {
+  async list(ctx: AuthContext, q: PageQuery & { status?: string; contactId?: string; invoiceId?: string }) {
     const db = this.prisma.tenant(ctx.orgId);
-    const where = ctx.contactIds ? { contactId: { in: [...ctx.contactIds] }, status: { not: 'DRAFT' as never } } : {};
+    const where: Prisma.CreditNoteWhereInput = {
+      ...(q.status ? { status: q.status as never } : {}),
+      ...(q.contactId ? { contactId: q.contactId } : {}),
+      ...(q.invoiceId ? { invoiceId: q.invoiceId } : {}),
+      ...(ctx.contactIds ? { contactId: { in: [...ctx.contactIds] }, status: q.status && q.status !== 'DRAFT' ? (q.status as never) : { not: 'DRAFT' as never } } : {}),
+      ...(q.q ? { OR: [{ number: { contains: q.q, mode: 'insensitive' } }, { reason: { contains: q.q, mode: 'insensitive' } }, { contact: { name: { contains: q.q, mode: 'insensitive' } } }] } : {}),
+    };
     const [items, total] = await Promise.all([db.creditNote.findMany({ where, orderBy: { createdAt: 'desc' }, include: { contact: { select: { id: true, name: true } } }, ...skipTake(q) }), db.creditNote.count({ where })]);
     return paged(items, total, q);
+  }
+
+  async get(ctx: AuthContext, id: string) {
+    const db = this.prisma.tenant(ctx.orgId);
+    const cn = await db.creditNote.findUnique({
+      where: { id },
+      include: { lines: { orderBy: { position: 'asc' } }, contact: { select: { id: true, name: true, email: true } }, allocations: { include: { invoice: { select: { id: true, number: true } } }, orderBy: { appliedAt: 'desc' } } },
+    });
+    if (!cn || (ctx.contactIds && (!ctx.contactIds.includes(cn.contactId) || cn.status === 'DRAFT'))) throw notFound('Credit note');
+    const invoice = cn.invoiceId ? await db.invoice.findUnique({ where: { id: cn.invoiceId }, select: { id: true, number: true } }) : null;
+    const refunds = await db.payment.findMany({ where: { direction: 'OUTBOUND', reference: { startsWith: `CN:${cn.id}` } }, select: { id: true, number: true, amount: true, method: true, paymentDate: true, reference: true }, orderBy: { createdAt: 'desc' } });
+    return { ...cn, invoice, refunds };
+  }
+
+  /**
+   * Pays out the unapplied balance of an issued credit note (the customer's credit): the credit note already
+   * credited AR, so the refund posts Dr AR / Cr bank and shrinks the credit-note balance. Row-locked and bounded
+   * by the balance, so concurrent refunds can never pay out more than the credit.
+   */
+  async refund(ctx: AuthContext, id: string, dto: z.infer<typeof creditRefundBody>) {
+    const db = this.prisma.tenant(ctx.orgId);
+    const amount = D(dto.amount);
+    return db.$transaction(async (tx) => {
+      const rows = await tx.$queryRaw<{ id: string; status: string; balance: Dec; contactId: string; number: string }[]>`SELECT "id","status"::text AS status,"balance","contactId","number" FROM "CreditNote" WHERE "id" = ${id} AND "organizationId" = ${ctx.orgId} FOR UPDATE`;
+      const cn = rows[0];
+      if (!cn) throw notFound('Credit note');
+      if (!['ISSUED', 'PARTIALLY_APPLIED'].includes(cn.status)) throw conflict('CREDIT_NOTE_NOT_REFUNDABLE', 'Only an issued credit note with a remaining balance can be refunded');
+      if (amount.greaterThan(cn.balance)) throw unprocessable('REFUND_EXCEEDS_CREDIT', `Refund ${amount.toFixed(4)} exceeds the credit balance ${D(cn.balance).toFixed(4)}`, { balance: D(cn.balance).toFixed(4) });
+      const bank = await tx.bankAccount.findFirst({ where: { id: dto.bankAccountId } });
+      if (!bank || !bank.isActive) throw badRequest('NO_BANK_ACCOUNT', 'Choose an active bank or cash account to pay the refund from');
+      const number = await this.numbering.next(tx as never, ctx.orgId, 'PAYMENT');
+      const date = toDate(todayStr());
+      const payment = await tx.payment.create({ data: { number, direction: 'OUTBOUND', contactId: cn.contactId, bankAccountId: bank.id, method: dto.method, status: 'COMPLETED', paymentDate: date, amount, currencyCode: bank.currencyCode, reference: `CN:${id}${dto.reference ? ` ${dto.reference}` : ''}`, createdById: ctx.userId } as never });
+      const entry = await this.ledger.post(asLedgerTx(tx), { organizationId: ctx.orgId, date, memo: `Refund ${number} of credit note ${cn.number}`, sourceType: 'PAYMENT', sourceId: payment.id, postingKey: `REFUND:${payment.id}:POST`, createdById: ctx.userId,
+        lines: [{ account: 'ACCOUNTS_RECEIVABLE', debit: amount, contactId: cn.contactId, description: `Refund ${number}` }, { account: bank.accountId, credit: amount, description: `Refund ${number}` }] });
+      await tx.payment.update({ where: { id: payment.id }, data: { journalEntryId: entry.id } });
+      const balance = D(cn.balance).minus(amount);
+      const updated = await tx.creditNote.update({ where: { id }, data: { amountApplied: { increment: amount }, balance, status: balance.isZero() ? 'APPLIED' : 'PARTIALLY_APPLIED' } });
+      return { creditNoteId: id, paymentId: payment.id, paymentNumber: number, refunded: amount.toFixed(4), creditBalance: balance.toFixed(4), status: updated.status };
+    });
   }
 }

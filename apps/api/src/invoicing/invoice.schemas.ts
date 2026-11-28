@@ -89,3 +89,46 @@ export const recurringBody = z.object({
   terms: z.string().max(2000).optional(),
   lines: z.array(lineSchema.pick({ productId: true, description: true, quantity: true, unitPrice: true, discountPercent: true, taxRateId: true })).min(1).max(100),
 });
+
+const paymentMethodEnum = z.enum(['CASH', 'BANK_TRANSFER', 'CARD', 'STRIPE', 'PAYPAL', 'LOCAL_QR', 'E_WALLET', 'CHEQUE', 'CREDIT_NOTE', 'OTHER']);
+
+export const paymentQuery = pageQuery.extend({
+  direction: z.enum(['INBOUND', 'OUTBOUND']).optional(),
+  method: paymentMethodEnum.optional(),
+  status: z.enum(['PENDING', 'COMPLETED', 'FAILED', 'PARTIALLY_REFUNDED', 'REFUNDED', 'VOID']).optional(),
+  contactId: z.string().optional(),
+  invoiceId: z.string().optional(),
+  from: dateString.optional(),
+  to: dateString.optional(),
+});
+
+export const creditNoteQuery = pageQuery.extend({
+  status: z.enum(['DRAFT', 'ISSUED', 'PARTIALLY_APPLIED', 'APPLIED', 'VOID']).optional(),
+  contactId: z.string().optional(),
+  invoiceId: z.string().optional(),
+});
+
+/** Cash refund of the unapplied balance of an issued credit note (Dr AR / Cr bank). */
+export const creditRefundBody = z.object({
+  amount: money.refine((v) => Number(v) > 0, 'Amount must be greater than zero'),
+  bankAccountId: z.string().min(1),
+  method: z.enum(['CASH', 'BANK_TRANSFER', 'CARD', 'LOCAL_QR', 'E_WALLET', 'CHEQUE', 'OTHER']).default('BANK_TRANSFER'),
+  reference: z.string().max(120).optional(),
+});
+
+/** No `.default()` anywhere: Zod 4's `.partial()` would re-apply them on every PATCH. */
+export const recurringPatch = z.object({
+  name: z.string().trim().min(1).max(120).optional(),
+  frequency: z.enum(['WEEKLY', 'MONTHLY', 'QUARTERLY', 'SEMI_ANNUALLY', 'YEARLY']).optional(),
+  intervalCount: z.number().int().min(1).max(24).optional(),
+  nextRunDate: dateString.optional(),
+  endDate: dateString.nullable().optional(),
+  maxOccurrences: z.number().int().min(1).nullable().optional(),
+  daysUntilDue: z.number().int().min(0).max(365).optional(),
+  autoSend: z.boolean().optional(),
+  notes: z.string().max(2000).optional(),
+  terms: z.string().max(2000).optional(),
+  lines: recurringBody.shape.lines.optional(),
+});
+
+export const salesStatsQuery = z.object({ contactId: z.string().optional(), from: dateString.optional(), to: dateString.optional() });

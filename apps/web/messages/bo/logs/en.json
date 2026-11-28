@@ -1,0 +1,178 @@
+{
+  "activity": {
+    "title": "Activity log",
+    "subtitle": "Who did what, and when. Every change made in your organization is recorded here.",
+    "caption": "Activity log entries",
+    "searchPlaceholder": "Search action or record...",
+    "empty": "No activity recorded yet",
+    "apiKey": "API key",
+    "system": "System",
+    "openDetail": "Open details for {action}",
+    "exporting": "Exporting...",
+    "exportEmpty": "There is nothing to export for these filters.",
+    "exportFailed": "The export failed. Please try again.",
+    "exportDone": "Exported {count} entries.",
+    "exportTruncated": "Exported the newest {count} of {total} entries. Narrow the filters to export the rest.",
+    "columns": {
+      "when": "When",
+      "actor": "Actor",
+      "action": "Action",
+      "entity": "Record",
+      "ip": "IP address"
+    },
+    "filters": {
+      "userId": "User id",
+      "user": "User",
+      "allUsers": "All users",
+      "action": "Action",
+      "actionPlaceholder": "Action, e.g. invoice.",
+      "entityType": "Record type",
+      "entityPlaceholder": "Type, e.g. Invoice"
+    },
+    "detail": {
+      "title": "Activity details",
+      "when": "When",
+      "actor": "Actor",
+      "action": "Action",
+      "entity": "Record",
+      "ip": "IP address",
+      "userAgent": "Browser / client",
+      "changes": "Changes"
+    }
+  },
+  "diff": {
+    "none": "No changes were recorded for this entry.",
+    "summary": "{added} added, {removed} removed, {changed} changed",
+    "hideUnchanged": "Hide unchanged",
+    "showUnchanged": "Show unchanged ({count})",
+    "showDiff": "Show differences",
+    "showRaw": "Show raw JSON",
+    "caption": "Field-by-field differences",
+    "change": "Change",
+    "field": "Field",
+    "before": "Before",
+    "after": "After",
+    "onlyUnchanged": "Nothing changed.",
+    "added": "Added",
+    "removed": "Removed",
+    "changed": "Changed",
+    "same": "Unchanged"
+  },
+  "emails": {
+    "title": "Email log",
+    "subtitle": "Every email the platform sent or tried to send for your organization.",
+    "caption": "Outgoing emails",
+    "searchPlaceholder": "Search recipient or subject...",
+    "empty": "No emails yet",
+    "errorLabel": "Error",
+    "retryNote": "Failed messages are retried automatically by the mail worker. The error and number of attempts are shown for each message.",
+    "columns": {
+      "queued": "Queued",
+      "to": "Recipient",
+      "subject": "Subject",
+      "template": "Template",
+      "status": "Status",
+      "attempts": "Attempts",
+      "sent": "Sent"
+    },
+    "status": {
+      "QUEUED": "Queued",
+      "SENT": "Sent",
+      "FAILED": "Failed",
+      "BOUNCED": "Bounced"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "template": "Template key"
+    }
+  },
+  "jobs": {
+    "title": "Job log",
+    "subtitle": "Background jobs: emails, PDFs, billing runs, webhooks and provisioning.",
+    "caption": "Background jobs",
+    "searchPlaceholder": "Search job or error...",
+    "empty": "No jobs recorded yet",
+    "errorLabel": "Error",
+    "ms": "{ms} ms",
+    "columns": {
+      "created": "Created",
+      "queue": "Queue",
+      "job": "Job",
+      "status": "Status",
+      "attempts": "Attempts",
+      "duration": "Duration"
+    },
+    "status": {
+      "WAITING": "Waiting",
+      "ACTIVE": "Active",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "DELAYED": "Delayed"
+    },
+    "filters": {
+      "queue": "Queue",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "jobName": "Job name"
+    },
+    "queues": {
+      "title": "Queue depth",
+      "unavailable": "Queue counts could not be loaded. You may not have access to system health.",
+      "platformOnly": "Queue depth is shared by all organizations, so it is only visible to the platform organization.",
+      "waiting": "Waiting",
+      "active": "Active",
+      "failed": "Failed",
+      "delayed": "Delayed"
+    }
+  },
+  "health": {
+    "title": "System health",
+    "subtitle": "Live status of the database, cache, queues and background worker.",
+    "pause": "Pause auto-refresh",
+    "resume": "Resume auto-refresh",
+    "refresh": "Refresh now",
+    "overall": "Overall status",
+    "checkedAt": "Checked at {time}",
+    "autoOn": "Refreshes every {seconds} seconds",
+    "autoOff": "Auto-refresh is paused",
+    "refreshFailed": "The last refresh failed. Showing the previous result.",
+    "announce": "System status: {status}",
+    "status": {
+      "ok": "Healthy",
+      "degraded": "Degraded",
+      "down": "Down",
+      "disabled": "Disabled"
+    },
+    "cards": {
+      "database": "Database",
+      "redis": "Redis cache",
+      "worker": "Background worker",
+      "queues": "Queues",
+      "failedJobs": "Failed jobs, last 24 hours"
+    },
+    "worker": {
+      "connected": "Workers connected: {count}",
+      "none": "No worker is connected",
+      "platformOnly": "Worker connections are only visible to the platform organization.",
+      "lastJob": "Last job {time} ({status})",
+      "noJobs": "No jobs have run yet"
+    },
+    "queues": {
+      "platformOnly": "Queue depth is shared by all organizations, so it is only visible to the platform organization.",
+      "caption": "Queue depth and workers",
+      "queue": "Queue",
+      "waiting": "Waiting",
+      "active": "Active",
+      "failed": "Failed",
+      "delayed": "Delayed",
+      "workers": "Workers",
+      "state": "State",
+      "degradedHint": "Degraded: a queue has waiting jobs but no worker is connected, or it could not be read."
+    },
+    "unavailable": "Not available",
+    "failedHint": "Jobs that ended in failure",
+    "latency": "Responded in {ms} ms",
+    "redisDisabled": "Queues are switched off in this environment."
+  }
+}

@@ -135,3 +135,31 @@
 **Queues (BullMQ):** `mail`, `pdf`, `billing`, `webhooks`. Schedulers: recurring invoices hourly, overdue marking and reminders daily. Every run writes a `JobLog`. Outgoing webhooks are HMAC-signed (`X-670Biz-Signature: t=..,v1=..`), retried with exponential backoff (8 attempts), auto-disable a dead endpoint after 10 exhausted deliveries, and re-validate the target URL at send time (SSRF/DNS-rebinding guard).
 
 **Known limitation:** documents are posted in the organization's base currency only; other currencies are rejected with `FX_NOT_ENABLED` until FX posting is built.
+
+## 7. Phase 4 implementation notes (backoffice)
+
+**Shell and navigation.** `/app` is one client shell (`components/bo/shell.tsx`): auth guard (signed-out goes to `/login`, CLIENT users get a "customers use the Client Hub" screen), a collapsible sidebar built from the single list in `components/bo/nav-config.ts` (each item names the permission that shows it; the module that permission belongs to must also be enabled), an organization switcher (`POST /auth/switch-organization`, then every cached query is dropped), a Ctrl+K command palette (page navigation plus `GET /api/search`), light/dark and four languages. Page-level gate: the shell looks up the nav item that owns the current path and shows "no access" or "module off" instead of the page. This is UX only; the API stays the authority.
+
+**Convention: detail page = `<list path>/<id>`** (contacts, leads, invoices, products, tickets, projects, employees), so search results and dashboard links need no per-resource routing table.
+
+**UI kit** (`components/bo/index.ts`): `useListState` + `useList` + `DataTable` (server pagination, search, sort, skeleton, empty and error states), `useApiMutation` (success/error toasts and prefix invalidation of `['bo', <resource>]`), `FormSheet`, `useConfirm`, `useToast`, `StatCard`, chart wrappers that read the design tokens, `Can`/`useCan`.
+
+**Translations per module.** Each module owns `messages/bo/<module>/{en,pt,tet,id}.json`, merged under `bo.<module>` in `i18n/request.ts` and typed from the English files. `pnpm --filter @670biz/web i18n:check` fails on any key or placeholder mismatch. Pt/Tet/Id text is AI-drafted and needs native review.
+
+**Dashboard (`GET /api/dashboard`).** Revenue, expenses, cash, AR and AP come from the journal (so they agree with the reports; a test compares them with the P&L endpoint). Each section is present only when the caller holds its permission and the module is on; an absent section means "not allowed", never zero. **Search (`GET /api/search`)** applies the same per-resource rule, goes through the tenant client, and returns nothing for portal customers.
+
+**Stock.** `inventory/stock.service.ts` (`StockService.adjust`) is the only writer of `StockLevel`/`StockMovement`: row lock, moving-average cost, immutable movement with balance after, `INSUFFICIENT_STOCK` instead of negative stock. POS sales, invoice issue, goods receipts, bills, adjustments and transfers all use it inside their own transaction.
+
+**POS.** A sale is one transaction: PAID invoice (source POS), stock out, revenue/tax posting, COGS (`POSCOGS:<invoice>`), and every tender applied through `InvoicePaymentsService.applyInTx`. Double submit is idempotent per sale key. Shift close posts any cash variance to the ledger.
+
+**Purchasing.** Goods receipts move stock but do not post to the ledger; inventory and the payable are recognised when the bill is posted (a PO-less bill also receives its tracked lines into stock). Supplier payments use `Payment` + `PaymentAllocation(billId)` with the same row-lock discipline as customer payments.
+
+**Accounting operations.** Income/expense transactions, transfers and fixed-asset depreciation post through `LedgerService` with posting keys (idempotent, advisory-lock serialised); posting into a closed period fails with `PERIOD_CLOSED`. Manual reversal is limited to manual/system entries: a document-sourced entry returns `ENTRY_OWNED_BY_DOCUMENT` so a document and its ledger entry cannot diverge.
+
+**Payroll.** Decimal-only, rounded half-up per line, so totals are exact sums of cents. Run lifecycle DRAFT, CALCULATED, APPROVED, then post (one balanced entry), then paid; no edits after approval. Tax brackets and social-security rates are **sample values, off by default, not tax advice**. Compensation fields are masked unless the caller holds `employee:read_compensation`; employees see only their own payslips.
+
+**Client portal (`/portal/[org]`).** Public, throttled branding and login endpoints (identical 401 for every failure, including a customer of another organization); everything else runs through the normal guard chain with the CLIENT role and `ctx.contactIds` row scope. Drafts and internal ticket notes are never returned.
+
+**Vault.** Secrets are AES-GCM encrypted at rest; list/detail never carry the secret; `POST /work/vault/:id/reveal` is audited fail-closed. There is no dedicated `vault:reveal` permission yet (reveal needs `vault:read` plus ownership, a share, or `vault:manage`).
+
+**Known limitations (Phase 4).** SMS campaigns are blocked (no SMS provider; `SMS_NOT_CONFIGURED`) and drip sequences are not built. Support SLA breach is computed on read plus a lazy sweep, not by a scheduled job. Transactions and transfers have no detail page. Calendar events have no colour column or recurrence. Payroll posts at the period end; a closed fiscal period returns the ledger integrity error. CSV product import is limited by the 100 KB JSON body (about 600-1000 rows). Non-base-currency documents remain rejected everywhere (`FX_NOT_ENABLED`). The web UI was exercised in the browser for navigation, rendering, one POS sale and portal sign-in; most create/edit forms are covered by API tests but have not all been clicked through.

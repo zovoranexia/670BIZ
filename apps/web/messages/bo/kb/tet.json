@@ -1,0 +1,129 @@
+{
+  "title": "Baze koñesimentu",
+  "subtitle": "Artigu ajuda ba kliente no guia internu ba ita nia ekipa.",
+  "newArticle": "Artigu foun",
+  "back": "Artigu hotu",
+  "searchPlaceholder": "Buka artigu...",
+  "columns": {
+    "title": "Títulu",
+    "category": "Kategoria",
+    "status": "Estadu",
+    "visibility": "Visibilidade",
+    "language": "Lian",
+    "feedback": "Haree no voto",
+    "views": "Haree",
+    "updated": "Atualiza"
+  },
+  "status": {
+    "DRAFT": "Rascunhu",
+    "PUBLISHED": "Publika tiha",
+    "ARCHIVED": "Arkivu"
+  },
+  "visibility": {
+    "PUBLIC": "Públiku",
+    "INTERNAL": "Internu"
+  },
+  "locale": {
+    "en": "Inglés",
+    "pt": "Portugés",
+    "tet": "Tetun",
+    "id": "Indonézia"
+  },
+  "helpful": {
+    "yes": "Úteis",
+    "no": "La úteis",
+    "question": "Artigu ne'e ajuda ka lae?",
+    "thanks": "Obrigadu ba ita nia komentáriu"
+  },
+  "filters": {
+    "status": "Filtra tuir estadu",
+    "allStatuses": "Estadu hotu",
+    "visibility": "Filtra tuir visibilidade",
+    "allVisibilities": "Visibilidade hotu",
+    "language": "Filtra tuir lian",
+    "allLanguages": "Lian hotu"
+  },
+  "empty": {
+    "title": "La iha artigu",
+    "body": "Hakerek ita nia artigu ajuda dahuluk."
+  },
+  "categories": {
+    "title": "Kategoria",
+    "new": "Kategoria foun",
+    "all": "Artigu hotu",
+    "empty": "Seidauk iha kategoria",
+    "moveUp": "Book {name} ba leten",
+    "moveDown": "Book {name} ba kraik",
+    "edit": "Edita {name}",
+    "editTitle": "Edita kategoria",
+    "deleteBody": "Kategoria mamuk de'it mak bele hamoos.",
+    "slugHint": "Husik mamuk atu kria husi naran.",
+    "parent": "Kategoria bo'ot",
+    "noParent": "Nivel leten",
+    "visibilityHint": "Artigu iha kategoria internu nunka hatudu iha sentru ajuda públiku."
+  },
+  "fields": {
+    "slug": "Slug URL",
+    "visibility": "Visibilidade",
+    "title": "Títulu",
+    "category": "Kategoria",
+    "language": "Lian",
+    "status": "Estadu",
+    "tags": "Etiketa",
+    "excerpt": "Rezumu",
+    "body": "Artigu"
+  },
+  "errors": {
+    "slug": "Uza letra ki'ik, numeru no hífen úniku",
+    "titleShort": "Títulu presiza karakter 3 ka liu"
+  },
+  "editor": {
+    "translationOf": "Tradusaun husi \"{title}\". Hakerek artigu iha lian ne'ebé hili.",
+    "slugHint": "Parte husi enderesu artigu. Úniku ba lian ida-idak.",
+    "noCategory": "La iha kategoria",
+    "visibilityHint": "Artigu públiku sei hatudu iha sentru ajuda bainhira publika tiha; artigu internu ba ita nia ekipa.",
+    "publishHint": "Ita bele rai rascunhu. Atu publika presiza permisaun publikasaun.",
+    "tagsHint": "Fahe etiketa ho vírgula.",
+    "excerptHint": "Hatudu iha lista no rezultadu buka.",
+    "markdown": "Markdown",
+    "toolbar": "Formatasaun",
+    "format": {
+      "bold": "Bold",
+      "italic": "Italiku",
+      "heading": "Títulu",
+      "ul": "Lista ho pontu",
+      "ol": "Lista ho numeru",
+      "quote": "Sitasaun",
+      "code": "Kódigu",
+      "link": "Ligasaun"
+    },
+    "view": "Vizaun editór",
+    "write": "Hakerek",
+    "preview": "Vizualizasaun",
+    "previewEmpty": "Seidauk iha buat atu haree.",
+    "safeNote": "Vizualizasaun hatudu ho seguru: HTML iha testu sai testu simples no ligasaun http, https, mailto no tel de'it mak mantein.",
+    "newTranslation": "Tradusaun foun",
+    "editTitle": "Edita artigu"
+  },
+  "actions": {
+    "publish": "Publika",
+    "unpublish": "Fila ba rascunhu",
+    "deleteBody": "Artigu ne'e sei hamoos. Labele halo fali."
+  },
+  "meta": {
+    "title": "Detalle artigu",
+    "category": "Kategoria",
+    "language": "Lian",
+    "slug": "Slug",
+    "author": "Autór",
+    "published": "Publika",
+    "updated": "Atualiza",
+    "views": "Haree dala {count}"
+  },
+  "translations": {
+    "title": "Tradusaun",
+    "none": "Seidauk iha tradusaun.",
+    "add": "Tau tradusaun",
+    "pick": "Hili lian ida"
+  }
+}

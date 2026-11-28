@@ -1,0 +1,809 @@
+{
+  "shared": {
+    "noAccessTitle": "Khusus tim platform",
+    "noAccess": "Area ini hanya tersedia untuk tim platform 670Biz. Organisasi atau peran Anda tidak mencakupnya.",
+    "copied": "Disalin ke papan klip",
+    "yes": "Ya",
+    "no": "Tidak",
+    "optional": "opsional",
+    "customer": "Pelanggan",
+    "email": "Email",
+    "model": {
+      "PERPETUAL_LICENSE": "Lisensi permanen",
+      "MANAGED_HYBRID": "Hibrida terkelola"
+    },
+    "interval": {
+      "MONTHLY": "Bulanan",
+      "ANNUAL": "Tahunan"
+    },
+    "env": {
+      "PRODUCTION": "Produksi",
+      "STAGING": "Staging",
+      "DEVELOPMENT": "Pengembangan"
+    },
+    "hostingStatus": {
+      "PROVISIONING": "Sedang disiapkan",
+      "ACTIVE": "Aktif",
+      "PAST_DUE": "Jatuh tempo",
+      "SUSPENDED": "Ditangguhkan",
+      "CANCELLED": "Dibatalkan"
+    }
+  },
+  "quotes": {
+    "title": "Permintaan penawaran",
+    "subtitle": "Calon pelanggan yang meminta penawaran lewat estimator. Pindahkan setiap permintaan melalui pipeline.",
+    "caption": "Permintaan penawaran B2B",
+    "searchPlaceholder": "Cari nomor, perusahaan, kontak, atau email...",
+    "empty": "Belum ada permintaan penawaran",
+    "emptyBody": "Permintaan dari estimator publik akan muncul di sini.",
+    "noPlan": "Belum ada paket dipilih",
+    "unassigned": "Belum ditugaskan",
+    "perInterval": " ({interval})",
+    "interval": {
+      "MONTHLY": "bulanan",
+      "ANNUAL": "tahunan"
+    },
+    "status": {
+      "NEW": "Baru",
+      "CONTACTED": "Sudah dihubungi",
+      "QUOTED": "Sudah ditawari",
+      "NEGOTIATING": "Negosiasi",
+      "WON": "Berhasil",
+      "LOST": "Gagal",
+      "SPAM": "Spam"
+    },
+    "view": {
+      "label": "Mode tampilan",
+      "board": "Papan",
+      "table": "Tabel"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "Semua status",
+      "assignee": "Penanggung jawab",
+      "allAssignees": "Semua penanggung jawab"
+    },
+    "columns": {
+      "number": "Nomor",
+      "company": "Perusahaan",
+      "plan": "Paket",
+      "estimate": "Estimasi",
+      "status": "Status",
+      "assignee": "Penanggung jawab",
+      "created": "Diterima"
+    },
+    "board": {
+      "moved": "{number} dipindahkan ke {status}",
+      "limited": "Menampilkan {shown} permintaan terbaru dari {total}. Gunakan tampilan tabel untuk melihat semuanya.",
+      "dropHere": "Letakkan permintaan di sini",
+      "noCards": "Tidak ada permintaan",
+      "moveTo": "Pindahkan {number} ke",
+      "hint": "Seret kartu ke kolom lain, atau gunakan pilihan pada setiap kartu untuk mengubah status dengan keyboard."
+    },
+    "toast": {
+      "updated": "Permintaan penawaran diperbarui"
+    },
+    "detail": {
+      "title": "Permintaan penawaran",
+      "back": "Kembali ke permintaan penawaran",
+      "received": "Diterima {date}",
+      "request": "Permintaan",
+      "company": "Perusahaan",
+      "contactName": "Narahubung",
+      "email": "Email",
+      "phone": "Telepon",
+      "country": "Negara",
+      "industry": "Industri",
+      "employees": "Karyawan",
+      "users": "Perkiraan pengguna",
+      "plan": "Paket",
+      "interval": "Siklus penagihan",
+      "locale": "Bahasa",
+      "modules": "Modul yang diminati",
+      "addons": "Add-on",
+      "needs": {
+        "dataMigration": "Migrasi data",
+        "gatewayIntegration": "Integrasi gerbang pembayaran",
+        "training": "Pelatihan staf"
+      },
+      "message": "Pesan dari calon pelanggan",
+      "estimate": {
+        "title": "Estimasi yang ditampilkan kepada calon pelanggan",
+        "setup": "Total sekali bayar",
+        "hosting": "Total berulang ({interval})",
+        "firstYear": "Total tahun pertama",
+        "caption": "Rincian estimasi",
+        "item": "Item",
+        "kind": "Jenis",
+        "qty": "Jml",
+        "amount": "Jumlah",
+        "recurring": "berulang",
+        "kinds": {
+          "setup": "Setup",
+          "addon": "Add-on",
+          "hosting": "Hosting",
+          "users": "Pengguna",
+          "license": "Lisensi",
+          "renewal": "Perpanjangan"
+        }
+      },
+      "utm": "Pelacakan kampanye",
+      "pipeline": "Pipeline",
+      "statusLabel": "Status",
+      "assignedTo": "Ditugaskan kepada",
+      "convert": {
+        "title": "Ubah menjadi pesanan",
+        "done": "Permintaan ini sudah diubah menjadi pesanan.",
+        "openOrder": "Buka pesanan",
+        "body": "Pesanan dibuat saat pelanggan menyelesaikan checkout. Setelah permintaan ini disepakati, tandai sebagai berhasil dan pantau pesanan yang dihasilkan di daftar Pesanan.",
+        "markWon": "Tandai berhasil",
+        "goOrders": "Buka pesanan"
+      },
+      "linkedContact": "Pelanggan terkait"
+    }
+  },
+  "orders": {
+    "title": "Pesanan",
+    "subtitle": "Pesanan lisensi dan hosting yang dibuat melalui checkout.",
+    "caption": "Pesanan lisensi dan hosting",
+    "searchPlaceholder": "Cari nomor, pelanggan, atau email...",
+    "empty": "Belum ada pesanan",
+    "columns": {
+      "number": "Pesanan",
+      "customer": "Pelanggan",
+      "plan": "Paket",
+      "status": "Status",
+      "total": "Total",
+      "invoice": "Faktur",
+      "created": "Dibuat"
+    },
+    "status": {
+      "PENDING_PAYMENT": "Menunggu pembayaran",
+      "PAID": "Dibayar",
+      "PROVISIONING": "Sedang disiapkan",
+      "ACTIVE": "Aktif",
+      "CANCELLED": "Dibatalkan",
+      "REFUNDED": "Dikembalikan dananya",
+      "FAILED": "Gagal"
+    },
+    "kind": {
+      "NEW": "Baru",
+      "RENEWAL": "Perpanjangan",
+      "UPGRADE": "Upgrade",
+      "ADDON": "Add-on"
+    },
+    "invoiceStatus": {
+      "DRAFT": "Draf",
+      "SENT": "Terkirim",
+      "VIEWED": "Dilihat",
+      "PARTIALLY_PAID": "Dibayar sebagian",
+      "PAID": "Lunas",
+      "OVERDUE": "Jatuh tempo",
+      "VOID": "Dibatalkan"
+    },
+    "licenseStatus": {
+      "PENDING": "Menunggu",
+      "ACTIVE": "Aktif",
+      "SUSPENDED": "Ditangguhkan",
+      "EXPIRED": "Kedaluwarsa",
+      "REVOKED": "Dicabut"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "Semua status",
+      "kind": "Jenis pesanan",
+      "allKinds": "Semua jenis"
+    },
+    "result": {
+      "provisioned": "Pesanan telah disiapkan.",
+      "already_provisioned": "Pesanan ini sudah disiapkan sebelumnya. Tidak ada yang berubah.",
+      "skipped": "Pesanan dibatalkan atau dikembalikan dananya, sehingga tidak disiapkan."
+    },
+    "actions": {
+      "issueLicense": "Terbitkan lisensi",
+      "provision": "Siapkan pesanan",
+      "issueBody": "Membuat kunci lisensi untuk pesanan ini. Aman diulang: pesanan tidak pernah disiapkan dua kali.",
+      "provisionBody": "Menjalankan penyiapan pesanan ini (lisensi, perpanjangan, atau pengaturan hosting). Aman diulang: pesanan tidak pernah disiapkan dua kali.",
+      "notPaidWarning": "Faktur pesanan ini belum dibayar. Aktifkan opsi di bawah untuk tetap menyiapkannya, misalnya untuk lisensi gratis.",
+      "force": "Siapkan meskipun faktur belum dibayar",
+      "forceHint": "Gunakan hanya untuk pesanan gratis atau yang dilunasi secara manual. Tindakan ini dicatat di log aktivitas.",
+      "reason": "Alasan"
+    },
+    "detail": {
+      "title": "Pesanan",
+      "back": "Kembali ke pesanan",
+      "heading": "Pesanan {number}",
+      "lines": "Baris pesanan",
+      "linesCaption": "Baris pesanan ini",
+      "description": "Deskripsi",
+      "qty": "Jml",
+      "unit": "Harga satuan",
+      "lineTotal": "Total",
+      "subtotal": "Subtotal",
+      "discount": "Diskon",
+      "tax": "Pajak",
+      "total": "Total",
+      "deliverables": "Yang diserahkan",
+      "licenses": "Lisensi",
+      "noLicense": "Belum ada lisensi diterbitkan",
+      "updatesUntil": "Pembaruan hingga {date}",
+      "hosting": "Langganan hosting",
+      "noHosting": "Tidak ada langganan hosting",
+      "project": "Proyek implementasi",
+      "customer": "Pelanggan",
+      "plan": "Paket",
+      "kind": "Jenis pesanan",
+      "interval": "Siklus penagihan",
+      "checkout": {
+        "title": "Detail checkout",
+        "company": "Perusahaan",
+        "contactName": "Narahubung",
+        "phone": "Telepon",
+        "country": "Negara",
+        "taxId": "NPWP / ID pajak",
+        "domain": "Domain",
+        "paymentMethod": "Metode pembayaran yang diharapkan",
+        "users": "Pengguna",
+        "notes": "Catatan pelanggan"
+      },
+      "invoice": {
+        "title": "Pembayaran",
+        "balance": "Sisa tagihan",
+        "payNote": "Pembayaran dicatat pada faktur terkait. Setelah faktur dibayar, pesanan disiapkan secara otomatis.",
+        "open": "Buka faktur",
+        "none": "Pesanan ini tidak memiliki faktur."
+      },
+      "timeline": {
+        "title": "Linimasa",
+        "created": "Pesanan dibuat",
+        "paid": "Dibayar",
+        "provisioned": "Disiapkan"
+      }
+    }
+  },
+  "licenses": {
+    "title": "Lisensi",
+    "subtitle": "Kunci lisensi yang diterbitkan, batasannya, dan domain yang terikat.",
+    "caption": "Lisensi yang diterbitkan",
+    "searchPlaceholder": "Cari kunci, pelanggan, atau email...",
+    "empty": "Belum ada lisensi diterbitkan",
+    "columns": {
+      "key": "Kunci lisensi",
+      "customer": "Pelanggan",
+      "plan": "Paket",
+      "status": "Status",
+      "installations": "Instalasi",
+      "updatesUntil": "Pembaruan hingga",
+      "lastCheckIn": "Cek terakhir"
+    },
+    "status": {
+      "PENDING": "Menunggu",
+      "ACTIVE": "Aktif",
+      "SUSPENDED": "Ditangguhkan",
+      "EXPIRED": "Kedaluwarsa",
+      "REVOKED": "Dicabut"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "Semua status"
+    },
+    "actions": {
+      "revoke": "Cabut",
+      "suspend": "Tangguhkan",
+      "reactivate": "Aktifkan kembali",
+      "revokeBody": "Pencabutan bersifat final: kunci berhenti berfungsi dan tidak dapat diaktifkan kembali.",
+      "suspendBody": "Lisensi yang ditangguhkan berhenti divalidasi sampai diaktifkan kembali.",
+      "reactivateBody": "Lisensi akan divalidasi kembali.",
+      "revokeWarning": "Tindakan ini tidak dapat dibatalkan. Instalasi pelanggan tidak akan lagi divalidasi.",
+      "reason": "Alasan",
+      "reasonHint": "Masukkan minimal 3 karakter."
+    },
+    "detail": {
+      "title": "Lisensi",
+      "back": "Kembali ke lisensi",
+      "heading": "Lisensi {plan}",
+      "key": {
+        "title": "Kunci lisensi",
+        "show": "Tampilkan kunci",
+        "hide": "Sembunyikan kunci",
+        "copy": "Salin kunci"
+      },
+      "limits": {
+        "title": "Batasan dan hak",
+        "maxInstallations": "Instalasi produksi",
+        "productionUsed": "terpakai",
+        "maxUsers": "Maksimum pengguna",
+        "unlimited": "Tanpa batas",
+        "whiteLabel": "White label",
+        "updatesUntil": "Pembaruan hingga",
+        "supportUntil": "Dukungan hingga",
+        "downloads": "Unduhan rilis",
+        "notes": "Catatan internal"
+      },
+      "overview": "Ringkasan",
+      "plan": "Paket",
+      "order": "Pesanan asal",
+      "issuedAt": "Diterbitkan",
+      "lastCheckIn": "Cek terakhir",
+      "never": "Belum pernah",
+      "revokedAt": "Dicabut pada",
+      "reason": "Alasan"
+    },
+    "edit": {
+      "title": "Ubah lisensi",
+      "description": "Ubah batasan dan tanggal hak. Kunci itu sendiri tidak pernah berubah.",
+      "maxHint": "{used} instalasi produksi sedang aktif. Batas tidak boleh lebih rendah.",
+      "usersHint": "Kosongkan untuk pengguna tanpa batas."
+    },
+    "activations": {
+      "title": "Aktivasi dan pengikatan domain",
+      "none": "Belum ada domain yang terikat pada lisensi ini.",
+      "caption": "Domain yang terikat pada lisensi ini",
+      "domain": "Domain",
+      "environment": "Lingkungan",
+      "status": "Status",
+      "version": "Versi",
+      "activated": "Diaktifkan",
+      "lastCheckIn": "Cek terakhir",
+      "actions": "Tindakan",
+      "deactivate": "Nonaktifkan",
+      "deactivated": "Domain dinonaktifkan",
+      "confirmTitle": "Nonaktifkan domain ini?",
+      "confirmBody": "{domain} tidak akan lagi divalidasi dan slot instalasinya dibebaskan. Pelanggan dapat mengaktifkannya lagi nanti.",
+      "state": {
+        "ACTIVE": "Aktif",
+        "DEACTIVATED": "Nonaktif"
+      }
+    }
+  },
+  "releases": {
+    "title": "Rilis",
+    "subtitle": "Arsip produk berversi yang dapat diunduh pelanggan dengan pembaruan aktif.",
+    "new": "Rilis baru",
+    "searchPlaceholder": "Cari versi atau judul",
+    "empty": {
+      "title": "Belum ada rilis",
+      "body": "Buat rilis, lampirkan filenya, lalu publikasikan."
+    },
+    "filters": {
+      "label": "Filter berdasarkan status",
+      "all": "Semua rilis",
+      "published": "Dipublikasikan",
+      "draft": "Draf"
+    },
+    "columns": {
+      "version": "Versi",
+      "title": "Judul",
+      "channel": "Kanal",
+      "status": "Status",
+      "publishedAt": "Dipublikasikan",
+      "artifacts": "File",
+      "downloads": "Unduhan"
+    },
+    "channel": {
+      "STABLE": "Stabil",
+      "BETA": "Beta"
+    },
+    "status": {
+      "PUBLISHED": "Dipublikasikan",
+      "DRAFT": "Draf"
+    },
+    "artifactKind": {
+      "SOURCE_ARCHIVE": "Arsip kode sumber",
+      "DOCKER_BUNDLE": "Paket Docker",
+      "MIGRATION_SCRIPTS": "Skrip migrasi",
+      "DOCUMENTATION": "Dokumentasi"
+    },
+    "form": {
+      "createTitle": "Rilis baru",
+      "editTitle": "Ubah rilis {version}",
+      "version": "Versi",
+      "versionHint": "Versi semantik, misalnya 1.4.0. Tidak dapat diubah nanti.",
+      "versionLocked": "Versi tidak dapat diubah setelah dibuat.",
+      "channel": "Kanal",
+      "title": "Judul",
+      "optional": "opsional",
+      "notes": "Catatan rilis",
+      "notesHint": "Teks biasa atau Markdown. Ditampilkan kepada pelanggan di samping unduhan.",
+      "requirements": "Persyaratan",
+      "requirementsHint": "Versi runtime minimum, misalnya node >=22.",
+      "reqKey": "Nama",
+      "reqValue": "Versi atau nilai",
+      "addRequirement": "Tambah persyaratan",
+      "removeRequirement": "Hapus persyaratan {n}",
+      "errors": {
+        "version": "Gunakan versi semantik, misalnya 1.4.0",
+        "titleLong": "Maksimal 200 karakter",
+        "notesLong": "Maksimal 50.000 karakter",
+        "reqKey": "Masukkan nama hingga 60 karakter",
+        "reqValue": "Maksimal 120 karakter"
+      }
+    },
+    "artifactForm": {
+      "title": "Tambah file",
+      "description": "Daftarkan file yang termasuk dalam rilis ini.",
+      "note": "Ini hanya mendaftarkan referensi. Tidak ada unggahan di sini: file harus sudah ada di penyimpanan rilis pada jalur di bawah, jika tidak pelanggan tidak dapat mengunduhnya.",
+      "kind": "Jenis file",
+      "filename": "Nama file",
+      "storageKey": "Jalur penyimpanan",
+      "storageKeyHint": "Relatif terhadap root penyimpanan rilis, tanpa garis miring di awal atau \"..\".",
+      "size": "Ukuran dalam byte",
+      "sizeHint": "Ukuran tepat file yang tersimpan.",
+      "sha256": "Checksum SHA-256",
+      "sha256Hint": "64 karakter heksadesimal. Pelanggan dapat memakainya untuk memverifikasi unduhan.",
+      "errors": {
+        "filename": "Masukkan nama file tanpa garis miring atau tanda kutip (hingga 200 karakter)",
+        "storageKey": "Gunakan jalur relatif tanpa \"..\", garis miring terbalik, atau huruf drive",
+        "size": "Masukkan ukuran sebagai bilangan bulat byte",
+        "sha256": "Masukkan 64 karakter heksadesimal"
+      }
+    },
+    "detail": {
+      "back": "Semua rilis",
+      "subtitle": "Detail rilis, catatan, dan file yang dapat diunduh.",
+      "overview": "Ringkasan",
+      "created": "Dibuat",
+      "noNotes": "Tidak ada catatan rilis.",
+      "publish": "Publikasikan",
+      "publishTitle": "Publikasikan rilis ini?",
+      "publishBody": "Pelanggan yang masa pembaruannya mencakup hari ini dapat langsung mengunduhnya. Tanggal publikasi menentukan siapa yang berhak.",
+      "unpublish": "Batalkan publikasi",
+      "unpublishTitle": "Batalkan publikasi rilis ini?",
+      "unpublishBody": "Rilis tidak akan tampil di unduhan pelanggan sampai Anda mempublikasikannya lagi.",
+      "deleteTitle": "Hapus rilis {version}?",
+      "deleteBody": "Hanya rilis yang belum pernah dipublikasikan atau diunduh yang dapat dihapus. Tindakan ini tidak dapat dibatalkan.",
+      "files": "File",
+      "filesHint": "Metadata arsip yang tersimpan. Pelanggan mengunduh file melalui Client Hub.",
+      "addFile": "Tambah file",
+      "noFiles": "Belum ada file",
+      "noFilesBody": "Rilis memerlukan minimal satu file sebelum dapat dipublikasikan.",
+      "cols": {
+        "kind": "Jenis",
+        "file": "File",
+        "size": "Ukuran",
+        "sha256": "SHA-256"
+      },
+      "copySha": "Salin checksum",
+      "copied": "Disalin",
+      "removeFileTitle": "Hapus file ini?",
+      "removeFileBody": "{name} tidak akan lagi tercantum pada rilis ini. File yang sudah diunduh tetap disimpan untuk jejak audit.",
+      "removeFileAria": "Hapus {name}"
+    },
+    "toast": {
+      "created": "Rilis dibuat",
+      "updated": "Rilis diperbarui",
+      "published": "Rilis dipublikasikan",
+      "unpublished": "Publikasi dibatalkan",
+      "deleted": "Rilis dihapus",
+      "artifactAdded": "File ditambahkan",
+      "artifactRemoved": "File dihapus"
+    },
+    "errors": {
+      "RELEASE_VERSION_TAKEN": "Rilis dengan versi ini sudah ada.",
+      "RELEASE_EMPTY": "Tambahkan minimal satu file sebelum mempublikasikan.",
+      "RELEASE_IN_USE": "Rilis yang sudah dipublikasikan atau diunduh tidak dapat dihapus. Batalkan publikasinya saja.",
+      "ARTIFACT_DOWNLOADED": "File ini sudah diunduh dan disimpan untuk jejak audit.",
+      "INVALID_STORAGE_PATH": "Jalur penyimpanan tidak valid."
+    }
+  },
+  "hosting": {
+    "title": "Langganan hosting",
+    "subtitle": "Pelanggan hosting terkelola, server, dan cadangan mereka.",
+    "searchPlaceholder": "Cari nomor, pelanggan, atau domain",
+    "empty": {
+      "title": "Belum ada langganan hosting",
+      "body": "Langganan dibuat saat pesanan hosting terkelola dibayar."
+    },
+    "filters": {
+      "label": "Filter berdasarkan status",
+      "all": "Semua status"
+    },
+    "columns": {
+      "number": "Nomor",
+      "customer": "Pelanggan",
+      "plan": "Paket",
+      "status": "Status",
+      "interval": "Penagihan",
+      "amount": "Jumlah",
+      "periodEnd": "Periode berakhir",
+      "instance": "Server"
+    },
+    "status": {
+      "PROVISIONING": "Disiapkan",
+      "ACTIVE": "Aktif",
+      "PAST_DUE": "Jatuh tempo",
+      "SUSPENDED": "Ditangguhkan",
+      "CANCELLED": "Dibatalkan"
+    },
+    "instanceStatus": {
+      "PROVISIONING": "Disiapkan",
+      "ONLINE": "Online",
+      "DEGRADED": "Menurun",
+      "OFFLINE": "Offline",
+      "MAINTENANCE": "Pemeliharaan",
+      "DECOMMISSIONED": "Dinonaktifkan"
+    },
+    "backupStatus": {
+      "SUCCESS": "Berhasil",
+      "FAILED": "Gagal"
+    },
+    "interval": {
+      "MONTHLY": "Bulanan",
+      "ANNUAL": "Tahunan"
+    },
+    "cancelsAtEnd": "(berhenti)",
+    "noInstance": "Tanpa server",
+    "actions": {
+      "suspend": "Tangguhkan",
+      "resume": "Lanjutkan",
+      "cancelSubscription": "Batalkan langganan"
+    },
+    "confirm": {
+      "suspendTitle": "Tangguhkan {number}?",
+      "suspendBody": "Langganan ditandai ditangguhkan. Layanan hosting pelanggan dapat dimatikan sesuai kebijakan hosting Anda.",
+      "resumeTitle": "Lanjutkan {number}?",
+      "resumeBody": "Langganan kembali aktif.",
+      "cancelTitle": "Batalkan {number}?",
+      "cancelBody": "Langganan dibatalkan dan faktur berulangnya dihentikan. Tindakan ini tidak dapat dibatalkan."
+    },
+    "form": {
+      "subscriptionTitle": "Ubah {number}",
+      "status": "Status",
+      "slaTier": "Tingkat layanan",
+      "slaTierHint": "Misalnya standard atau premium.",
+      "customDomain": "Domain kustom",
+      "optional": "opsional",
+      "cancelAtPeriodEnd": "Batalkan di akhir periode",
+      "cancelAtPeriodEndHint": "Langganan tidak diperpanjang setelah periode berjalan.",
+      "errors": {
+        "slaTier": "Maksimal 40 karakter",
+        "domain": "Maksimal 253 karakter"
+      }
+    },
+    "instanceForm": {
+      "createTitle": "Buat server",
+      "editTitle": "Ubah server",
+      "description": "Instans yang dipantau yang melayani langganan ini.",
+      "name": "Nama server",
+      "status": "Status server",
+      "domain": "Domain",
+      "ip": "Alamat IP",
+      "region": "Wilayah",
+      "provider": "Penyedia",
+      "appVersion": "Versi aplikasi",
+      "lastHealthCheck": "Pemeriksaan kesehatan terakhir",
+      "uptime": "Uptime (30 hari)",
+      "percentHint": "Persentase 0 sampai 100, hingga dua desimal.",
+      "cpu": "CPU",
+      "memory": "Memori",
+      "disk": "Penggunaan disk",
+      "sslExpires": "Sertifikat SSL kedaluwarsa",
+      "notes": "Catatan",
+      "errors": {
+        "long": "Terlalu panjang",
+        "percent": "Masukkan persentase 0 sampai 100 dengan maksimal dua desimal",
+        "notes": "Maksimal 2.000 karakter"
+      }
+    },
+    "backupForm": {
+      "title": "Catat cadangan",
+      "description": "Catat cadangan yang dibuat untuk server ini.",
+      "status": "Hasil",
+      "takenAt": "Dibuat pada",
+      "takenAtHint": "Kosongkan untuk memakai waktu saat ini.",
+      "size": "Ukuran dalam byte",
+      "sizeHint": "Bilangan bulat byte.",
+      "storageKey": "Jalur penyimpanan",
+      "retentionUntil": "Simpan sampai",
+      "error": "Pesan kesalahan",
+      "errors": {
+        "size": "Masukkan ukuran sebagai bilangan bulat byte",
+        "storageKey": "Gunakan jalur relatif tanpa \"..\", garis miring terbalik, atau huruf drive",
+        "error": "Maksimal 500 karakter"
+      }
+    },
+    "detail": {
+      "back": "Semua langganan hosting",
+      "subscription": "Langganan",
+      "billing": "Biaya berulang",
+      "period": "Periode berjalan",
+      "renewal": "Perpanjangan",
+      "endsAtPeriod": "Berakhir pada {date}, tidak diperpanjang",
+      "renewsOn": "Diperpanjang pada {date}",
+      "nextInvoice": "Faktur berikutnya",
+      "order": "Pesanan",
+      "cancelledAt": "Dibatalkan pada",
+      "instance": "Server",
+      "editInstance": "Ubah server",
+      "noInstance": "Belum ada server",
+      "noInstanceBody": "Buat catatan server untuk memantau kesehatan dan cadangan. Langganan menjadi aktif saat server pertama kali online.",
+      "createInstance": "Buat server",
+      "location": "Penyedia / wilayah / IP",
+      "lastBackup": "Cadangan berhasil terakhir",
+      "backups": "Cadangan",
+      "recordBackup": "Catat cadangan",
+      "noBackups": "Belum ada cadangan tercatat",
+      "noBackupsBody": "Cadangan yang Anda catat di sini muncul di daftar ini dan di Client Hub pelanggan.",
+      "cols": {
+        "takenAt": "Dibuat",
+        "size": "Ukuran",
+        "retention": "Simpan sampai",
+        "note": "Catatan"
+      }
+    },
+    "toast": {
+      "subscriptionUpdated": "Langganan diperbarui",
+      "suspended": "Langganan ditangguhkan",
+      "resumed": "Langganan dilanjutkan",
+      "instanceCreated": "Server dibuat",
+      "instanceUpdated": "Server diperbarui",
+      "backupRecorded": "Cadangan dicatat"
+    },
+    "errors": {
+      "INSTANCE_EXISTS": "Langganan ini sudah memiliki server."
+    }
+  },
+  "pricing": {
+    "title": "Harga",
+    "subtitle": "Paket, harga, dan add-on yang tampil di situs web dan dipakai saat checkout.",
+    "tabs": {
+      "plans": "Paket",
+      "addons": "Add-on"
+    },
+    "model": {
+      "PERPETUAL_LICENSE": "Lisensi permanen",
+      "MANAGED_HYBRID": "Hibrida terkelola"
+    },
+    "priceKind": {
+      "LICENSE_ONE_TIME": "Lisensi (sekali bayar)",
+      "SETUP_FEE": "Biaya pengaturan",
+      "HOSTING_MONTHLY": "Hosting (bulanan)",
+      "HOSTING_ANNUAL": "Hosting (tahunan)",
+      "SUPPORT_RENEWAL_ANNUAL": "Perpanjangan dukungan (tahunan)"
+    },
+    "addonKind": {
+      "ONE_TIME": "Sekali bayar",
+      "RECURRING_MONTHLY": "Bulanan",
+      "RECURRING_ANNUAL": "Tahunan"
+    },
+    "plans": {
+      "new": "Paket baru",
+      "empty": "Belum ada paket",
+      "emptyBody": "Buat paket dan tambahkan harganya.",
+      "featured": "Unggulan",
+      "installations": "Instalasi",
+      "users": "Pengguna",
+      "unlimited": "Tanpa batas",
+      "updates": "Pembaruan termasuk",
+      "months": "{count, plural, other {# bulan}}",
+      "support": "Dukungan",
+      "sourceCode": "Kode sumber",
+      "whiteLabel": "White label",
+      "prices": "Harga",
+      "noPrices": "Belum ada harga",
+      "managePrices": "Harga",
+      "editAria": "Ubah paket {name}",
+      "deleteAria": "Hapus paket {name}",
+      "deleteTitle": "Hapus paket {name}?",
+      "deleteBody": "Paket yang memiliki pesanan, lisensi, langganan, atau permintaan penawaran tidak dapat dihapus; nonaktifkan saja."
+    },
+    "addons": {
+      "new": "Add-on baru",
+      "empty": "Belum ada add-on",
+      "emptyBody": "Add-on adalah tambahan opsional yang dapat ditambahkan pelanggan ke pesanan.",
+      "cols": {
+        "name": "Add-on",
+        "kind": "Penagihan",
+        "appliesTo": "Berlaku untuk",
+        "price": "Harga",
+        "status": "Status"
+      },
+      "editAria": "Ubah add-on {name}",
+      "deleteAria": "Hapus add-on {name}",
+      "deleteTitle": "Hapus add-on {name}?",
+      "deleteBody": "Add-on yang tercantum pada pesanan tidak dapat dihapus; nonaktifkan saja."
+    },
+    "planForm": {
+      "createTitle": "Paket baru",
+      "editTitle": "Ubah paket {name}",
+      "optional": "opsional",
+      "key": "Kunci",
+      "keyHint": "Huruf kecil, angka, dan tanda hubung. Tidak dapat diubah nanti.",
+      "keyLocked": "Kunci tidak dapat diubah setelah dibuat.",
+      "model": "Model",
+      "name": "Nama",
+      "tagline": "Tagline",
+      "description": "Deskripsi",
+      "features": "Fitur",
+      "featuresHint": "Satu baris per fitur, ditampilkan pada tabel harga.",
+      "featureN": "Fitur {n}",
+      "addFeature": "Tambah fitur",
+      "maxInstallations": "Instalasi produksi",
+      "blankMeansNone": "Kosongkan jika tidak berlaku.",
+      "maxUsers": "Maksimal pengguna",
+      "blankMeansUnlimited": "Kosongkan untuk tanpa batas.",
+      "updateMonths": "Bulan pembaruan termasuk",
+      "supportLevel": "Tingkat dukungan",
+      "sortOrder": "Urutan",
+      "includesSourceCode": "Termasuk kode sumber",
+      "whiteLabel": "White label",
+      "isFeatured": "Unggulan",
+      "isFeaturedHint": "Disorot di halaman harga.",
+      "isActive": "Aktif",
+      "isActiveHint": "Paket nonaktif disembunyikan dari situs web dan checkout.",
+      "translations": "Terjemahan",
+      "translationsHint": "Nama, tagline, dan deskripsi opsional per bahasa. Kolom kosong memakai bahasa Inggris.",
+      "lang": {
+        "pt": "Portugis",
+        "tet": "Tetun",
+        "id": "Indonesia"
+      },
+      "errors": {
+        "slug": "Gunakan 2-59 huruf kecil, angka, atau tanda hubung, diawali huruf atau angka",
+        "name": "Masukkan 2 sampai 120 karakter",
+        "tagline": "Maksimal 200 karakter",
+        "description": "Maksimal 2.000 karakter",
+        "feature": "Maksimal 200 karakter",
+        "integer": "Masukkan bilangan bulat yang valid dalam rentang yang diizinkan",
+        "supportLevel": "Maksimal 30 karakter"
+      }
+    },
+    "priceForm": {
+      "title": "Harga {name}",
+      "description": "Satu harga per jenis dan mata uang. Menyimpan kombinasi yang sudah ada akan mengubah jumlahnya.",
+      "empty": "Belum ada harga",
+      "emptyBody": "Tambahkan harga pertama di bawah.",
+      "kind": "Jenis harga",
+      "currency": "Mata uang",
+      "amount": "Jumlah",
+      "amountHint": "Angka dengan hingga 4 desimal, misalnya 1500.00.",
+      "active": "Aktif",
+      "toggleAria": "Aktif: {kind} dalam {currency}",
+      "editAria": "Ubah {kind} dalam {currency}",
+      "deleteAria": "Hapus {kind} dalam {currency}",
+      "deleteTitle": "Hapus harga ini?",
+      "deleteBody": "{kind} dalam {currency} akan dihapus. Harga yang dipakai pada pesanan tidak dapat dihapus; nonaktifkan saja.",
+      "addHeading": "Tambah atau perbarui harga",
+      "editHeading": "Ubah harga",
+      "addPrice": "Simpan harga",
+      "cancelEdit": "Batalkan pengubahan",
+      "errors": {
+        "currency": "Masukkan kode mata uang 3 huruf",
+        "amount": "Masukkan jumlah dengan hingga 4 desimal"
+      }
+    },
+    "addonForm": {
+      "createTitle": "Add-on baru",
+      "editTitle": "Ubah add-on {name}",
+      "kind": "Penagihan",
+      "appliesTo": "Berlaku untuk",
+      "bothModels": "Kedua model",
+      "unit": "Satuan",
+      "unitHint": "Misalnya per instalasi, per hari, atau tetap.",
+      "isActiveHint": "Add-on nonaktif disembunyikan dari checkout.",
+      "errors": {
+        "slug": "Gunakan 2-59 huruf kecil, angka, atau tanda hubung, diawali huruf atau angka",
+        "name": "Masukkan 2 sampai 120 karakter",
+        "description": "Maksimal 1.000 karakter",
+        "unit": "Maksimal 40 karakter"
+      }
+    },
+    "toast": {
+      "planCreated": "Paket dibuat",
+      "planUpdated": "Paket diperbarui",
+      "planDeleted": "Paket dihapus",
+      "priceSaved": "Harga disimpan",
+      "priceDeleted": "Harga dihapus",
+      "addonCreated": "Add-on dibuat",
+      "addonUpdated": "Add-on diperbarui",
+      "addonDeleted": "Add-on dihapus"
+    },
+    "errors": {
+      "PLAN_KEY_TAKEN": "Paket dengan kunci ini sudah ada.",
+      "PLAN_IN_USE": "Paket ini memiliki pesanan, lisensi, langganan, atau permintaan penawaran. Nonaktifkan saja.",
+      "PRICE_IN_USE": "Harga ini tercantum pada pesanan. Nonaktifkan saja.",
+      "ADDON_KEY_TAKEN": "Add-on dengan kunci ini sudah ada.",
+      "ADDON_IN_USE": "Add-on ini tercantum pada pesanan. Nonaktifkan saja."
+    }
+  }
+}

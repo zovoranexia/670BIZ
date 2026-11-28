@@ -1,0 +1,129 @@
+{
+  "title": "Base de conhecimento",
+  "subtitle": "Artigos de ajuda para clientes e guias internos para a sua equipa.",
+  "newArticle": "Novo artigo",
+  "back": "Todos os artigos",
+  "searchPlaceholder": "Pesquisar artigos...",
+  "columns": {
+    "title": "Título",
+    "category": "Categoria",
+    "status": "Estado",
+    "visibility": "Visibilidade",
+    "language": "Idioma",
+    "feedback": "Visualizações e votos",
+    "views": "Visualizações",
+    "updated": "Atualizado"
+  },
+  "status": {
+    "DRAFT": "Rascunho",
+    "PUBLISHED": "Publicado",
+    "ARCHIVED": "Arquivado"
+  },
+  "visibility": {
+    "PUBLIC": "Público",
+    "INTERNAL": "Interno"
+  },
+  "locale": {
+    "en": "Inglês",
+    "pt": "Português",
+    "tet": "Tétum",
+    "id": "Indonésio"
+  },
+  "helpful": {
+    "yes": "Útil",
+    "no": "Não útil",
+    "question": "Este artigo foi útil?",
+    "thanks": "Obrigado pelo seu comentário"
+  },
+  "filters": {
+    "status": "Filtrar por estado",
+    "allStatuses": "Todos os estados",
+    "visibility": "Filtrar por visibilidade",
+    "allVisibilities": "Todas as visibilidades",
+    "language": "Filtrar por idioma",
+    "allLanguages": "Todos os idiomas"
+  },
+  "empty": {
+    "title": "Sem artigos",
+    "body": "Escreva o seu primeiro artigo de ajuda."
+  },
+  "categories": {
+    "title": "Categorias",
+    "new": "Nova categoria",
+    "all": "Todos os artigos",
+    "empty": "Ainda sem categorias",
+    "moveUp": "Mover {name} para cima",
+    "moveDown": "Mover {name} para baixo",
+    "edit": "Editar {name}",
+    "editTitle": "Editar categoria",
+    "deleteBody": "Só é possível eliminar categorias vazias.",
+    "slugHint": "Deixe vazio para gerar a partir do nome.",
+    "parent": "Categoria superior",
+    "noParent": "Nível principal",
+    "visibilityHint": "Os artigos de uma categoria interna nunca aparecem no centro de ajuda público."
+  },
+  "fields": {
+    "slug": "Identificador do endereço",
+    "visibility": "Visibilidade",
+    "title": "Título",
+    "category": "Categoria",
+    "language": "Idioma",
+    "status": "Estado",
+    "tags": "Etiquetas",
+    "excerpt": "Resumo",
+    "body": "Artigo"
+  },
+  "errors": {
+    "slug": "Use letras minúsculas, dígitos e hífenes simples",
+    "titleShort": "O título precisa de pelo menos 3 caracteres"
+  },
+  "editor": {
+    "translationOf": "Tradução de \"{title}\". Escreva o artigo no idioma selecionado.",
+    "slugHint": "Parte do endereço do artigo. Único por idioma.",
+    "noCategory": "Sem categoria",
+    "visibilityHint": "Os artigos públicos aparecem no centro de ajuda depois de publicados; os internos são para a sua equipa.",
+    "publishHint": "Pode guardar rascunhos. Publicar exige a permissão de publicação.",
+    "tagsHint": "Separe as etiquetas com vírgulas.",
+    "excerptHint": "Mostrado nas listas e nos resultados de pesquisa.",
+    "markdown": "Markdown",
+    "toolbar": "Formatação",
+    "format": {
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "heading": "Título",
+      "ul": "Lista com marcas",
+      "ol": "Lista numerada",
+      "quote": "Citação",
+      "code": "Código",
+      "link": "Ligação"
+    },
+    "view": "Vista do editor",
+    "write": "Escrever",
+    "preview": "Pré-visualização",
+    "previewEmpty": "Ainda nada para pré-visualizar.",
+    "safeNote": "A pré-visualização é apresentada em segurança: o HTML no texto aparece como texto simples e só são mantidas ligações http, https, mailto e tel.",
+    "newTranslation": "Nova tradução",
+    "editTitle": "Editar artigo"
+  },
+  "actions": {
+    "publish": "Publicar",
+    "unpublish": "Passar a rascunho",
+    "deleteBody": "Este artigo será eliminado. Esta ação não pode ser anulada."
+  },
+  "meta": {
+    "title": "Detalhes do artigo",
+    "category": "Categoria",
+    "language": "Idioma",
+    "slug": "Identificador",
+    "author": "Autor",
+    "published": "Publicado",
+    "updated": "Atualizado",
+    "views": "{count} visualizações"
+  },
+  "translations": {
+    "title": "Traduções",
+    "none": "Ainda sem traduções.",
+    "add": "Adicionar uma tradução",
+    "pick": "Escolha um idioma"
+  }
+}

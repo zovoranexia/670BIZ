@@ -1,11 +1,12 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, HttpCode, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { z } from 'zod';
 import type { AuthContext } from '../common/auth-context.js';
 import { Audit, Ctx, RequirePermission, Validate } from '../common/decorators.js';
 import { idParam } from '../common/pagination.js';
+import { ContactsIoService } from './contacts-io.service.js';
 import { ContactsService } from './contacts.service.js';
-import { addressBody, addressPatch, contactAddressParams, contactCreate, contactListQuery, contactUpdate, supplierCreate, customFieldBody, customFieldPatch, customFieldQuery, groupBody, groupPatch, interactionBody, interactionQuery } from './crm.schemas.js';
+import { addressBody, addressPatch, contactAddressParams, contactCreate, contactExportQuery, contactImportBody, contactListQuery, contactUpdate, supplierCreate, customFieldBody, customFieldPatch, customFieldQuery, groupBody, groupPatch, interactionBody, interactionQuery } from './crm.schemas.js';
 import { CustomFieldsService } from './custom-fields.service.js';
 import { InteractionsService } from './interactions.service.js';
 
@@ -16,6 +17,7 @@ export class ContactsController {
     private readonly contacts: ContactsService,
     private readonly customFields: CustomFieldsService,
     private readonly interactions: InteractionsService,
+    private readonly io: ContactsIoService,
   ) {}
 
   // ------------------------------------------------------------------ contacts
@@ -24,6 +26,33 @@ export class ContactsController {
   @Validate({ query: contactListQuery })
   listContacts(@Ctx() ctx: AuthContext, @Query() q: z.infer<typeof contactListQuery>) {
     return this.contacts.list(ctx, q, 'contact');
+  }
+
+  @Get('contacts/export')
+  @RequirePermission('contact:export')
+  @Validate({ query: contactExportQuery })
+  @Audit('contact.export', 'Contact')
+  @Header('Content-Type', 'text/csv; charset=utf-8')
+  @Header('Content-Disposition', 'attachment; filename="contacts.csv"')
+  @Header('Cache-Control', 'no-store')
+  exportContacts(@Ctx() ctx: AuthContext, @Query() q: z.infer<typeof contactExportQuery>) {
+    return this.io.exportCsv(ctx, q);
+  }
+
+  @Post('contacts/import')
+  @HttpCode(200)
+  @RequirePermission('contact:create')
+  @Validate({ body: contactImportBody })
+  @Audit('contact.import', 'Contact')
+  importContacts(@Ctx() ctx: AuthContext, @Body() b: z.infer<typeof contactImportBody>) {
+    return this.io.importRows(ctx, b.rows, b.dryRun);
+  }
+
+  /** Members who can own contacts (the owner picker; user:read is not needed for this). */
+  @Get('owners')
+  @RequirePermission('contact:read')
+  owners(@Ctx() ctx: AuthContext) {
+    return this.io.owners(ctx);
   }
 
   @Get('contacts/:id')

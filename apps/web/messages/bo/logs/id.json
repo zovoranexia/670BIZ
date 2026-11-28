@@ -1,0 +1,178 @@
+{
+  "activity": {
+    "title": "Log aktivitas",
+    "subtitle": "Siapa melakukan apa, dan kapan. Setiap perubahan di organisasi Anda dicatat di sini.",
+    "caption": "Entri log aktivitas",
+    "searchPlaceholder": "Cari aksi atau data...",
+    "empty": "Belum ada aktivitas tercatat",
+    "apiKey": "Kunci API",
+    "system": "Sistem",
+    "openDetail": "Buka detail {action}",
+    "exporting": "Mengekspor...",
+    "exportEmpty": "Tidak ada yang dapat diekspor untuk filter ini.",
+    "exportFailed": "Ekspor gagal. Silakan coba lagi.",
+    "exportDone": "{count} entri diekspor.",
+    "exportTruncated": "{count} entri terbaru dari {total} diekspor. Persempit filter untuk mengekspor sisanya.",
+    "columns": {
+      "when": "Waktu",
+      "actor": "Pelaku",
+      "action": "Aksi",
+      "entity": "Data",
+      "ip": "Alamat IP"
+    },
+    "filters": {
+      "userId": "ID pengguna",
+      "user": "Pengguna",
+      "allUsers": "Semua pengguna",
+      "action": "Aksi",
+      "actionPlaceholder": "Aksi, mis. invoice.",
+      "entityType": "Jenis data",
+      "entityPlaceholder": "Jenis, mis. Invoice"
+    },
+    "detail": {
+      "title": "Detail aktivitas",
+      "when": "Waktu",
+      "actor": "Pelaku",
+      "action": "Aksi",
+      "entity": "Data",
+      "ip": "Alamat IP",
+      "userAgent": "Peramban / klien",
+      "changes": "Perubahan"
+    }
+  },
+  "diff": {
+    "none": "Tidak ada perubahan yang tercatat untuk entri ini.",
+    "summary": "{added} ditambahkan, {removed} dihapus, {changed} diubah",
+    "hideUnchanged": "Sembunyikan yang tidak berubah",
+    "showUnchanged": "Tampilkan yang tidak berubah ({count})",
+    "showDiff": "Tampilkan perbedaan",
+    "showRaw": "Tampilkan JSON mentah",
+    "caption": "Perbedaan per kolom",
+    "change": "Perubahan",
+    "field": "Kolom",
+    "before": "Sebelum",
+    "after": "Sesudah",
+    "onlyUnchanged": "Tidak ada yang berubah.",
+    "added": "Ditambahkan",
+    "removed": "Dihapus",
+    "changed": "Diubah",
+    "same": "Tidak berubah"
+  },
+  "emails": {
+    "title": "Log email",
+    "subtitle": "Setiap email yang dikirim atau dicoba dikirim platform untuk organisasi Anda.",
+    "caption": "Email keluar",
+    "searchPlaceholder": "Cari penerima atau subjek...",
+    "empty": "Belum ada email",
+    "errorLabel": "Kesalahan",
+    "retryNote": "Pesan yang gagal dicoba ulang secara otomatis oleh layanan email. Kesalahan dan jumlah percobaan ditampilkan pada setiap pesan.",
+    "columns": {
+      "queued": "Masuk antrean",
+      "to": "Penerima",
+      "subject": "Subjek",
+      "template": "Templat",
+      "status": "Status",
+      "attempts": "Percobaan",
+      "sent": "Terkirim"
+    },
+    "status": {
+      "QUEUED": "Dalam antrean",
+      "SENT": "Terkirim",
+      "FAILED": "Gagal",
+      "BOUNCED": "Terpental"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "Semua status",
+      "template": "Kunci templat"
+    }
+  },
+  "jobs": {
+    "title": "Log pekerjaan",
+    "subtitle": "Pekerjaan latar belakang: email, PDF, penagihan, webhook, dan provisioning.",
+    "caption": "Pekerjaan latar belakang",
+    "searchPlaceholder": "Cari pekerjaan atau kesalahan...",
+    "empty": "Belum ada pekerjaan tercatat",
+    "errorLabel": "Kesalahan",
+    "ms": "{ms} ms",
+    "columns": {
+      "created": "Dibuat",
+      "queue": "Antrean",
+      "job": "Pekerjaan",
+      "status": "Status",
+      "attempts": "Percobaan",
+      "duration": "Durasi"
+    },
+    "status": {
+      "WAITING": "Menunggu",
+      "ACTIVE": "Berjalan",
+      "COMPLETED": "Selesai",
+      "FAILED": "Gagal",
+      "DELAYED": "Tertunda"
+    },
+    "filters": {
+      "queue": "Antrean",
+      "status": "Status",
+      "allStatuses": "Semua status",
+      "jobName": "Nama pekerjaan"
+    },
+    "queues": {
+      "title": "Kedalaman antrean",
+      "unavailable": "Jumlah antrean tidak dapat dimuat. Anda mungkin tidak memiliki akses ke kesehatan sistem.",
+      "platformOnly": "Antrean dipakai bersama oleh semua organisasi, sehingga hanya terlihat oleh organisasi platform.",
+      "waiting": "Menunggu",
+      "active": "Berjalan",
+      "failed": "Gagal",
+      "delayed": "Tertunda"
+    }
+  },
+  "health": {
+    "title": "Kesehatan sistem",
+    "subtitle": "Status langsung basis data, cache, antrean, dan layanan latar belakang.",
+    "pause": "Jeda penyegaran otomatis",
+    "resume": "Lanjutkan penyegaran otomatis",
+    "refresh": "Segarkan sekarang",
+    "overall": "Status keseluruhan",
+    "checkedAt": "Diperiksa pukul {time}",
+    "autoOn": "Disegarkan setiap {seconds} detik",
+    "autoOff": "Penyegaran otomatis dijeda",
+    "refreshFailed": "Penyegaran terakhir gagal. Menampilkan hasil sebelumnya.",
+    "announce": "Status sistem: {status}",
+    "status": {
+      "ok": "Sehat",
+      "degraded": "Menurun",
+      "down": "Mati",
+      "disabled": "Nonaktif"
+    },
+    "cards": {
+      "database": "Basis data",
+      "redis": "Cache Redis",
+      "worker": "Layanan latar belakang",
+      "queues": "Antrean",
+      "failedJobs": "Pekerjaan gagal, 24 jam terakhir"
+    },
+    "worker": {
+      "connected": "Layanan terhubung: {count}",
+      "none": "Tidak ada layanan yang terhubung",
+      "platformOnly": "Koneksi layanan hanya terlihat oleh organisasi platform.",
+      "lastJob": "Pekerjaan terakhir {time} ({status})",
+      "noJobs": "Belum ada pekerjaan yang dijalankan"
+    },
+    "queues": {
+      "platformOnly": "Antrean dipakai bersama oleh semua organisasi, sehingga hanya terlihat oleh organisasi platform.",
+      "caption": "Kedalaman antrean dan layanan",
+      "queue": "Antrean",
+      "waiting": "Menunggu",
+      "active": "Berjalan",
+      "failed": "Gagal",
+      "delayed": "Tertunda",
+      "workers": "Layanan",
+      "state": "Status",
+      "degradedHint": "Menurun: sebuah antrean memiliki pekerjaan menunggu tetapi tidak ada layanan yang terhubung, atau antrean tidak dapat dibaca."
+    },
+    "unavailable": "Tidak tersedia",
+    "failedHint": "Pekerjaan yang berakhir gagal",
+    "latency": "Merespons dalam {ms} ms",
+    "redisDisabled": "Antrean dimatikan di lingkungan ini."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "title": "Knowledge base",
+  "subtitle": "Help articles for customers and internal how-tos for your team.",
+  "newArticle": "New article",
+  "back": "All articles",
+  "searchPlaceholder": "Search articles...",
+  "columns": {
+    "title": "Title",
+    "category": "Category",
+    "status": "Status",
+    "visibility": "Visibility",
+    "language": "Language",
+    "feedback": "Views and votes",
+    "views": "Views",
+    "updated": "Updated"
+  },
+  "status": {
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived"
+  },
+  "visibility": {
+    "PUBLIC": "Public",
+    "INTERNAL": "Internal"
+  },
+  "locale": {
+    "en": "English",
+    "pt": "Portuguese",
+    "tet": "Tetum",
+    "id": "Indonesian"
+  },
+  "helpful": {
+    "yes": "Helpful",
+    "no": "Not helpful",
+    "question": "Was this article helpful?",
+    "thanks": "Thanks for the feedback"
+  },
+  "filters": {
+    "status": "Filter by status",
+    "allStatuses": "All statuses",
+    "visibility": "Filter by visibility",
+    "allVisibilities": "All visibilities",
+    "language": "Filter by language",
+    "allLanguages": "All languages"
+  },
+  "empty": {
+    "title": "No articles",
+    "body": "Write your first help article."
+  },
+  "categories": {
+    "title": "Categories",
+    "new": "New category",
+    "all": "All articles",
+    "empty": "No categories yet",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "edit": "Edit {name}",
+    "editTitle": "Edit category",
+    "deleteBody": "Only empty categories can be deleted.",
+    "slugHint": "Leave empty to generate it from the name.",
+    "parent": "Parent category",
+    "noParent": "Top level",
+    "visibilityHint": "Articles in an internal category never appear on the public help center."
+  },
+  "fields": {
+    "slug": "URL slug",
+    "visibility": "Visibility",
+    "title": "Title",
+    "category": "Category",
+    "language": "Language",
+    "status": "Status",
+    "tags": "Tags",
+    "excerpt": "Summary",
+    "body": "Article"
+  },
+  "errors": {
+    "slug": "Use lowercase letters, digits and single dashes",
+    "titleShort": "The title needs at least 3 characters"
+  },
+  "editor": {
+    "translationOf": "Translation of \"{title}\". Write the article in the selected language.",
+    "slugHint": "Part of the article address. Unique per language.",
+    "noCategory": "No category",
+    "visibilityHint": "Public articles appear on the help center once published; internal articles are for your team.",
+    "publishHint": "You can save drafts. Publishing needs the publish permission.",
+    "tagsHint": "Separate tags with commas.",
+    "excerptHint": "Shown in lists and search results.",
+    "markdown": "Markdown",
+    "toolbar": "Formatting",
+    "format": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "heading": "Heading",
+      "ul": "Bulleted list",
+      "ol": "Numbered list",
+      "quote": "Quote",
+      "code": "Code",
+      "link": "Link"
+    },
+    "view": "Editor view",
+    "write": "Write",
+    "preview": "Preview",
+    "previewEmpty": "Nothing to preview yet.",
+    "safeNote": "The preview is rendered safely: HTML in the text is shown as plain text and only http, https, mailto and tel links are kept.",
+    "newTranslation": "New translation",
+    "editTitle": "Edit article"
+  },
+  "actions": {
+    "publish": "Publish",
+    "unpublish": "Move to draft",
+    "deleteBody": "This article will be deleted. This cannot be undone."
+  },
+  "meta": {
+    "title": "Article details",
+    "category": "Category",
+    "language": "Language",
+    "slug": "Slug",
+    "author": "Author",
+    "published": "Published",
+    "updated": "Updated",
+    "views": "{count} views"
+  },
+  "translations": {
+    "title": "Translations",
+    "none": "No translations yet.",
+    "add": "Add a translation",
+    "pick": "Choose a language"
+  }
+}

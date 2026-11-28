@@ -1,0 +1,809 @@
+{
+  "releases": {
+    "title": "Releases",
+    "subtitle": "Versioned product archives that customers with active updates can download.",
+    "new": "New release",
+    "searchPlaceholder": "Search version or title",
+    "empty": {
+      "title": "No releases yet",
+      "body": "Create a release, attach its files and publish it."
+    },
+    "filters": {
+      "label": "Filter by state",
+      "all": "All releases",
+      "published": "Published",
+      "draft": "Drafts"
+    },
+    "columns": {
+      "version": "Version",
+      "title": "Title",
+      "channel": "Channel",
+      "status": "Status",
+      "publishedAt": "Published",
+      "artifacts": "Files",
+      "downloads": "Downloads"
+    },
+    "channel": {
+      "STABLE": "Stable",
+      "BETA": "Beta"
+    },
+    "status": {
+      "PUBLISHED": "Published",
+      "DRAFT": "Draft"
+    },
+    "artifactKind": {
+      "SOURCE_ARCHIVE": "Source archive",
+      "DOCKER_BUNDLE": "Docker bundle",
+      "MIGRATION_SCRIPTS": "Migration scripts",
+      "DOCUMENTATION": "Documentation"
+    },
+    "form": {
+      "createTitle": "New release",
+      "editTitle": "Edit release {version}",
+      "version": "Version",
+      "versionHint": "Semantic version, for example 1.4.0. It cannot be changed later.",
+      "versionLocked": "The version cannot be changed after creation.",
+      "channel": "Channel",
+      "title": "Title",
+      "optional": "optional",
+      "notes": "Release notes",
+      "notesHint": "Plain text or Markdown. Shown to customers next to the download.",
+      "requirements": "Requirements",
+      "requirementsHint": "Minimum runtime versions, for example node >=22.",
+      "reqKey": "Name",
+      "reqValue": "Version or value",
+      "addRequirement": "Add requirement",
+      "removeRequirement": "Remove requirement {n}",
+      "errors": {
+        "version": "Use semantic versioning, for example 1.4.0",
+        "titleLong": "At most 200 characters",
+        "notesLong": "At most 50,000 characters",
+        "reqKey": "Enter a name of up to 60 characters",
+        "reqValue": "At most 120 characters"
+      }
+    },
+    "artifactForm": {
+      "title": "Add file",
+      "description": "Register a file that belongs to this release.",
+      "note": "This registers a reference only. There is no upload here: the file must already exist in the releases storage at the path below, otherwise customers cannot download it.",
+      "kind": "File type",
+      "filename": "File name",
+      "storageKey": "Storage path",
+      "storageKeyHint": "Relative to the releases storage root, without leading slash or \"..\".",
+      "size": "Size in bytes",
+      "sizeHint": "Exact size of the stored file.",
+      "sha256": "SHA-256 checksum",
+      "sha256Hint": "64 hexadecimal characters. Customers can use it to verify the download.",
+      "errors": {
+        "filename": "Enter a file name without slashes or quotes (up to 200 characters)",
+        "storageKey": "Use a relative path without \"..\", backslashes or a drive letter",
+        "size": "Enter the size as a whole number of bytes",
+        "sha256": "Enter 64 hexadecimal characters"
+      }
+    },
+    "detail": {
+      "back": "All releases",
+      "subtitle": "Release details, notes and downloadable files.",
+      "overview": "Overview",
+      "created": "Created",
+      "noNotes": "No release notes.",
+      "publish": "Publish",
+      "publishTitle": "Publish this release?",
+      "publishBody": "Customers whose updates period covers today can download it immediately. The publication date decides who is entitled.",
+      "unpublish": "Unpublish",
+      "unpublishTitle": "Unpublish this release?",
+      "unpublishBody": "It disappears from customer downloads until you publish it again.",
+      "deleteTitle": "Delete release {version}?",
+      "deleteBody": "Only releases that were never published or downloaded can be deleted. This cannot be undone.",
+      "files": "Files",
+      "filesHint": "Metadata of the stored archives. Customers download the files from the Client Hub.",
+      "addFile": "Add file",
+      "noFiles": "No files yet",
+      "noFilesBody": "A release needs at least one file before it can be published.",
+      "cols": {
+        "kind": "Type",
+        "file": "File",
+        "size": "Size",
+        "sha256": "SHA-256"
+      },
+      "copySha": "Copy checksum",
+      "copied": "Copied",
+      "removeFileTitle": "Remove this file?",
+      "removeFileBody": "{name} will no longer be listed for this release. Files that were already downloaded are kept for the audit trail.",
+      "removeFileAria": "Remove {name}"
+    },
+    "toast": {
+      "created": "Release created",
+      "updated": "Release updated",
+      "published": "Release published",
+      "unpublished": "Release unpublished",
+      "deleted": "Release deleted",
+      "artifactAdded": "File added",
+      "artifactRemoved": "File removed"
+    },
+    "errors": {
+      "RELEASE_VERSION_TAKEN": "A release with this version already exists.",
+      "RELEASE_EMPTY": "Add at least one file before publishing.",
+      "RELEASE_IN_USE": "Published or downloaded releases cannot be deleted. Unpublish it instead.",
+      "ARTIFACT_DOWNLOADED": "This file has been downloaded and is kept for the audit trail.",
+      "INVALID_STORAGE_PATH": "The storage path is not valid."
+    }
+  },
+  "hosting": {
+    "title": "Hosting subscriptions",
+    "subtitle": "Managed hosting customers, their servers and backups.",
+    "searchPlaceholder": "Search number, customer or domain",
+    "empty": {
+      "title": "No hosting subscriptions",
+      "body": "Subscriptions are created when a managed hosting order is paid."
+    },
+    "filters": {
+      "label": "Filter by status",
+      "all": "All statuses"
+    },
+    "columns": {
+      "number": "Number",
+      "customer": "Customer",
+      "plan": "Plan",
+      "status": "Status",
+      "interval": "Billing",
+      "amount": "Amount",
+      "periodEnd": "Period ends",
+      "instance": "Server"
+    },
+    "status": {
+      "PROVISIONING": "Provisioning",
+      "ACTIVE": "Active",
+      "PAST_DUE": "Past due",
+      "SUSPENDED": "Suspended",
+      "CANCELLED": "Cancelled"
+    },
+    "instanceStatus": {
+      "PROVISIONING": "Provisioning",
+      "ONLINE": "Online",
+      "DEGRADED": "Degraded",
+      "OFFLINE": "Offline",
+      "MAINTENANCE": "Maintenance",
+      "DECOMMISSIONED": "Decommissioned"
+    },
+    "backupStatus": {
+      "SUCCESS": "Successful",
+      "FAILED": "Failed"
+    },
+    "interval": {
+      "MONTHLY": "Monthly",
+      "ANNUAL": "Annual"
+    },
+    "cancelsAtEnd": "(cancels)",
+    "noInstance": "No server",
+    "actions": {
+      "suspend": "Suspend",
+      "resume": "Resume",
+      "cancelSubscription": "Cancel subscription"
+    },
+    "confirm": {
+      "suspendTitle": "Suspend {number}?",
+      "suspendBody": "The subscription is marked as suspended. The customer's hosted service may be switched off according to your hosting policy.",
+      "resumeTitle": "Resume {number}?",
+      "resumeBody": "The subscription becomes active again.",
+      "cancelTitle": "Cancel {number}?",
+      "cancelBody": "The subscription is cancelled and its recurring invoice stops. This cannot be undone."
+    },
+    "form": {
+      "subscriptionTitle": "Edit {number}",
+      "status": "Status",
+      "slaTier": "Service level",
+      "slaTierHint": "For example standard or premium.",
+      "customDomain": "Custom domain",
+      "optional": "optional",
+      "cancelAtPeriodEnd": "Cancel at period end",
+      "cancelAtPeriodEndHint": "The subscription is not renewed after the current period.",
+      "errors": {
+        "slaTier": "At most 40 characters",
+        "domain": "At most 253 characters"
+      }
+    },
+    "instanceForm": {
+      "createTitle": "Create server",
+      "editTitle": "Edit server",
+      "description": "The monitored instance that serves this subscription.",
+      "name": "Server name",
+      "status": "Server status",
+      "domain": "Domain",
+      "ip": "IP address",
+      "region": "Region",
+      "provider": "Provider",
+      "appVersion": "Application version",
+      "lastHealthCheck": "Last health check",
+      "uptime": "Uptime (30 days)",
+      "percentHint": "Percentages from 0 to 100, up to two decimals.",
+      "cpu": "CPU",
+      "memory": "Memory",
+      "disk": "Disk usage",
+      "sslExpires": "SSL certificate expires",
+      "notes": "Notes",
+      "errors": {
+        "long": "Too long",
+        "percent": "Enter a percentage from 0 to 100 with up to two decimals",
+        "notes": "At most 2,000 characters"
+      }
+    },
+    "backupForm": {
+      "title": "Record backup",
+      "description": "Log a backup that was taken for this server.",
+      "status": "Result",
+      "takenAt": "Taken at",
+      "takenAtHint": "Leave empty to use the current time.",
+      "size": "Size in bytes",
+      "sizeHint": "Whole number of bytes.",
+      "storageKey": "Storage path",
+      "retentionUntil": "Keep until",
+      "error": "Error message",
+      "errors": {
+        "size": "Enter the size as a whole number of bytes",
+        "storageKey": "Use a relative path without \"..\", backslashes or a drive letter",
+        "error": "At most 500 characters"
+      }
+    },
+    "detail": {
+      "back": "All hosting subscriptions",
+      "subscription": "Subscription",
+      "billing": "Recurring fee",
+      "period": "Current period",
+      "renewal": "Renewal",
+      "endsAtPeriod": "Ends on {date}, not renewed",
+      "renewsOn": "Renews on {date}",
+      "nextInvoice": "Next invoice",
+      "order": "Order",
+      "cancelledAt": "Cancelled on",
+      "instance": "Server",
+      "editInstance": "Edit server",
+      "noInstance": "No server yet",
+      "noInstanceBody": "Create the server record to monitor health and backups. The subscription becomes active when the server first goes online.",
+      "createInstance": "Create server",
+      "location": "Provider / region / IP",
+      "lastBackup": "Last successful backup",
+      "backups": "Backups",
+      "recordBackup": "Record backup",
+      "noBackups": "No backups recorded",
+      "noBackupsBody": "Backups you record here appear in this list and in the customer's Client Hub.",
+      "cols": {
+        "takenAt": "Taken",
+        "size": "Size",
+        "retention": "Keep until",
+        "note": "Note"
+      }
+    },
+    "toast": {
+      "subscriptionUpdated": "Subscription updated",
+      "suspended": "Subscription suspended",
+      "resumed": "Subscription resumed",
+      "instanceCreated": "Server created",
+      "instanceUpdated": "Server updated",
+      "backupRecorded": "Backup recorded"
+    },
+    "errors": {
+      "INSTANCE_EXISTS": "This subscription already has a server."
+    }
+  },
+  "pricing": {
+    "title": "Pricing",
+    "subtitle": "Plans, prices and add-ons shown on the website and used at checkout.",
+    "tabs": {
+      "plans": "Plans",
+      "addons": "Add-ons"
+    },
+    "model": {
+      "PERPETUAL_LICENSE": "Perpetual license",
+      "MANAGED_HYBRID": "Managed hybrid"
+    },
+    "priceKind": {
+      "LICENSE_ONE_TIME": "License (one time)",
+      "SETUP_FEE": "Setup fee",
+      "HOSTING_MONTHLY": "Hosting (monthly)",
+      "HOSTING_ANNUAL": "Hosting (annual)",
+      "SUPPORT_RENEWAL_ANNUAL": "Support renewal (annual)"
+    },
+    "addonKind": {
+      "ONE_TIME": "One time",
+      "RECURRING_MONTHLY": "Monthly",
+      "RECURRING_ANNUAL": "Annual"
+    },
+    "plans": {
+      "new": "New plan",
+      "empty": "No plans yet",
+      "emptyBody": "Create a plan and add its prices.",
+      "featured": "Featured",
+      "installations": "Installations",
+      "users": "Users",
+      "unlimited": "Unlimited",
+      "updates": "Updates included",
+      "months": "{count, plural, one {# month} other {# months}}",
+      "support": "Support",
+      "sourceCode": "Source code",
+      "whiteLabel": "White label",
+      "prices": "Prices",
+      "noPrices": "No prices yet",
+      "managePrices": "Prices",
+      "editAria": "Edit plan {name}",
+      "deleteAria": "Delete plan {name}",
+      "deleteTitle": "Delete plan {name}?",
+      "deleteBody": "Plans with orders, licenses, subscriptions or quote requests cannot be deleted; deactivate them instead."
+    },
+    "addons": {
+      "new": "New add-on",
+      "empty": "No add-ons yet",
+      "emptyBody": "Add-ons are optional extras customers can add to an order.",
+      "cols": {
+        "name": "Add-on",
+        "kind": "Billing",
+        "appliesTo": "Applies to",
+        "price": "Price",
+        "status": "Status"
+      },
+      "editAria": "Edit add-on {name}",
+      "deleteAria": "Delete add-on {name}",
+      "deleteTitle": "Delete add-on {name}?",
+      "deleteBody": "Add-ons that appear on orders cannot be deleted; deactivate them instead."
+    },
+    "planForm": {
+      "createTitle": "New plan",
+      "editTitle": "Edit plan {name}",
+      "optional": "optional",
+      "key": "Key",
+      "keyHint": "Lowercase letters, digits and dashes. It cannot be changed later.",
+      "keyLocked": "The key cannot be changed after creation.",
+      "model": "Model",
+      "name": "Name",
+      "tagline": "Tagline",
+      "description": "Description",
+      "features": "Features",
+      "featuresHint": "One line per feature, shown on the pricing table.",
+      "featureN": "Feature {n}",
+      "addFeature": "Add feature",
+      "maxInstallations": "Production installations",
+      "blankMeansNone": "Leave empty if not applicable.",
+      "maxUsers": "Maximum users",
+      "blankMeansUnlimited": "Leave empty for unlimited.",
+      "updateMonths": "Included update months",
+      "supportLevel": "Support level",
+      "sortOrder": "Sort order",
+      "includesSourceCode": "Includes source code",
+      "whiteLabel": "White label",
+      "isFeatured": "Featured",
+      "isFeaturedHint": "Highlighted on the pricing page.",
+      "isActive": "Active",
+      "isActiveHint": "Inactive plans are hidden from the website and checkout.",
+      "translations": "Translations",
+      "translationsHint": "Optional name, tagline and description per language. Empty fields fall back to English.",
+      "lang": {
+        "pt": "Portuguese",
+        "tet": "Tetum",
+        "id": "Indonesian"
+      },
+      "errors": {
+        "slug": "Use 2-59 lowercase letters, digits or dashes, starting with a letter or digit",
+        "name": "Enter 2 to 120 characters",
+        "tagline": "At most 200 characters",
+        "description": "At most 2,000 characters",
+        "feature": "At most 200 characters",
+        "integer": "Enter a valid whole number in the allowed range",
+        "supportLevel": "At most 30 characters"
+      }
+    },
+    "priceForm": {
+      "title": "Prices of {name}",
+      "description": "One price per type and currency. Saving an existing combination changes its amount.",
+      "empty": "No prices yet",
+      "emptyBody": "Add the first price below.",
+      "kind": "Price type",
+      "currency": "Currency",
+      "amount": "Amount",
+      "amountHint": "Digits with up to 4 decimals, for example 1500.00.",
+      "active": "Active",
+      "toggleAria": "Active: {kind} in {currency}",
+      "editAria": "Edit {kind} in {currency}",
+      "deleteAria": "Delete {kind} in {currency}",
+      "deleteTitle": "Delete this price?",
+      "deleteBody": "{kind} in {currency} will be removed. Prices used on orders cannot be deleted; deactivate them instead.",
+      "addHeading": "Add or update a price",
+      "editHeading": "Edit price",
+      "addPrice": "Save price",
+      "cancelEdit": "Cancel editing",
+      "errors": {
+        "currency": "Enter a 3-letter currency code",
+        "amount": "Enter an amount with up to 4 decimals"
+      }
+    },
+    "addonForm": {
+      "createTitle": "New add-on",
+      "editTitle": "Edit add-on {name}",
+      "kind": "Billing",
+      "appliesTo": "Applies to",
+      "bothModels": "Both models",
+      "unit": "Unit",
+      "unitHint": "For example per installation, per day or flat.",
+      "isActiveHint": "Inactive add-ons are hidden from checkout.",
+      "errors": {
+        "slug": "Use 2-59 lowercase letters, digits or dashes, starting with a letter or digit",
+        "name": "Enter 2 to 120 characters",
+        "description": "At most 1,000 characters",
+        "unit": "At most 40 characters"
+      }
+    },
+    "toast": {
+      "planCreated": "Plan created",
+      "planUpdated": "Plan updated",
+      "planDeleted": "Plan deleted",
+      "priceSaved": "Price saved",
+      "priceDeleted": "Price deleted",
+      "addonCreated": "Add-on created",
+      "addonUpdated": "Add-on updated",
+      "addonDeleted": "Add-on deleted"
+    },
+    "errors": {
+      "PLAN_KEY_TAKEN": "A plan with this key already exists.",
+      "PLAN_IN_USE": "This plan has orders, licenses, subscriptions or quote requests. Deactivate it instead.",
+      "PRICE_IN_USE": "This price appears on orders. Deactivate it instead.",
+      "ADDON_KEY_TAKEN": "An add-on with this key already exists.",
+      "ADDON_IN_USE": "This add-on appears on orders. Deactivate it instead."
+    }
+  },
+  "shared": {
+    "noAccessTitle": "Platform team only",
+    "noAccess": "This area is only available to the 670Biz platform team. Your organization or role does not include it.",
+    "copied": "Copied to clipboard",
+    "yes": "Yes",
+    "no": "No",
+    "optional": "optional",
+    "customer": "Customer",
+    "email": "Email",
+    "model": {
+      "PERPETUAL_LICENSE": "Perpetual license",
+      "MANAGED_HYBRID": "Managed hybrid"
+    },
+    "interval": {
+      "MONTHLY": "Monthly",
+      "ANNUAL": "Annual"
+    },
+    "env": {
+      "PRODUCTION": "Production",
+      "STAGING": "Staging",
+      "DEVELOPMENT": "Development"
+    },
+    "hostingStatus": {
+      "PROVISIONING": "Provisioning",
+      "ACTIVE": "Active",
+      "PAST_DUE": "Past due",
+      "SUSPENDED": "Suspended",
+      "CANCELLED": "Cancelled"
+    }
+  },
+  "quotes": {
+    "title": "Quote requests",
+    "subtitle": "Prospects who asked for a quote from the estimator. Move each request through the pipeline.",
+    "caption": "B2B quote requests",
+    "searchPlaceholder": "Search number, company, contact or email...",
+    "empty": "No quote requests yet",
+    "emptyBody": "Requests from the public estimator will appear here.",
+    "noPlan": "No plan selected",
+    "unassigned": "Unassigned",
+    "perInterval": " ({interval})",
+    "interval": {
+      "MONTHLY": "monthly",
+      "ANNUAL": "annual"
+    },
+    "status": {
+      "NEW": "New",
+      "CONTACTED": "Contacted",
+      "QUOTED": "Quoted",
+      "NEGOTIATING": "Negotiating",
+      "WON": "Won",
+      "LOST": "Lost",
+      "SPAM": "Spam"
+    },
+    "view": {
+      "label": "View mode",
+      "board": "Board",
+      "table": "Table"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "assignee": "Assignee",
+      "allAssignees": "All assignees"
+    },
+    "columns": {
+      "number": "Number",
+      "company": "Company",
+      "plan": "Plan",
+      "estimate": "Estimate",
+      "status": "Status",
+      "assignee": "Assignee",
+      "created": "Received"
+    },
+    "board": {
+      "moved": "{number} moved to {status}",
+      "limited": "Showing the newest {shown} of {total} requests. Use the table view to see them all.",
+      "dropHere": "Drop a request here",
+      "noCards": "No requests",
+      "moveTo": "Move {number} to",
+      "hint": "Drag a card to another column, or use the select on each card to change its status with the keyboard."
+    },
+    "toast": {
+      "updated": "Quote request updated"
+    },
+    "detail": {
+      "title": "Quote request",
+      "back": "Back to quote requests",
+      "received": "Received {date}",
+      "request": "Request",
+      "company": "Company",
+      "contactName": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "country": "Country",
+      "industry": "Industry",
+      "employees": "Employees",
+      "users": "Expected users",
+      "plan": "Plan",
+      "interval": "Billing interval",
+      "locale": "Language",
+      "modules": "Modules of interest",
+      "addons": "Add-ons",
+      "needs": {
+        "dataMigration": "Data migration",
+        "gatewayIntegration": "Payment gateway integration",
+        "training": "Staff training"
+      },
+      "message": "Message from the prospect",
+      "estimate": {
+        "title": "Estimate shown to the prospect",
+        "setup": "One-time total",
+        "hosting": "Recurring total ({interval})",
+        "firstYear": "First-year total",
+        "caption": "Estimate breakdown",
+        "item": "Item",
+        "kind": "Type",
+        "qty": "Qty",
+        "amount": "Amount",
+        "recurring": "recurring",
+        "kinds": {
+          "setup": "Setup",
+          "addon": "Add-on",
+          "hosting": "Hosting",
+          "users": "Users",
+          "license": "License",
+          "renewal": "Renewal"
+        }
+      },
+      "utm": "Campaign tracking",
+      "pipeline": "Pipeline",
+      "statusLabel": "Status",
+      "assignedTo": "Assigned to",
+      "convert": {
+        "title": "Convert to order",
+        "done": "This request has been converted to an order.",
+        "openOrder": "Open the order",
+        "body": "Orders are created when the customer checks out. When this request is agreed, mark it as won and follow the resulting order in the Orders list.",
+        "markWon": "Mark as won",
+        "goOrders": "Go to orders"
+      },
+      "linkedContact": "Linked customer"
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "License and hosting orders placed through checkout.",
+    "caption": "License and hosting orders",
+    "searchPlaceholder": "Search number, customer or email...",
+    "empty": "No orders yet",
+    "columns": {
+      "number": "Order",
+      "customer": "Customer",
+      "plan": "Plan",
+      "status": "Status",
+      "total": "Total",
+      "invoice": "Invoice",
+      "created": "Placed"
+    },
+    "status": {
+      "PENDING_PAYMENT": "Awaiting payment",
+      "PAID": "Paid",
+      "PROVISIONING": "Provisioning",
+      "ACTIVE": "Active",
+      "CANCELLED": "Cancelled",
+      "REFUNDED": "Refunded",
+      "FAILED": "Failed"
+    },
+    "kind": {
+      "NEW": "New",
+      "RENEWAL": "Renewal",
+      "UPGRADE": "Upgrade",
+      "ADDON": "Add-on"
+    },
+    "invoiceStatus": {
+      "DRAFT": "Draft",
+      "SENT": "Sent",
+      "VIEWED": "Viewed",
+      "PARTIALLY_PAID": "Partially paid",
+      "PAID": "Paid",
+      "OVERDUE": "Overdue",
+      "VOID": "Void"
+    },
+    "licenseStatus": {
+      "PENDING": "Pending",
+      "ACTIVE": "Active",
+      "SUSPENDED": "Suspended",
+      "EXPIRED": "Expired",
+      "REVOKED": "Revoked"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "kind": "Order type",
+      "allKinds": "All types"
+    },
+    "result": {
+      "provisioned": "The order was provisioned.",
+      "already_provisioned": "This order was already provisioned. Nothing changed.",
+      "skipped": "The order is cancelled or refunded, so it was not provisioned."
+    },
+    "actions": {
+      "issueLicense": "Issue license",
+      "provision": "Provision order",
+      "issueBody": "Creates the license key for this order. Safe to repeat: an order is never provisioned twice.",
+      "provisionBody": "Runs provisioning for this order (license, renewal or hosting set-up). Safe to repeat: an order is never provisioned twice.",
+      "notPaidWarning": "The invoice of this order is not paid. Turn on the override below to provision it anyway, for example for a complimentary license.",
+      "force": "Provision even though the invoice is not paid",
+      "forceHint": "Use only for comped or manually settled orders. The action is recorded in the activity log.",
+      "reason": "Reason"
+    },
+    "detail": {
+      "title": "Order",
+      "back": "Back to orders",
+      "heading": "Order {number}",
+      "lines": "Order lines",
+      "linesCaption": "Lines of this order",
+      "description": "Description",
+      "qty": "Qty",
+      "unit": "Unit price",
+      "lineTotal": "Total",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "tax": "Tax",
+      "total": "Total",
+      "deliverables": "Delivered",
+      "licenses": "Licenses",
+      "noLicense": "No license issued yet",
+      "updatesUntil": "Updates until {date}",
+      "hosting": "Hosting subscriptions",
+      "noHosting": "No hosting subscription",
+      "project": "Implementation project",
+      "customer": "Customer",
+      "plan": "Plan",
+      "kind": "Order type",
+      "interval": "Billing interval",
+      "checkout": {
+        "title": "Checkout details",
+        "company": "Company",
+        "contactName": "Contact person",
+        "phone": "Phone",
+        "country": "Country",
+        "taxId": "Tax ID",
+        "domain": "Domain",
+        "paymentMethod": "Expected payment method",
+        "users": "Users",
+        "notes": "Customer notes"
+      },
+      "invoice": {
+        "title": "Payment",
+        "balance": "Balance due",
+        "payNote": "Payment is recorded on the linked invoice. Once the invoice is paid, the order is provisioned automatically.",
+        "open": "Open invoice",
+        "none": "This order has no invoice."
+      },
+      "timeline": {
+        "title": "Timeline",
+        "created": "Order placed",
+        "paid": "Paid",
+        "provisioned": "Provisioned"
+      }
+    }
+  },
+  "licenses": {
+    "title": "Licenses",
+    "subtitle": "Issued license keys, their limits and the domains they are bound to.",
+    "caption": "Issued licenses",
+    "searchPlaceholder": "Search key, customer or email...",
+    "empty": "No licenses issued yet",
+    "columns": {
+      "key": "License key",
+      "customer": "Customer",
+      "plan": "Plan",
+      "status": "Status",
+      "installations": "Installations",
+      "updatesUntil": "Updates until",
+      "lastCheckIn": "Last check-in"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "ACTIVE": "Active",
+      "SUSPENDED": "Suspended",
+      "EXPIRED": "Expired",
+      "REVOKED": "Revoked"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "actions": {
+      "revoke": "Revoke",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "revokeBody": "Revoking is final: the key stops working and cannot be reactivated.",
+      "suspendBody": "A suspended license stops validating until it is reactivated.",
+      "reactivateBody": "The license will validate again.",
+      "revokeWarning": "This cannot be undone. The customer's installations will no longer validate.",
+      "reason": "Reason",
+      "reasonHint": "Enter at least 3 characters."
+    },
+    "detail": {
+      "title": "License",
+      "back": "Back to licenses",
+      "heading": "{plan} license",
+      "key": {
+        "title": "License key",
+        "show": "Show key",
+        "hide": "Hide key",
+        "copy": "Copy key"
+      },
+      "limits": {
+        "title": "Limits and entitlements",
+        "maxInstallations": "Production installations",
+        "productionUsed": "in use",
+        "maxUsers": "Maximum users",
+        "unlimited": "Unlimited",
+        "whiteLabel": "White label",
+        "updatesUntil": "Updates until",
+        "supportUntil": "Support until",
+        "downloads": "Release downloads",
+        "notes": "Internal notes"
+      },
+      "overview": "Overview",
+      "plan": "Plan",
+      "order": "Origin order",
+      "issuedAt": "Issued",
+      "lastCheckIn": "Last check-in",
+      "never": "Never",
+      "revokedAt": "Revoked on",
+      "reason": "Reason"
+    },
+    "edit": {
+      "title": "Edit license",
+      "description": "Change limits and entitlement dates. The key itself never changes.",
+      "maxHint": "{used} production installation(s) are active now. The limit cannot be lower.",
+      "usersHint": "Leave empty for unlimited users."
+    },
+    "activations": {
+      "title": "Activations and domain bindings",
+      "none": "No domains are bound to this license yet.",
+      "caption": "Domains bound to this license",
+      "domain": "Domain",
+      "environment": "Environment",
+      "status": "Status",
+      "version": "Version",
+      "activated": "Activated",
+      "lastCheckIn": "Last check-in",
+      "actions": "Actions",
+      "deactivate": "Deactivate",
+      "deactivated": "Domain deactivated",
+      "confirmTitle": "Deactivate this domain?",
+      "confirmBody": "{domain} will no longer validate and its installation slot is freed. The customer can activate it again later.",
+      "state": {
+        "ACTIVE": "Active",
+        "DEACTIVATED": "Deactivated"
+      }
+    }
+  }
+}

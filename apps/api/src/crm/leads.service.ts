@@ -221,11 +221,11 @@ export class LeadsService {
 
   // ------------------------------------------------------------------ pipeline
   /** Per stage: lead count, sum of expectedValue and weighted value (value x stage probability; lost leads weigh 0). */
-  async pipeline(ctx: AuthContext, ownerId?: string) {
+  async pipeline(ctx: AuthContext, ownerId?: string, search?: string) {
     const db = this.prisma.tenant(ctx.orgId);
     const [stages, groups] = await Promise.all([
       db.leadStage.findMany({ orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }] }),
-      db.lead.groupBy({ by: ['stageId', 'status'], where: ownerId ? { ownerId } : {}, _count: { _all: true }, _sum: { expectedValue: true } }),
+      db.lead.groupBy({ by: ['stageId', 'status'], where: this.boardWhere(ownerId, search), _count: { _all: true }, _sum: { expectedValue: true } }),
     ]);
     let totalCount = 0;
     let totalValue = ZERO;
@@ -246,5 +246,46 @@ export class LeadsService {
       return { stageId: s.id, name: s.name, type: s.type, probability: s.probability, sortOrder: s.sortOrder, count, totalValue: value.toFixed(4), weightedValue: weighted.toFixed(4) };
     });
     return { stages: out, totals: { count: totalCount, totalValue: totalValue.toFixed(4), weightedValue: totalWeighted.toFixed(4) } };
+  }
+
+  private boardWhere(ownerId?: string, search?: string): Prisma.LeadWhereInput {
+    const and: Prisma.LeadWhereInput[] = [];
+    if (ownerId) and.push({ ownerId });
+    if (search) {
+      const contains = { contains: search, mode: 'insensitive' as const };
+      and.push({ OR: [{ name: contains }, { company: contains }, { email: contains }, { phone: contains }] });
+    }
+    return { AND: and };
+  }
+
+  /** Kanban data in one call: every stage with its totals (count, value, weighted value) and its first `perStage` leads (highest score first). */
+  async board(ctx: AuthContext, q: { ownerId?: string; q?: string; perStage: number }) {
+    const db = this.prisma.tenant(ctx.orgId);
+    const summary = await this.pipeline(ctx, q.ownerId, q.q);
+    const base = this.boardWhere(q.ownerId, q.q);
+    const columns = await Promise.all(
+      summary.stages.map(async (s) => {
+        const leads = await db.lead.findMany({
+          where: { AND: [base, { stageId: s.stageId }] },
+          orderBy: [{ score: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
+          take: q.perStage,
+          include: { owner: { select: { id: true, name: true } } },
+        });
+        return { ...s, leads, hasMore: s.count > leads.length };
+      }),
+    );
+    return { stages: columns, totals: summary.totals };
+  }
+
+  /** Re-numbers the stages in the given order. The list must contain every stage of the organization exactly once. */
+  async reorderStages(ctx: AuthContext, ids: string[]) {
+    const db = this.prisma.tenant(ctx.orgId);
+    const existing = await db.leadStage.findMany({ select: { id: true } });
+    const set = new Set(ids);
+    if (set.size !== ids.length || existing.length !== ids.length || existing.some((e) => !set.has(e.id))) {
+      throw badRequest('INVALID_ORDER', 'The new order must list every stage exactly once');
+    }
+    await db.$transaction(ids.map((id, i) => db.leadStage.update({ where: { id }, data: { sortOrder: i } })));
+    return this.stages(ctx);
   }
 }

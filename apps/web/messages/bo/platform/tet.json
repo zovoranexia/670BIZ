@@ -1,0 +1,809 @@
+{
+  "shared": {
+    "noAccessTitle": "Ba ekipa plataforma deit",
+    "noAccess": "Área ida ne'e disponivel ba ekipa plataforma 670Biz deit. Ita-nia organizasaun ka knaar la inklui.",
+    "copied": "Kopia ona ba área transferénsia",
+    "yes": "Sim",
+    "no": "Lae",
+    "optional": "opsionál",
+    "customer": "Kliente",
+    "email": "Email",
+    "model": {
+      "PERPETUAL_LICENSE": "Lisensa permanente",
+      "MANAGED_HYBRID": "Híbridu jere"
+    },
+    "interval": {
+      "MONTHLY": "Fulan-fulan",
+      "ANNUAL": "Tinan-tinan"
+    },
+    "env": {
+      "PRODUCTION": "Produsaun",
+      "STAGING": "Staging",
+      "DEVELOPMENT": "Dezenvolvimentu"
+    },
+    "hostingStatus": {
+      "PROVISIONING": "Prepara hela",
+      "ACTIVE": "Ativu",
+      "PAST_DUE": "Liu prazu",
+      "SUSPENDED": "Suspende",
+      "CANCELLED": "Kansela"
+    }
+  },
+  "quotes": {
+    "title": "Pedidu orsamentu",
+    "subtitle": "Potensiál kliente sira neebé husu orsamentu liu husi estimadór. Muda pedidu ida-idak iha pipeline.",
+    "caption": "Pedidu orsamentu B2B",
+    "searchPlaceholder": "Buka númeru, kompañia, kontaktu ka email...",
+    "empty": "Seidauk iha pedidu orsamentu",
+    "emptyBody": "Pedidu husi estimadór públiku sei hatudu iha ne'e.",
+    "noPlan": "Seidauk hili planu",
+    "unassigned": "Seidauk hetan responsavel",
+    "perInterval": " ({interval})",
+    "interval": {
+      "MONTHLY": "fulan-fulan",
+      "ANNUAL": "tinan-tinan"
+    },
+    "status": {
+      "NEW": "Foun",
+      "CONTACTED": "Kontaktu ona",
+      "QUOTED": "Orsamentu ona",
+      "NEGOTIATING": "Negosiasaun",
+      "WON": "Manán",
+      "LOST": "Lakon",
+      "SPAM": "Spam"
+    },
+    "view": {
+      "label": "Modu vizualizasaun",
+      "board": "Kuadru",
+      "table": "Tabela"
+    },
+    "filters": {
+      "status": "Estadu",
+      "allStatuses": "Estadu hotu",
+      "assignee": "Responsavel",
+      "allAssignees": "Responsavel hotu"
+    },
+    "columns": {
+      "number": "Númeru",
+      "company": "Kompañia",
+      "plan": "Planu",
+      "estimate": "Estimasaun",
+      "status": "Estadu",
+      "assignee": "Responsavel",
+      "created": "Simu"
+    },
+    "board": {
+      "moved": "{number} muda ba {status}",
+      "limited": "Hatudu pedidu {shown} foun liu husi {total}. Uza vizualizasaun tabela atu haree hotu.",
+      "dropHere": "Tau pedidu iha ne'e",
+      "noCards": "La iha pedidu",
+      "moveTo": "Muda {number} ba",
+      "hint": "Surut kartaun ba kolluna seluk, ka uza seletór iha kartaun ida-idak atu troka estadu ho tekladu."
+    },
+    "toast": {
+      "updated": "Pedidu orsamentu atualiza ona"
+    },
+    "detail": {
+      "title": "Pedidu orsamentu",
+      "back": "Fila ba pedidu orsamentu",
+      "received": "Simu iha {date}",
+      "request": "Pedidu",
+      "company": "Kompañia",
+      "contactName": "Ema kontaktu",
+      "email": "Email",
+      "phone": "Telefone",
+      "country": "Nasaun",
+      "industry": "Setór",
+      "employees": "Funsionáriu",
+      "users": "Uza-na'in espera",
+      "plan": "Planu",
+      "interval": "Intervalu faturasaun",
+      "locale": "Lian",
+      "modules": "Módulu neebé interese",
+      "addons": "Add-on",
+      "needs": {
+        "dataMigration": "Migrasaun dadus",
+        "gatewayIntegration": "Integrasaun gateway pagamentu",
+        "training": "Formasaun ba funsionáriu"
+      },
+      "message": "Mensajen husi potensiál kliente",
+      "estimate": {
+        "title": "Estimasaun neebé hatudu ba potensiál kliente",
+        "setup": "Total dala ida",
+        "hosting": "Total repete ({interval})",
+        "firstYear": "Total tinan dahuluk",
+        "caption": "Detalle estimasaun",
+        "item": "Item",
+        "kind": "Tipu",
+        "qty": "Kant.",
+        "amount": "Montante",
+        "recurring": "repete",
+        "kinds": {
+          "setup": "Konfigurasaun",
+          "addon": "Add-on",
+          "hosting": "Hosting",
+          "users": "Uza-na'in",
+          "license": "Lisensa",
+          "renewal": "Renovasaun"
+        }
+      },
+      "utm": "Haree kampaña",
+      "pipeline": "Pipeline",
+      "statusLabel": "Estadu",
+      "assignedTo": "Atribui ba",
+      "convert": {
+        "title": "Konverte ba enkomenda",
+        "done": "Pedidu ida ne'e konverte ona ba enkomenda.",
+        "openOrder": "Loke enkomenda",
+        "body": "Enkomenda kria bainhira kliente remata kompra. Bainhira pedidu ne'e hetan akordu, marka nu'udar manán no tuir enkomenda neebé rezulta iha lista enkomenda.",
+        "markWon": "Marka nu'udar manán",
+        "goOrders": "Ba enkomenda"
+      },
+      "linkedContact": "Kliente ligadu"
+    }
+  },
+  "orders": {
+    "title": "Enkomenda",
+    "subtitle": "Enkomenda lisensa no hosting neebé halo liu husi checkout.",
+    "caption": "Enkomenda lisensa no hosting",
+    "searchPlaceholder": "Buka númeru, kliente ka email...",
+    "empty": "Seidauk iha enkomenda",
+    "columns": {
+      "number": "Enkomenda",
+      "customer": "Kliente",
+      "plan": "Planu",
+      "status": "Estadu",
+      "total": "Total",
+      "invoice": "Fatura",
+      "created": "Halo iha"
+    },
+    "status": {
+      "PENDING_PAYMENT": "Hein pagamentu",
+      "PAID": "Selu ona",
+      "PROVISIONING": "Prepara hela",
+      "ACTIVE": "Ativu",
+      "CANCELLED": "Kansela",
+      "REFUNDED": "Fó fila osan",
+      "FAILED": "Falla"
+    },
+    "kind": {
+      "NEW": "Foun",
+      "RENEWAL": "Renovasaun",
+      "UPGRADE": "Upgrade",
+      "ADDON": "Add-on"
+    },
+    "invoiceStatus": {
+      "DRAFT": "Rascunhu",
+      "SENT": "Haruka ona",
+      "VIEWED": "Haree ona",
+      "PARTIALLY_PAID": "Selu balu",
+      "PAID": "Selu ona",
+      "OVERDUE": "Liu prazu",
+      "VOID": "Anula"
+    },
+    "licenseStatus": {
+      "PENDING": "Hein",
+      "ACTIVE": "Ativu",
+      "SUSPENDED": "Suspende",
+      "EXPIRED": "Ramata",
+      "REVOKED": "Revoga"
+    },
+    "filters": {
+      "status": "Estadu",
+      "allStatuses": "Estadu hotu",
+      "kind": "Tipu enkomenda",
+      "allKinds": "Tipu hotu"
+    },
+    "result": {
+      "provisioned": "Enkomenda prepara ona.",
+      "already_provisioned": "Enkomenda ida ne'e prepara tiha ona. La iha buat ida mak troka.",
+      "skipped": "Enkomenda kansela ka fó fila osan ona, tan ne'e la prepara."
+    },
+    "actions": {
+      "issueLicense": "Fó lisensa",
+      "provision": "Prepara enkomenda",
+      "issueBody": "Kria xave lisensa ba enkomenda ida ne'e. Bele repete ho seguru: enkomenda la prepara dala rua.",
+      "provisionBody": "Halao preparasaun ba enkomenda ida ne'e (lisensa, renovasaun ka konfigurasaun hosting). Bele repete ho seguru: enkomenda la prepara dala rua.",
+      "notPaidWarning": "Fatura enkomenda ida ne'e seidauk selu. Ativa opsaun iha okos atu prepara hanesan, ez. ba lisensa grátis.",
+      "force": "Prepara maske fatura seidauk selu",
+      "forceHint": "Uza deit ba enkomenda grátis ka selu manuál. Asaun ne'e rejistu iha rejistu atividade.",
+      "reason": "Motivu"
+    },
+    "detail": {
+      "title": "Enkomenda",
+      "back": "Fila ba enkomenda",
+      "heading": "Enkomenda {number}",
+      "lines": "Liña enkomenda",
+      "linesCaption": "Liña husi enkomenda ida ne'e",
+      "description": "Deskrisaun",
+      "qty": "Kant.",
+      "unit": "Folin unitáriu",
+      "lineTotal": "Total",
+      "subtotal": "Subtotal",
+      "discount": "Desconto",
+      "tax": "Impostu",
+      "total": "Total",
+      "deliverables": "Entrega ona",
+      "licenses": "Lisensa",
+      "noLicense": "Seidauk fó lisensa",
+      "updatesUntil": "Atualizasaun to'o {date}",
+      "hosting": "Subskrisaun hosting",
+      "noHosting": "La iha subskrisaun hosting",
+      "project": "Projetu implementasaun",
+      "customer": "Kliente",
+      "plan": "Planu",
+      "kind": "Tipu enkomenda",
+      "interval": "Intervalu faturasaun",
+      "checkout": {
+        "title": "Detalle checkout",
+        "company": "Kompañia",
+        "contactName": "Ema kontaktu",
+        "phone": "Telefone",
+        "country": "Nasaun",
+        "taxId": "NIF",
+        "domain": "Dominiu",
+        "paymentMethod": "Métodu pagamentu espera",
+        "users": "Uza-na'in",
+        "notes": "Nota kliente"
+      },
+      "invoice": {
+        "title": "Pagamentu",
+        "balance": "Saldu tenke selu",
+        "payNote": "Pagamentu rejistu iha fatura ligadu. Bainhira fatura selu, enkomenda prepara automatikamente.",
+        "open": "Loke fatura",
+        "none": "Enkomenda ida ne'e la iha fatura."
+      },
+      "timeline": {
+        "title": "Kronolojia",
+        "created": "Enkomenda halo",
+        "paid": "Selu",
+        "provisioned": "Prepara"
+      }
+    }
+  },
+  "licenses": {
+    "title": "Lisensa",
+    "subtitle": "Xave lisensa neebé fó ona, nia limite no dominiu neebé liga ba.",
+    "caption": "Lisensa neebé fó ona",
+    "searchPlaceholder": "Buka xave, kliente ka email...",
+    "empty": "Seidauk fó lisensa",
+    "columns": {
+      "key": "Xave lisensa",
+      "customer": "Kliente",
+      "plan": "Planu",
+      "status": "Estadu",
+      "installations": "Instalasaun",
+      "updatesUntil": "Atualizasaun to'o",
+      "lastCheckIn": "Verifikasaun ikus"
+    },
+    "status": {
+      "PENDING": "Hein",
+      "ACTIVE": "Ativu",
+      "SUSPENDED": "Suspende",
+      "EXPIRED": "Ramata",
+      "REVOKED": "Revoga"
+    },
+    "filters": {
+      "status": "Estadu",
+      "allStatuses": "Estadu hotu"
+    },
+    "actions": {
+      "revoke": "Revoga",
+      "suspend": "Suspende",
+      "reactivate": "Ativa fali",
+      "revokeBody": "Revogasaun final: xave para servisu no la bele ativa fali.",
+      "suspendBody": "Lisensa suspende para validasaun to'o ativa fali.",
+      "reactivateBody": "Lisensa sei valida fali.",
+      "revokeWarning": "Asaun ida ne'e la bele fila fali. Instalasaun kliente nian sei la valida tan.",
+      "reason": "Motivu",
+      "reasonHint": "Hakerek karakter 3 ka liu."
+    },
+    "detail": {
+      "title": "Lisensa",
+      "back": "Fila ba lisensa",
+      "heading": "Lisensa {plan}",
+      "key": {
+        "title": "Xave lisensa",
+        "show": "Hatudu xave",
+        "hide": "Subar xave",
+        "copy": "Kopia xave"
+      },
+      "limits": {
+        "title": "Limite no direitu",
+        "maxInstallations": "Instalasaun produsaun",
+        "productionUsed": "uza ona",
+        "maxUsers": "Uza-na'in maksimu",
+        "unlimited": "La limite",
+        "whiteLabel": "White label",
+        "updatesUntil": "Atualizasaun to'o",
+        "supportUntil": "Apoiu to'o",
+        "downloads": "Download versaun",
+        "notes": "Nota internu"
+      },
+      "overview": "Rezumu",
+      "plan": "Planu",
+      "order": "Enkomenda orijem",
+      "issuedAt": "Fó iha",
+      "lastCheckIn": "Verifikasaun ikus",
+      "never": "Nunka",
+      "revokedAt": "Revoga iha",
+      "reason": "Motivu"
+    },
+    "edit": {
+      "title": "Edita lisensa",
+      "description": "Muda limite no data direitu. Xave rasik nunka muda.",
+      "maxHint": "Instalasaun produsaun {used} ativu agora. Limite la bele menus.",
+      "usersHint": "Husik mamuk atu la limite uza-na'in."
+    },
+    "activations": {
+      "title": "Ativasaun no ligasaun dominiu",
+      "none": "Seidauk iha dominiu liga ba lisensa ida ne'e.",
+      "caption": "Dominiu neebé liga ba lisensa ida ne'e",
+      "domain": "Dominiu",
+      "environment": "Ambiente",
+      "status": "Estadu",
+      "version": "Versaun",
+      "activated": "Ativa iha",
+      "lastCheckIn": "Verifikasaun ikus",
+      "actions": "Asaun",
+      "deactivate": "Desativa",
+      "deactivated": "Dominiu desativa ona",
+      "confirmTitle": "Desativa dominiu ida ne'e?",
+      "confirmBody": "{domain} sei la valida tan no fatin instalasaun nian livre. Kliente bele ativa fali iha tempu oin.",
+      "state": {
+        "ACTIVE": "Ativu",
+        "DEACTIVATED": "Desativa"
+      }
+    }
+  },
+  "releases": {
+    "title": "Versaun sira",
+    "subtitle": "Arkivu produtu ho versaun ne'ebé kliente sira ho atualizasaun ativu bele download.",
+    "new": "Versaun foun",
+    "searchPlaceholder": "Buka versaun ka títulu",
+    "empty": {
+      "title": "Seidauk iha versaun",
+      "body": "Kria versaun ida, hatama ficheiru sira no publika."
+    },
+    "filters": {
+      "label": "Filtra tuir estadu",
+      "all": "Versaun hotu",
+      "published": "Publikadu",
+      "draft": "Rascunhu"
+    },
+    "columns": {
+      "version": "Versaun",
+      "title": "Títulu",
+      "channel": "Kanal",
+      "status": "Estadu",
+      "publishedAt": "Publikadu",
+      "artifacts": "Ficheiru",
+      "downloads": "Download"
+    },
+    "channel": {
+      "STABLE": "Estável",
+      "BETA": "Beta"
+    },
+    "status": {
+      "PUBLISHED": "Publikadu",
+      "DRAFT": "Rascunhu"
+    },
+    "artifactKind": {
+      "SOURCE_ARCHIVE": "Arkivu kódigu-fonte",
+      "DOCKER_BUNDLE": "Pakote Docker",
+      "MIGRATION_SCRIPTS": "Script migrasaun",
+      "DOCUMENTATION": "Dokumentasaun"
+    },
+    "form": {
+      "createTitle": "Versaun foun",
+      "editTitle": "Edita versaun {version}",
+      "version": "Versaun",
+      "versionHint": "Versaun semántika, ezemplu 1.4.0. La bele muda tuir mai.",
+      "versionLocked": "Versaun la bele muda depois kria ona.",
+      "channel": "Kanal",
+      "title": "Títulu",
+      "optional": "opsionál",
+      "notes": "Nota versaun nian",
+      "notesHint": "Testu simples ka Markdown. Hatudu ba kliente sira iha download nia sorin.",
+      "requirements": "Rekizitu sira",
+      "requirementsHint": "Versaun mínimu runtime nian, ezemplu node >=22.",
+      "reqKey": "Naran",
+      "reqValue": "Versaun ka valór",
+      "addRequirement": "Aumenta rekizitu",
+      "removeRequirement": "Hasai rekizitu {n}",
+      "errors": {
+        "version": "Uza versaun semántika, ezemplu 1.4.0",
+        "titleLong": "Karakter 200 maksimu",
+        "notesLong": "Karakter 50.000 maksimu",
+        "reqKey": "Hatama naran ho karakter to'o 60",
+        "reqValue": "Karakter 120 maksimu"
+      }
+    },
+    "artifactForm": {
+      "title": "Aumenta ficheiru",
+      "description": "Rejista ficheiru ida ne'ebé iha versaun ida-ne'e.",
+      "note": "Ida-ne'e rejista de'it referénsia. La iha upload iha ne'e: ficheiru tenke existe ona iha armazenamentu versaun nian iha dalan tuir mai, se la'ós kliente sira la bele download.",
+      "kind": "Tipu ficheiru",
+      "filename": "Naran ficheiru",
+      "storageKey": "Dalan armazenamentu",
+      "storageKeyHint": "Relativu ba raiz armazenamentu versaun nian, la ho barra iha okos ka \"..\".",
+      "size": "Tamañu iha byte",
+      "sizeHint": "Tamañu loos ficheiru ne'ebé armazena.",
+      "sha256": "Checksum SHA-256",
+      "sha256Hint": "Karakter heksadesimál 64. Kliente sira bele uza atu verifika download.",
+      "errors": {
+        "filename": "Hatama naran ficheiru la ho barra ka aspas (to'o karakter 200)",
+        "storageKey": "Uza dalan relativu la ho \"..\", barra kontráriu ka letra drive",
+        "size": "Hatama tamañu hanesan númeru intreiru byte nian",
+        "sha256": "Hatama karakter heksadesimál 64"
+      }
+    },
+    "detail": {
+      "back": "Versaun hotu",
+      "subtitle": "Detallu versaun, nota no ficheiru ba download.",
+      "overview": "Rezumu",
+      "created": "Kria iha",
+      "noNotes": "La iha nota versaun nian.",
+      "publish": "Publika",
+      "publishTitle": "Publika versaun ida-ne'e?",
+      "publishBody": "Kliente sira ne'ebé períodu atualizasaun kobre ohin bele download hodi hanesan. Data publikasaun determina se mak iha direitu.",
+      "unpublish": "Cancela publikasaun",
+      "unpublishTitle": "Cancela publikasaun versaun ida-ne'e?",
+      "unpublishBody": "Versaun ne'e lakon husi download kliente sira nian to'o ita publika fali.",
+      "deleteTitle": "Hamoos versaun {version}?",
+      "deleteBody": "Versaun ne'ebé nunka publika ka download de'it mak bele hamoos. Asaun ida-ne'e la bele cancela.",
+      "files": "Ficheiru sira",
+      "filesHint": "Metadata arkivu ne'ebé armazena. Kliente sira download ficheiru husi Client Hub.",
+      "addFile": "Aumenta ficheiru",
+      "noFiles": "Seidauk iha ficheiru",
+      "noFilesBody": "Versaun ida presiza ficheiru ida pelumenus molok bele publika.",
+      "cols": {
+        "kind": "Tipu",
+        "file": "Ficheiru",
+        "size": "Tamañu",
+        "sha256": "SHA-256"
+      },
+      "copySha": "Kopia checksum",
+      "copied": "Kopia ona",
+      "removeFileTitle": "Hasai ficheiru ida-ne'e?",
+      "removeFileBody": "{name} sei la hatudu ona iha versaun ida-ne'e. Ficheiru ne'ebé download ona sei mantein ba rejistu auditoria.",
+      "removeFileAria": "Hasai {name}"
+    },
+    "toast": {
+      "created": "Versaun kria ona",
+      "updated": "Versaun atualiza ona",
+      "published": "Versaun publika ona",
+      "unpublished": "Publikasaun cancela ona",
+      "deleted": "Versaun hamoos ona",
+      "artifactAdded": "Ficheiru aumenta ona",
+      "artifactRemoved": "Ficheiru hasai ona"
+    },
+    "errors": {
+      "RELEASE_VERSION_TAKEN": "Versaun ho númeru ida-ne'e existe ona.",
+      "RELEASE_EMPTY": "Aumenta ficheiru ida pelumenus molok publika.",
+      "RELEASE_IN_USE": "Versaun publikadu ka download ona la bele hamoos. Cancela de'it publikasaun.",
+      "ARTIFACT_DOWNLOADED": "Ficheiru ida-ne'e download ona no mantein ba rejistu auditoria.",
+      "INVALID_STORAGE_PATH": "Dalan armazenamentu la válidu."
+    }
+  },
+  "hosting": {
+    "title": "Subskrisaun hosting",
+    "subtitle": "Kliente hosting jerénsiadu, sira nia servidór no backup.",
+    "searchPlaceholder": "Buka númeru, kliente ka domíniu",
+    "empty": {
+      "title": "Seidauk iha subskrisaun hosting",
+      "body": "Subskrisaun kria bainhira enkomenda hosting jerénsiadu selu ona."
+    },
+    "filters": {
+      "label": "Filtra tuir estadu",
+      "all": "Estadu hotu"
+    },
+    "columns": {
+      "number": "Númeru",
+      "customer": "Kliente",
+      "plan": "Planu",
+      "status": "Estadu",
+      "interval": "Fatura",
+      "amount": "Montante",
+      "periodEnd": "Períodu remata",
+      "instance": "Servidór"
+    },
+    "status": {
+      "PROVISIONING": "Prepara hela",
+      "ACTIVE": "Ativu",
+      "PAST_DUE": "Atrazadu",
+      "SUSPENDED": "Suspende ona",
+      "CANCELLED": "Cancela ona"
+    },
+    "instanceStatus": {
+      "PROVISIONING": "Prepara hela",
+      "ONLINE": "Online",
+      "DEGRADED": "Degradadu",
+      "OFFLINE": "Offline",
+      "MAINTENANCE": "Manutensaun",
+      "DECOMMISSIONED": "Desativa ona"
+    },
+    "backupStatus": {
+      "SUCCESS": "Susesu",
+      "FAILED": "Falla"
+    },
+    "interval": {
+      "MONTHLY": "Fulan-fulan",
+      "ANNUAL": "Tinan-tinan"
+    },
+    "cancelsAtEnd": "(sei cancela)",
+    "noInstance": "La iha servidór",
+    "actions": {
+      "suspend": "Suspende",
+      "resume": "Kontinua",
+      "cancelSubscription": "Cancela subskrisaun"
+    },
+    "confirm": {
+      "suspendTitle": "Suspende {number}?",
+      "suspendBody": "Subskrisaun marka hanesan suspende. Servisu hosting kliente nian bele taka tuir ita nia polítika hosting.",
+      "resumeTitle": "Kontinua {number}?",
+      "resumeBody": "Subskrisaun sai ativu fali.",
+      "cancelTitle": "Cancela {number}?",
+      "cancelBody": "Subskrisaun cancela no fatura rekorrente para. Asaun ida-ne'e la bele cancela."
+    },
+    "form": {
+      "subscriptionTitle": "Edita {number}",
+      "status": "Estadu",
+      "slaTier": "Nível servisu",
+      "slaTierHint": "Ezemplu standard ka premium.",
+      "customDomain": "Domíniu personalizadu",
+      "optional": "opsionál",
+      "cancelAtPeriodEnd": "Cancela iha rohan períodu",
+      "cancelAtPeriodEndHint": "Subskrisaun la renova depois períodu atuál.",
+      "errors": {
+        "slaTier": "Karakter 40 maksimu",
+        "domain": "Karakter 253 maksimu"
+      }
+    },
+    "instanceForm": {
+      "createTitle": "Kria servidór",
+      "editTitle": "Edita servidór",
+      "description": "Instánsia monitorizadu ne'ebé serví subskrisaun ida-ne'e.",
+      "name": "Naran servidór",
+      "status": "Estadu servidór",
+      "domain": "Domíniu",
+      "ip": "Enderesu IP",
+      "region": "Rejiaun",
+      "provider": "Fornesedór",
+      "appVersion": "Versaun aplikasaun",
+      "lastHealthCheck": "Verifikasaun saúde ikus",
+      "uptime": "Uptime (loron 30)",
+      "percentHint": "Persentajen husi 0 to'o 100, to'o desimál rua.",
+      "cpu": "CPU",
+      "memory": "Memória",
+      "disk": "Uza disku",
+      "sslExpires": "Sertifikadu SSL hotu validade",
+      "notes": "Nota",
+      "errors": {
+        "long": "Naruk liu",
+        "percent": "Hatama persentajen husi 0 to'o 100 ho desimál rua maksimu",
+        "notes": "Karakter 2.000 maksimu"
+      }
+    },
+    "backupForm": {
+      "title": "Rejista backup",
+      "description": "Rejista backup ne'ebé halo ona ba servidór ida-ne'e.",
+      "status": "Rezultadu",
+      "takenAt": "Halo iha",
+      "takenAtHint": "Husik mamuk atu uza oras agora.",
+      "size": "Tamañu iha byte",
+      "sizeHint": "Númeru intreiru byte nian.",
+      "storageKey": "Dalan armazenamentu",
+      "retentionUntil": "Mantein to'o",
+      "error": "Mensajen sala",
+      "errors": {
+        "size": "Hatama tamañu hanesan númeru intreiru byte nian",
+        "storageKey": "Uza dalan relativu la ho \"..\", barra kontráriu ka letra drive",
+        "error": "Karakter 500 maksimu"
+      }
+    },
+    "detail": {
+      "back": "Subskrisaun hosting hotu",
+      "subscription": "Subskrisaun",
+      "billing": "Taxa rekorrente",
+      "period": "Períodu atuál",
+      "renewal": "Renovasaun",
+      "endsAtPeriod": "Remata iha {date}, la renova",
+      "renewsOn": "Renova iha {date}",
+      "nextInvoice": "Fatura tuirmai",
+      "order": "Enkomenda",
+      "cancelledAt": "Cancela iha",
+      "instance": "Servidór",
+      "editInstance": "Edita servidór",
+      "noInstance": "Seidauk iha servidór",
+      "noInstanceBody": "Kria rejistu servidór atu monitoriza saúde no backup. Subskrisaun sai ativu bainhira servidór online dala uluk.",
+      "createInstance": "Kria servidór",
+      "location": "Fornesedór / rejiaun / IP",
+      "lastBackup": "Backup susesu ikus",
+      "backups": "Backup sira",
+      "recordBackup": "Rejista backup",
+      "noBackups": "La iha backup rejistadu",
+      "noBackupsBody": "Backup ne'ebé ita rejista iha ne'e sei hatudu iha lista ida-ne'e no iha Client Hub kliente nian.",
+      "cols": {
+        "takenAt": "Halo",
+        "size": "Tamañu",
+        "retention": "Mantein to'o",
+        "note": "Nota"
+      }
+    },
+    "toast": {
+      "subscriptionUpdated": "Subskrisaun atualiza ona",
+      "suspended": "Subskrisaun suspende ona",
+      "resumed": "Subskrisaun kontinua ona",
+      "instanceCreated": "Servidór kria ona",
+      "instanceUpdated": "Servidór atualiza ona",
+      "backupRecorded": "Backup rejista ona"
+    },
+    "errors": {
+      "INSTANCE_EXISTS": "Subskrisaun ida-ne'e iha servidór ona."
+    }
+  },
+  "pricing": {
+    "title": "Presu",
+    "subtitle": "Planu, presu no add-on sira ne'ebé hatudu iha website no uza iha checkout.",
+    "tabs": {
+      "plans": "Planu sira",
+      "addons": "Add-on sira"
+    },
+    "model": {
+      "PERPETUAL_LICENSE": "Lisensa perpétua",
+      "MANAGED_HYBRID": "Híbridu jerénsiadu"
+    },
+    "priceKind": {
+      "LICENSE_ONE_TIME": "Lisensa (selu dala ida)",
+      "SETUP_FEE": "Taxa konfigurasaun",
+      "HOSTING_MONTHLY": "Hosting (fulan-fulan)",
+      "HOSTING_ANNUAL": "Hosting (tinan-tinan)",
+      "SUPPORT_RENEWAL_ANNUAL": "Renovasaun suporte (tinan-tinan)"
+    },
+    "addonKind": {
+      "ONE_TIME": "Selu dala ida",
+      "RECURRING_MONTHLY": "Fulan-fulan",
+      "RECURRING_ANNUAL": "Tinan-tinan"
+    },
+    "plans": {
+      "new": "Planu foun",
+      "empty": "Seidauk iha planu",
+      "emptyBody": "Kria planu ida no aumenta nia presu sira.",
+      "featured": "Destaka",
+      "installations": "Instalasaun",
+      "users": "Uza-na'in",
+      "unlimited": "La limitadu",
+      "updates": "Atualizasaun inklui",
+      "months": "{count, plural, one {fulan #} other {fulan #}}",
+      "support": "Suporte",
+      "sourceCode": "Kódigu-fonte",
+      "whiteLabel": "White label",
+      "prices": "Presu sira",
+      "noPrices": "Seidauk iha presu",
+      "managePrices": "Presu",
+      "editAria": "Edita planu {name}",
+      "deleteAria": "Hamoos planu {name}",
+      "deleteTitle": "Hamoos planu {name}?",
+      "deleteBody": "Planu ne'ebé iha enkomenda, lisensa, subskrisaun ka pedidu orsamentu la bele hamoos; desativa de'it."
+    },
+    "addons": {
+      "new": "Add-on foun",
+      "empty": "Seidauk iha add-on",
+      "emptyBody": "Add-on mak aumenta opsionál ne'ebé kliente sira bele hatama ba enkomenda.",
+      "cols": {
+        "name": "Add-on",
+        "kind": "Fatura",
+        "appliesTo": "Aplika ba",
+        "price": "Presu",
+        "status": "Estadu"
+      },
+      "editAria": "Edita add-on {name}",
+      "deleteAria": "Hamoos add-on {name}",
+      "deleteTitle": "Hamoos add-on {name}?",
+      "deleteBody": "Add-on ne'ebé hatudu iha enkomenda la bele hamoos; desativa de'it."
+    },
+    "planForm": {
+      "createTitle": "Planu foun",
+      "editTitle": "Edita planu {name}",
+      "optional": "opsionál",
+      "key": "Xave",
+      "keyHint": "Letra ki'ik, númeru no hífen. La bele muda tuir mai.",
+      "keyLocked": "Xave la bele muda depois kria ona.",
+      "model": "Modelu",
+      "name": "Naran",
+      "tagline": "Tagline",
+      "description": "Deskrisaun",
+      "features": "Funsionalidade sira",
+      "featuresHint": "Liña ida ba funsionalidade ida, hatudu iha tabela presu.",
+      "featureN": "Funsionalidade {n}",
+      "addFeature": "Aumenta funsionalidade",
+      "maxInstallations": "Instalasaun produsaun",
+      "blankMeansNone": "Husik mamuk se la aplika.",
+      "maxUsers": "Uza-na'in maksimu",
+      "blankMeansUnlimited": "Husik mamuk atu la limitadu.",
+      "updateMonths": "Fulan atualizasaun inklui",
+      "supportLevel": "Nível suporte",
+      "sortOrder": "Orden",
+      "includesSourceCode": "Inklui kódigu-fonte",
+      "whiteLabel": "White label",
+      "isFeatured": "Destaka",
+      "isFeaturedHint": "Hatudu ho destaka iha pájina presu.",
+      "isActive": "Ativu",
+      "isActiveHint": "Planu la ativu subar husi website no checkout.",
+      "translations": "Tradusaun",
+      "translationsHint": "Naran, tagline no deskrisaun opsionál ba lian ida-idak. Kampu mamuk uza Inglés.",
+      "lang": {
+        "pt": "Portugés",
+        "tet": "Tetun",
+        "id": "Indonézia"
+      },
+      "errors": {
+        "slug": "Uza letra ki'ik, númeru ka hífen 2-59, hahú ho letra ka númeru",
+        "name": "Hatama karakter 2 to'o 120",
+        "tagline": "Karakter 200 maksimu",
+        "description": "Karakter 2.000 maksimu",
+        "feature": "Karakter 200 maksimu",
+        "integer": "Hatama númeru intreiru válidu iha limite ne'ebé permite",
+        "supportLevel": "Karakter 30 maksimu"
+      }
+    },
+    "priceForm": {
+      "title": "Presu husi {name}",
+      "description": "Presu ida ba tipu no moeda ida-idak. Rai kombinasaun ne'ebé existe ona sei muda nia montante.",
+      "empty": "Seidauk iha presu",
+      "emptyBody": "Aumenta presu uluk iha kraik.",
+      "kind": "Tipu presu",
+      "currency": "Moeda",
+      "amount": "Montante",
+      "amountHint": "Númeru ho desimál to'o 4, ezemplu 1500.00.",
+      "active": "Ativu",
+      "toggleAria": "Ativu: {kind} iha {currency}",
+      "editAria": "Edita {kind} iha {currency}",
+      "deleteAria": "Hamoos {kind} iha {currency}",
+      "deleteTitle": "Hamoos presu ida-ne'e?",
+      "deleteBody": "{kind} iha {currency} sei hasai. Presu ne'ebé uza iha enkomenda la bele hamoos; desativa de'it.",
+      "addHeading": "Aumenta ka atualiza presu",
+      "editHeading": "Edita presu",
+      "addPrice": "Rai presu",
+      "cancelEdit": "Cancela edita",
+      "errors": {
+        "currency": "Hatama kódigu moeda letra 3",
+        "amount": "Hatama montante ho desimál to'o 4"
+      }
+    },
+    "addonForm": {
+      "createTitle": "Add-on foun",
+      "editTitle": "Edita add-on {name}",
+      "kind": "Fatura",
+      "appliesTo": "Aplika ba",
+      "bothModels": "Modelu rua hotu",
+      "unit": "Unidade",
+      "unitHint": "Ezemplu ba instalasaun ida, ba loron ida ka fiksu.",
+      "isActiveHint": "Add-on la ativu subar husi checkout.",
+      "errors": {
+        "slug": "Uza letra ki'ik, númeru ka hífen 2-59, hahú ho letra ka númeru",
+        "name": "Hatama karakter 2 to'o 120",
+        "description": "Karakter 1.000 maksimu",
+        "unit": "Karakter 40 maksimu"
+      }
+    },
+    "toast": {
+      "planCreated": "Planu kria ona",
+      "planUpdated": "Planu atualiza ona",
+      "planDeleted": "Planu hamoos ona",
+      "priceSaved": "Presu rai ona",
+      "priceDeleted": "Presu hamoos ona",
+      "addonCreated": "Add-on kria ona",
+      "addonUpdated": "Add-on atualiza ona",
+      "addonDeleted": "Add-on hamoos ona"
+    },
+    "errors": {
+      "PLAN_KEY_TAKEN": "Planu ho xave ida-ne'e existe ona.",
+      "PLAN_IN_USE": "Planu ida-ne'e iha enkomenda, lisensa, subskrisaun ka pedidu orsamentu. Desativa de'it.",
+      "PRICE_IN_USE": "Presu ida-ne'e hatudu iha enkomenda. Desativa de'it.",
+      "ADDON_KEY_TAKEN": "Add-on ho xave ida-ne'e existe ona.",
+      "ADDON_IN_USE": "Add-on ida-ne'e hatudu iha enkomenda. Desativa de'it."
+    }
+  }
+}
