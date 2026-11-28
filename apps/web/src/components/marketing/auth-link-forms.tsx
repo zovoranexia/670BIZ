@@ -187,3 +187,55 @@ export function AcceptInviteForm({ token }: { token: string }) {
     </form>
   );
 }
+
+/**
+ * The link in the "confirm your e-mail" message: connects purchases made as a guest with the same e-mail to the
+ * account. It asks for an explicit click (instead of acting on page load) so a mail scanner or a double render
+ * cannot spend the single-use token.
+ */
+export function LinkAccountConfirm({ token }: { token: string }) {
+  const t = useTranslations('auth');
+  const [busy, setBusy] = useState(false);
+  const [linked, setLinked] = useState<number | null>(null);
+  const [invalid, setInvalid] = useState(!token);
+  const [failure, setFailure] = useState<string | null>(null);
+
+  const confirm = async () => {
+    setBusy(true);
+    setFailure(null);
+    try {
+      const res = await api<{ linked: number }>('/auth/link-contacts', { method: 'POST', auth: false, body: { token } });
+      setLinked(res.linked);
+    } catch (e) {
+      if (isInvalidToken(e)) setInvalid(true);
+      else setFailure(failureMessage(t, e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (linked !== null) {
+    return (
+      <div className="space-y-5">
+        <p role="status" className={statusClass}>{linked > 0 ? t('linkDone') : t('linkNothing')}</p>
+        <Button asChild size="lg" className="w-full">
+          <Link href="/client-hub">{t('openHub')}</Link>
+        </Button>
+      </div>
+    );
+  }
+  if (invalid) {
+    return (
+      <div className="space-y-5">
+        <p role="alert" className={alertClass}>{t('linkInvalid')}</p>
+        <Link href="/client-hub" className="inline-block text-sm font-semibold text-brand-primary hover:underline">{t('openHub')}</Link>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-5">
+      <Button type="button" size="lg" className="w-full" disabled={busy} onClick={() => void confirm()}>{busy ? t('linkWorking') : t('linkConfirm')}</Button>
+      {failure ? <p role="alert" className={alertClass}>{failure}</p> : null}
+    </div>
+  );
+}

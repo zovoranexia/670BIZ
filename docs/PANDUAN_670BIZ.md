@@ -583,6 +583,15 @@ Pembayaran lewat transfer bank/QR/e-wallet baru dianggap selesai setelah vendor 
 | **Invoices** | Lihat dan bayar faktur |
 | **Support** | Buka tiket dukungan |
 
+**Membeli sebelum punya akun.** Pembelian tanpa login (tamu) menyimpan pesanan dan lisensi pada kontak dengan email
+pembeli. Saat pembeli kemudian mendaftar dengan email yang **sama**, sistem mengirim email *Confirm your e-mail to see
+your 670Biz orders*. Tautan di email itu (`/link-account`, berlaku 7 hari, sekali pakai) membuktikan bahwa pembeli
+memegang kotak masuknya, lalu menghubungkan semua pesanan dengan email itu ke akunnya. **Tanpa konfirmasi ini
+pesanan tidak muncul**, dan itu disengaja: mendaftar dengan email orang lain tidak boleh membuka lisensi atau unduhan
+orang tersebut. Jika email hilang, buka *Licenses* di Client Hub (saat kosong) dan pilih
+*E-mail me a confirmation link*. Pembeli yang mendaftar lebih dulu lalu membeli dengan email yang sama tidak
+memerlukan langkah ini.
+
 **Mengikat domain.** Di *Licenses*, masukkan **host saja** (contoh `erp.perusahaan.com`, tanpa `https://` atau jalur).
 Domain yang sama tidak bisa diikat dua kali, dan jumlah instalasi dibatasi paket. Jika batas tercapai,
 nonaktifkan domain lama atau beli instalasi tambahan. Hanya lisensi berstatus **Active** yang dapat mengikat domain.

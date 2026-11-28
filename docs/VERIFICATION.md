@@ -111,6 +111,7 @@ Do each flow once on staging with real-looking data. "Expect" is what must happe
 - [ ] KB article draft > publish; the public KB page shows only published public articles
 - [ ] Customer portal `/portal/<slug>`: sign in as a customer, see only that customer's invoices, quotes, statement and tickets; pay an invoice from the portal; a customer of **another** organization cannot sign in here
 - [ ] Licenses: a customer downloads only releases published before their `updatesUntil` date
+- [ ] Guest checkout, then register with the same e-mail: the Client Hub is empty until the confirmation link (`/link-account`) from the e-mail is used; afterwards the license shows. A different account never sees it, and *E-mail me a confirmation link* on the empty Licenses page resends the message
 
 ### C10. HR and payroll
 

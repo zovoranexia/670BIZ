@@ -9,7 +9,7 @@ import { Identity as IdentityParam, NoTenant, Public, Validate } from '../common
 import type { Identity } from '../common/auth-context.js';
 import { unauthorized } from '../common/errors.js';
 import { AuthService, type TokenPair } from './auth.service.js';
-import { acceptInviteSchema, changePasswordSchema, forgotSchema, loginSchema, refreshSchema, registerSchema, resetSchema, switchOrgSchema } from './auth.schemas.js';
+import { acceptInviteSchema, changePasswordSchema, forgotSchema, loginSchema, refreshSchema, linkContactsSchema, registerSchema, resetSchema, switchOrgSchema } from './auth.schemas.js';
 
 const COOKIE = 'refresh_token';
 const AUTH_THROTTLE = { default: { limit: 10, ttl: 60_000 } };
@@ -142,6 +142,28 @@ export class AuthController {
   @Validate({ body: resetSchema })
   async reset(@Body() body: z.infer<typeof resetSchema>) {
     await this.auth.resetPassword(body.token, body.password);
+  }
+
+  @Public()
+  @Throttle(AUTH_THROTTLE)
+  @Post('link-contacts')
+  @HttpCode(200)
+  @Validate({ body: linkContactsSchema })
+  @ApiOperation({ summary: 'Confirm the e-mailed link: connects orders placed as a guest with this e-mail to the Client Hub account' })
+  linkContacts(@Body() body: z.infer<typeof linkContactsSchema>) {
+    return this.auth.linkContacts(body.token);
+  }
+
+  @NoTenant()
+  @ApiBearerAuth()
+  @Throttle({ default: { limit: 3, ttl: 60_000 } })
+  @Post('link-contacts/request')
+  @HttpCode(202)
+  @ApiOperation({ summary: 'E-mail the confirmation link again (always 202; nothing is sent when there is nothing to link)' })
+  async requestLink(@IdentityParam() id: Identity) {
+    if (!id.userId) throw unauthorized('USER_REQUIRED', 'This endpoint requires a user session');
+    await this.auth.requestContactLink(id.userId);
+    return { status: 'accepted' };
   }
 
   @Public()

@@ -468,6 +468,14 @@
     }
   },
   "auth": {
+    "linkTitle": "Ligue as suas encomendas",
+    "linkSubtitle": "Confirme que este endereço de e-mail é seu para ver no Client Hub as licenças e faturas das suas compras.",
+    "linkConfirm": "Confirmar e ligar",
+    "linkWorking": "A ligar",
+    "linkDone": "Concluído. As suas compras estão agora ligadas à sua conta.",
+    "linkNothing": "Não havia nada para ligar: a sua conta já está atualizada.",
+    "linkInvalid": "Esta ligação é inválida, expirou ou já foi utilizada. Inicie sessão e peça uma nova no Client Hub.",
+    "openHub": "Abrir o Client Hub",
     "loginTitle": "Bem-vindo de volta",
     "loginSubtitle": "Inicie sessão no seu Hub do Cliente ou backoffice.",
     "registerTitle": "Crie a sua conta",
@@ -602,6 +610,10 @@
       "noRelease": "Ainda não foi publicada nenhuma versão."
     },
     "licenses": {
+      "linkHint": "Comprou antes de criar a conta?",
+      "linkRequest": "Enviar-me uma ligação de confirmação",
+      "linkSending": "A enviar",
+      "linkSent": "Se foram feitas encomendas com o seu e-mail, está a caminho uma ligação de confirmação.",
       "title": "As suas licenças",
       "key": "Chave de licença",
       "plan": "Plano",

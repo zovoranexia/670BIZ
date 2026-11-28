@@ -201,8 +201,77 @@ export class AuthService {
       await tx.portalAccess.create({ data: { organizationId: platform.id, contactId: contact.id, userId: u.id } });
       return u;
     });
+    // A guest checkout may already have created a Contact with this e-mail. Linking it is not automatic (see
+    // `linkContacts`); a failure to send the confirmation must not fail the registration.
+    await this.sendContactLink({ id: user.id, email: user.email, locale: user.locale }, platform.id).catch(() => undefined);
     const tokens = await this.issue(user.id, platform.id, client);
     return { ...tokens, user: await this.profile(user.id, platform.id) };
+  }
+
+  // ------------------------------------------------------------------ linking purchases to a Client Hub account
+
+  /**
+   * Customer Contacts of the platform organization with this e-mail that no login is linked to yet: what a guest
+   * checkout creates. They are linked only after the owner of the mailbox confirms (`linkContacts`). Linking by
+   * e-mail alone would let anyone who registers with a buyer's address read that buyer's orders, license keys and
+   * downloads, because registration does not verify the address.
+   */
+  private unclaimedContacts(platformId: string, email: string) {
+    return this.prisma.contact.findMany({ where: { organizationId: platformId, deletedAt: null, email: { equals: email, mode: 'insensitive' }, portalAccess: { none: {} } }, select: { id: true } });
+  }
+
+  /** E-mails a single-use confirmation link when there is something to link. Returns whether a message was queued. */
+  private async sendContactLink(user: { id: string; email: string; locale: string | null }, platformId: string): Promise<boolean> {
+    if (!(await this.unclaimedContacts(platformId, user.email)).length) return false;
+    await this.prisma.authToken.updateMany({ where: { userId: user.id, purpose: 'EMAIL_VERIFY', usedAt: null }, data: { expiresAt: new Date(Date.now() - 1000) } });
+    const token = this.crypto.token(32);
+    await this.prisma.authToken.create({ data: { userId: user.id, purpose: 'EMAIL_VERIFY', tokenHash: this.crypto.sha256(token), expiresAt: new Date(Date.now() + 7 * DAY) } });
+    const url = `${this.env.APP_URL}/link-account?token=${token}`;
+    // Not rendered from a MessageTemplate, for the same reason as the password reset: the message carries a credential-like token.
+    await this.mail.enqueue({
+      organizationId: platformId,
+      to: user.email,
+      locale: user.locale ?? undefined,
+      subject: 'Confirm your e-mail to see your 670Biz orders',
+      text: `Hello,
+
+Orders or licenses were placed with this e-mail address. Confirm that it is yours to show them in your Client Hub: ${url}
+
+This link is valid for 7 days. If you did not create a 670Biz account, ignore this message.`,
+      entityType: 'User',
+      entityId: user.id,
+    });
+    return true;
+  }
+
+  /** "I bought before I had an account": a signed-in customer asks for the confirmation e-mail again. Silent when there is nothing to link. */
+  async requestContactLink(userId: string) {
+    const platform = await this.prisma.organization.findFirst({ where: { isPlatformOwner: true }, select: { id: true } });
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true, locale: true, status: true, deletedAt: true } });
+    if (!platform || !user || user.status !== 'ACTIVE' || user.deletedAt) return;
+    const isClient = await this.prisma.membership.findFirst({ where: { userId, organizationId: platform.id, status: 'ACTIVE', role: { key: 'CLIENT' } }, select: { id: true } });
+    if (isClient) await this.sendContactLink(user, platform.id);
+  }
+
+  /**
+   * The e-mailed link proves control of the mailbox: every unclaimed customer Contact with the account's e-mail
+   * (the guest checkouts) is linked to the login, so its licenses, invoices and downloads appear in the Client Hub.
+   */
+  async linkContacts(token: string) {
+    const invalid = () => badRequest('INVALID_TOKEN', 'This link is invalid or has expired');
+    const row = await this.prisma.authToken.findUnique({ where: { tokenHash: this.crypto.sha256(token) } });
+    if (!row || row.purpose !== 'EMAIL_VERIFY' || row.usedAt || row.expiresAt < new Date()) throw invalid();
+    const claimed = await this.prisma.authToken.updateMany({ where: { id: row.id, usedAt: null }, data: { usedAt: new Date() } });
+    if (claimed.count !== 1) throw invalid();
+    const [platform, user] = await Promise.all([
+      this.prisma.organization.findFirst({ where: { isPlatformOwner: true }, select: { id: true } }),
+      this.prisma.user.findUnique({ where: { id: row.userId }, select: { id: true, email: true, status: true, deletedAt: true, emailVerifiedAt: true } }),
+    ]);
+    if (!platform || !user || user.status !== 'ACTIVE' || user.deletedAt) throw invalid();
+    const contacts = await this.unclaimedContacts(platform.id, user.email);
+    if (contacts.length) await this.prisma.portalAccess.createMany({ data: contacts.map((c) => ({ organizationId: platform.id, contactId: c.id, userId: user.id })), skipDuplicates: true });
+    if (!user.emailVerifiedAt) await this.prisma.user.update({ where: { id: user.id }, data: { emailVerifiedAt: new Date() } });
+    return { linked: contacts.length };
   }
 
   // ------------------------------------------------------------------ password reset

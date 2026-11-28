@@ -395,6 +395,61 @@
         ]
       }
     },
+    "/api/auth/link-contacts": {
+      "post": {
+        "operationId": "AuthController_linkContacts",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "token"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Confirm the e-mailed link: connects orders placed as a guest with this e-mail to the Client Hub account",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/link-contacts/request": {
+      "post": {
+        "operationId": "AuthController_requestLink",
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "E-mail the confirmation link again (always 202; nothing is sent when there is nothing to link)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
     "/api/auth/accept-invite": {
       "post": {
         "operationId": "AuthController_acceptInvite",

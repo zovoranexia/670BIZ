@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/form';
 import { useRouter } from '@/i18n/navigation';
-import { ApiError } from '@/lib/http';
+import { api, ApiError } from '@/lib/http';
 import { hubApi, type License } from '@/lib/hub-api';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { EmptyState, PageHeader, QueryError, Skeleton, StatusBadge } from './hub-ui';
@@ -161,6 +161,22 @@ function LicenseCard({ license }: { license: License }) {
   );
 }
 
+/** Purchases made before the account existed are linked only after the owner of the e-mail confirms (see the API). */
+function LinkPurchases() {
+  const t = useTranslations('hub.licenses');
+  const send = useMutation({ mutationFn: () => api('/auth/link-contacts/request', { method: 'POST', body: {} }) });
+  return (
+    <div className="mt-6 flex flex-col items-center gap-3 border-t border-border pt-6 text-sm">
+      <p className="text-muted-foreground">{t('linkHint')}</p>
+      {send.isSuccess ? (
+        <p role="status" className="rounded-lg bg-success-soft px-3 py-2 font-medium text-success">{t('linkSent')}</p>
+      ) : (
+        <Button variant="outline" onClick={() => send.mutate()} disabled={send.isPending}>{send.isPending ? t('linkSending') : t('linkRequest')}</Button>
+      )}
+    </div>
+  );
+}
+
 export function LicensesView() {
   const t = useTranslations('hub.licenses');
   const q = useQuery({ queryKey: ['hub', 'licenses'], queryFn: hubApi.licenses });
@@ -168,7 +184,7 @@ export function LicensesView() {
     <>
       <PageHeader title={t('title')} />
       <div className="space-y-6">
-        {q.isError ? <QueryError error={q.error} onRetry={() => void q.refetch()} /> : q.isLoading ? <Skeleton className="h-96" /> : q.data?.length ? q.data.map((l) => <LicenseCard key={l.id} license={l} />) : <EmptyState>{t('empty')}</EmptyState>}
+        {q.isError ? <QueryError error={q.error} onRetry={() => void q.refetch()} /> : q.isLoading ? <Skeleton className="h-96" /> : q.data?.length ? q.data.map((l) => <LicenseCard key={l.id} license={l} />) : <EmptyState>{t('empty')}<LinkPurchases /></EmptyState>}
       </div>
     </>
   );
