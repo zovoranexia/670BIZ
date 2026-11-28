@@ -1,0 +1,41 @@
+{
+  "name": "670biz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "670Biz - all-in-one Business Management Suite and commercial licensing platform",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,prisma}\" --ignore-path .gitignore",
+    "db:generate": "pnpm --filter @670biz/database generate",
+    "db:migrate": "pnpm --filter @670biz/database migrate:dev",
+    "db:deploy": "pnpm --filter @670biz/database migrate:deploy",
+    "db:seed": "pnpm --filter @670biz/database seed",
+    "db:reset": "pnpm --filter @670biz/database reset",
+    "db:studio": "pnpm --filter @670biz/database studio",
+    "docs:rbac": "pnpm --filter @670biz/shared docs:rbac",
+    "docker:dev": "docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d postgres redis",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "postinstall": "pnpm --filter @670biz/shared build",
+    "api:build": "pnpm --filter @670biz/api build",
+    "api:start": "pnpm --filter @670biz/api start",
+    "api:worker": "pnpm --filter @670biz/api start:worker",
+    "test:api": "pnpm --filter @670biz/api test",
+    "web:dev": "pnpm --filter @670biz/web dev"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "prettier-plugin-prisma": "^5.0.0",
+    "turbo": "^2.5.0",
+    "typescript": "~5.9.3"
+  }
+}

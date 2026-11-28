@@ -1,0 +1,71 @@
+# Rendered by the nginx image (envsubst, only ${DOMAIN}). Output: /etc/nginx/conf.d/670biz.conf
+upstream web_upstream { server web:3000; keepalive 16; }
+upstream api_upstream { server api:4000; keepalive 16; }
+
+server {
+  listen 80;
+  listen [::]:80;
+  server_name ${DOMAIN} www.${DOMAIN};
+
+  location /healthz { access_log off; default_type text/plain; return 200 "ok\n"; }
+
+  # Let's Encrypt HTTP-01 challenge
+  location /.well-known/acme-challenge/ { root /var/www/certbot; }
+
+  location / { return 301 https://${DOMAIN}$request_uri; }
+}
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name ${DOMAIN};
+
+  ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_prefer_server_ciphers off;
+  ssl_session_cache shared:SSL:10m;
+  ssl_session_timeout 1d;
+
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+  add_header X-Content-Type-Options nosniff always;
+  add_header X-Frame-Options SAMEORIGIN always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+  proxy_http_version 1.1;
+  proxy_set_header Host $host;
+  proxy_set_header X-Real-IP $remote_addr;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_set_header Connection "";
+
+  # REST API v2, Swagger (/api/docs), payment webhooks (/api/webhooks/*)
+  location /api/ {
+    limit_req zone=api burst=40 nodelay;
+    proxy_pass http://api_upstream;
+    proxy_read_timeout 120s;
+  }
+  location /api/auth/ {
+    limit_req zone=auth burst=10 nodelay;
+    proxy_pass http://api_upstream;
+  }
+
+  # Public invoice pay links: rate-limited to blunt token guessing
+  location /pay/ {
+    limit_req zone=pay burst=20 nodelay;
+    proxy_pass http://web_upstream;
+  }
+
+  # Immutable build assets
+  location /_next/static/ {
+    proxy_pass http://web_upstream;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+  }
+
+  location / {
+    proxy_pass http://web_upstream;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+  }
+}
