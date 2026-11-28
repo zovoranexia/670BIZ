@@ -1,0 +1,16 @@
+# Optional override: serve the official website and the application on separate host names.
+#   670biz.com        -> official website (landing, estimator, checkout, pay page), www redirects here
+#   app.670biz.com    -> application (sign-in, backoffice, Client Hub, customer portal, API)
+# Everything else (web, api, worker, databases) is unchanged: it is still one stack.
+#
+# Enable it by adding one line to .env (compose reads COMPOSE_FILE from there, so every
+# `docker compose ...` command and infra/scripts/*.sh picks it up):
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.split.yml
+# To go back to a single domain, delete that line and run: docker compose up -d nginx
+#
+# Guide: docs/INSTALASI_WEBSITE_RESMI.md
+services:
+  nginx:
+    volumes:
+      # Same mount target as in docker-compose.yml, so this replaces the single-domain template.
+      - ./infra/nginx/split:/etc/nginx/templates:ro
