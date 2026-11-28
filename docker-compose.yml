@@ -6,9 +6,9 @@
 #   cp .env.example .env   # fill in secrets
 #   docker compose up -d --build
 #
-# Dockerfiles: apps/web/Dockerfile (Phase 2) and apps/api/Dockerfile (Phase 3,
-# multi-stage targets: migrate | api | worker). Until those land, only the
-# data services can run:  pnpm docker:dev
+# Dockerfiles: apps/web/Dockerfile and apps/api/Dockerfile (multi-stage targets:
+# migrate | api | worker). Full server setup: docs/DEPLOYMENT.md. For local development
+# only the data services are needed:  pnpm docker:dev
 #
 # NOTE: POSTGRES_PASSWORD / REDIS_PASSWORD are interpolated into URLs; use
 # URL-safe characters (e.g. `openssl rand -hex 24`) or percent-encode them.
@@ -46,6 +46,7 @@ x-app-env: &app-env
   CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS}
   COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
   COOKIE_SECURE: ${COOKIE_SECURE:-true}
+  # Payment gateway credentials are entered in the app (Settings > Payment gateways), not here.
   SMTP_HOST: ${SMTP_HOST:-}
   SMTP_PORT: ${SMTP_PORT:-587}
   SMTP_USER: ${SMTP_USER:-}
@@ -53,24 +54,13 @@ x-app-env: &app-env
   SMTP_SECURE: ${SMTP_SECURE:-false}
   MAIL_FROM_NAME: ${MAIL_FROM_NAME:-670Biz}
   MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-}
-  STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
-  STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
-  PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-}
-  PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-}
-  PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID:-}
-  PAYPAL_MODE: ${PAYPAL_MODE:-sandbox}
-  STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
   STORAGE_LOCAL_PATH: /app/storage
   RELEASES_PATH: /app/storage/releases
-  S3_ENDPOINT: ${S3_ENDPOINT:-}
-  S3_REGION: ${S3_REGION:-}
-  S3_BUCKET: ${S3_BUCKET:-}
-  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
-  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
   PASSWORD_HASH_ROUNDS: ${PASSWORD_HASH_ROUNDS:-12}
   EMBED_WORKERS: "false"
+  # Swagger UI / OpenAPI JSON are off in production; the spec is committed as docs/openapi.json.
+  API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
   LOG_LEVEL: ${LOG_LEVEL:-info}
-  SENTRY_DSN: ${SENTRY_DSN:-}
 
 services:
   postgres:
@@ -134,7 +124,12 @@ services:
     environment:
       <<: *app-env
       SEED_DEMO_DATA: "false"
-      SEED_DEFAULT_PASSWORD: ${SEED_DEFAULT_PASSWORD:?set SEED_DEFAULT_PASSWORD}
+      # Needed only while the bootstrap runs (the seed refuses to start in production without them). They are
+      # optional here so you can delete SEED_DEFAULT_PASSWORD from .env afterwards without breaking compose.
+      SEED_DEFAULT_PASSWORD: ${SEED_DEFAULT_PASSWORD:-}
+      # The platform administrator account. Must be a real, deliverable address (password resets go there).
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+      SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-Platform Administrator}
     command: ["pnpm", "exec", "tsx", "prisma/seed.ts"]
     depends_on:
       migrate:
@@ -174,6 +169,9 @@ services:
       dockerfile: apps/api/Dockerfile
       target: worker
     <<: [*restart, *logging]
+    # Give running jobs time to finish on `docker compose stop/up`; reap zombie child processes.
+    stop_grace_period: 30s
+    init: true
     environment: *app-env
     volumes:
       - app_storage:/app/storage

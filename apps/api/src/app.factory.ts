@@ -24,18 +24,22 @@ export async function createApp(opts: { logger?: false | ('log' | 'error' | 'war
   });
   app.setGlobalPrefix('api');
   app.enableShutdownHooks();
-  setupSwagger(app);
+  if (env.API_DOCS_ENABLED ?? env.NODE_ENV !== 'production') setupSwagger(app);
   return app;
 }
 
-export function setupSwagger(app: INestApplication) {
+/** The OpenAPI document (also written to docs/openapi.json by `pnpm docs:api`). */
+export function buildOpenApiDocument(app: INestApplication) {
   const config = new DocumentBuilder()
     .setTitle('670Biz API')
-    .setDescription('REST API v2 for the 670Biz business suite and licensing platform. Tenant-scoped; permissions per route are listed in docs/RBAC.md.')
+    .setDescription('REST API v2 for the 670Biz business suite and licensing platform. Tenant-scoped; the permission each route needs is listed in docs/API_REFERENCE.md and docs/RBAC.md. See docs/API.md for authentication, errors, pagination and webhooks.')
     .setVersion('2.0')
     .addBearerAuth()
     .addApiKey({ type: 'apiKey', name: 'x-api-key', in: 'header' }, 'api-key')
     .build();
-  const doc = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, doc, { jsonDocumentUrl: 'api/openapi.json' });
+  return SwaggerModule.createDocument(app, config);
+}
+
+export function setupSwagger(app: INestApplication) {
+  SwaggerModule.setup('api/docs', app, buildOpenApiDocument(app), { jsonDocumentUrl: 'api/openapi.json' });
 }

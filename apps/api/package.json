@@ -10,7 +10,8 @@
     "start:worker": "node dist/worker.js",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test --test-concurrency=1 \"dist-test/test/**/*.e2e.js\""
+    "test": "tsc -p tsconfig.test.json && node --test --test-concurrency=1 \"dist-test/test/**/*.e2e.js\"",
+    "docs:api": "node --env-file=../../.env dist/tools/export-api-docs.js"
   },
   "dependencies": {
     "@670biz/shared": "workspace:*",

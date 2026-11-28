@@ -16,8 +16,10 @@ COPY apps/web/package.json apps/web/package.json
 COPY apps/api/package.json apps/api/package.json
 COPY packages/shared/package.json packages/shared/package.json
 COPY packages/database/package.json packages/database/package.json
+# `--ignore-scripts` skips the root postinstall, which builds @670biz/shared before its sources are
+# copied into the image; shared is built explicitly in the build stage below.
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile --filter @670biz/web...
+    pnpm install --frozen-lockfile --ignore-scripts --filter @670biz/web...
 
 # ---- build ---------------------------------------------------------------------
 FROM deps AS build
@@ -34,7 +36,8 @@ ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL \
     NEXT_PUBLIC_DEFAULT_LOCALE=$NEXT_PUBLIC_DEFAULT_LOCALE \
     NEXT_PUBLIC_DEFAULT_TIMEZONE=$NEXT_PUBLIC_DEFAULT_TIMEZONE \
     NEXT_TELEMETRY_DISABLED=1
-RUN pnpm --filter @670biz/web build
+RUN pnpm --filter @670biz/shared build \
+ && pnpm --filter @670biz/web build
 
 # ---- runtime -------------------------------------------------------------------
 FROM node:${NODE_VERSION}-alpine AS web

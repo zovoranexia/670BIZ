@@ -1,0 +1,11 @@
+[Unit]
+Description=Nightly 670Biz backup
+
+[Timer]
+# 02:30 server time (the server should run in UTC; this is 11:30 in Dili).
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
