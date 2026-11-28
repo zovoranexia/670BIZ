@@ -1,0 +1,65 @@
+{
+  "title": "Dashboard",
+  "subtitle": "Figures as of {date}, in {currency}",
+  "kpi": {
+    "revenueMtd": "Revenue this month",
+    "expensesMtd": "Expenses this month",
+    "netProfitMtd": "Net profit this month",
+    "cash": "Cash and bank",
+    "receivables": "Accounts receivable",
+    "payables": "Accounts payable",
+    "revenueYtd": "Revenue this fiscal year",
+    "profitYtd": "Net profit this fiscal year",
+    "vsLastMonth": "vs last month"
+  },
+  "trend": {
+    "title": "Revenue and expenses",
+    "subtitle": "Last 12 months, from the ledger",
+    "revenue": "Revenue",
+    "expenses": "Expenses",
+    "aria": "Chart of monthly revenue and expenses for the last 12 months"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "outstanding": "Outstanding",
+    "overdue": "Overdue",
+    "count": "{count} invoices",
+    "viewAll": "View invoices"
+  },
+  "bills": {
+    "title": "Bills to pay"
+  },
+  "topCustomers": {
+    "title": "Top customers",
+    "subtitle": "Invoiced this fiscal year"
+  },
+  "pipeline": {
+    "title": "Sales pipeline",
+    "subtitle": "Open leads by stage",
+    "leads": "{count} leads",
+    "weighted": "Weighted value"
+  },
+  "tickets": {
+    "title": "Support",
+    "open": "Open tickets",
+    "urgent": "High priority",
+    "slaBreached": "SLA breached",
+    "unassigned": "Unassigned"
+  },
+  "lowStock": {
+    "title": "Low stock",
+    "subtitle": "At or below the reorder level",
+    "onHand": "{qty} on hand (reorder at {level})",
+    "none": "Everything is above its reorder level"
+  },
+  "activity": {
+    "title": "Recent activity",
+    "system": "System",
+    "by": "by {name}",
+    "viewAll": "View activity log"
+  },
+  "empty": {
+    "noData": "No data yet",
+    "noSections": "Your role has no dashboard widgets. Use the menu to open your work areas."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Painel",
+  "subtitle": "Valór to'o {date}, iha {currency}",
+  "kpi": {
+    "revenueMtd": "Reseita fulan ida-ne'e",
+    "expensesMtd": "Despeza fulan ida-ne'e",
+    "netProfitMtd": "Lukru liquidu fulan ida-ne'e",
+    "cash": "Osan kaixa no banku",
+    "receivables": "Konta atu simu",
+    "payables": "Konta atu selu",
+    "revenueYtd": "Reseita tinan fiskál ne'e",
+    "profitYtd": "Lukru liquidu tinan fiskál ne'e",
+    "vsLastMonth": "kompara ho fulan kotuk"
+  },
+  "trend": {
+    "title": "Reseita no despeza",
+    "subtitle": "Fulan 12 ikus, husi kontabilidade",
+    "revenue": "Reseita",
+    "expenses": "Despeza",
+    "aria": "Gráfiku reseita no despeza fulan-fulan ba fulan 12 ikus"
+  },
+  "invoices": {
+    "title": "Fatura sira",
+    "outstanding": "Seidauk selu",
+    "overdue": "Atrasu",
+    "count": "Fatura {count}",
+    "viewAll": "Haree fatura sira"
+  },
+  "bills": {
+    "title": "Konta atu selu"
+  },
+  "topCustomers": {
+    "title": "Kliente sira ne'ebé boot liu",
+    "subtitle": "Fatura iha tinan fiskál ne'e"
+  },
+  "pipeline": {
+    "title": "Pipeline vendas",
+    "subtitle": "Lead loke tuir faze",
+    "leads": "Lead {count}",
+    "weighted": "Valór ponderadu"
+  },
+  "tickets": {
+    "title": "Apoiu",
+    "open": "Tiket loke",
+    "urgent": "Prioridade aas",
+    "slaBreached": "SLA la kumpre",
+    "unassigned": "Laiha responsavel"
+  },
+  "lowStock": {
+    "title": "Stock tuun",
+    "subtitle": "Iha ka kraik nivel reposisaun",
+    "onHand": "{qty} iha stock (repoin iha {level})",
+    "none": "Buat hotu iha leten husi nivel reposisaun"
+  },
+  "activity": {
+    "title": "Atividade foin dadaun",
+    "system": "Sistema",
+    "by": "husi {name}",
+    "viewAll": "Haree rejistu atividade"
+  },
+  "empty": {
+    "noData": "Seidauk iha dadus",
+    "noSections": "Ita nia papél la iha widget iha painel. Uza menu atu loke ita nia área serbisu."
+  }
+}

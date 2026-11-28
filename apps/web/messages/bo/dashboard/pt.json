@@ -1,0 +1,65 @@
+{
+  "title": "Painel",
+  "subtitle": "Valores a {date}, em {currency}",
+  "kpi": {
+    "revenueMtd": "Receita deste mês",
+    "expensesMtd": "Despesas deste mês",
+    "netProfitMtd": "Lucro líquido deste mês",
+    "cash": "Caixa e bancos",
+    "receivables": "Contas a receber",
+    "payables": "Contas a pagar",
+    "revenueYtd": "Receita deste ano fiscal",
+    "profitYtd": "Lucro líquido deste ano fiscal",
+    "vsLastMonth": "vs mês anterior"
+  },
+  "trend": {
+    "title": "Receitas e despesas",
+    "subtitle": "Últimos 12 meses, a partir da contabilidade",
+    "revenue": "Receita",
+    "expenses": "Despesas",
+    "aria": "Gráfico de receitas e despesas mensais dos últimos 12 meses"
+  },
+  "invoices": {
+    "title": "Faturas",
+    "outstanding": "Em aberto",
+    "overdue": "Em atraso",
+    "count": "{count} faturas",
+    "viewAll": "Ver faturas"
+  },
+  "bills": {
+    "title": "Contas a pagar"
+  },
+  "topCustomers": {
+    "title": "Principais clientes",
+    "subtitle": "Faturado neste ano fiscal"
+  },
+  "pipeline": {
+    "title": "Pipeline de vendas",
+    "subtitle": "Leads abertos por fase",
+    "leads": "{count} leads",
+    "weighted": "Valor ponderado"
+  },
+  "tickets": {
+    "title": "Suporte",
+    "open": "Tickets abertos",
+    "urgent": "Prioridade alta",
+    "slaBreached": "SLA violado",
+    "unassigned": "Sem responsável"
+  },
+  "lowStock": {
+    "title": "Stock baixo",
+    "subtitle": "No nível de reposição ou abaixo",
+    "onHand": "{qty} em stock (repor a {level})",
+    "none": "Tudo acima do nível de reposição"
+  },
+  "activity": {
+    "title": "Atividade recente",
+    "system": "Sistema",
+    "by": "por {name}",
+    "viewAll": "Ver registo de atividade"
+  },
+  "empty": {
+    "noData": "Ainda sem dados",
+    "noSections": "O seu perfil não tem widgets no painel. Use o menu para abrir as suas áreas de trabalho."
+  }
+}

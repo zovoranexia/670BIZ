@@ -1,0 +1,178 @@
+{
+  "activity": {
+    "title": "Registo de atividade",
+    "subtitle": "Quem fez o quê e quando. Todas as alterações feitas na sua organização ficam registadas aqui.",
+    "caption": "Entradas do registo de atividade",
+    "searchPlaceholder": "Pesquisar ação ou registo...",
+    "empty": "Ainda não há atividade registada",
+    "apiKey": "Chave de API",
+    "system": "Sistema",
+    "openDetail": "Abrir detalhes de {action}",
+    "exporting": "A exportar...",
+    "exportEmpty": "Não há nada para exportar com estes filtros.",
+    "exportFailed": "A exportação falhou. Tente novamente.",
+    "exportDone": "{count} entradas exportadas.",
+    "exportTruncated": "Foram exportadas as {count} entradas mais recentes de {total}. Restrinja os filtros para exportar as restantes.",
+    "columns": {
+      "when": "Quando",
+      "actor": "Autor",
+      "action": "Ação",
+      "entity": "Registo",
+      "ip": "Endereço IP"
+    },
+    "filters": {
+      "userId": "ID do utilizador",
+      "user": "Utilizador",
+      "allUsers": "Todos os utilizadores",
+      "action": "Ação",
+      "actionPlaceholder": "Ação, ex.: invoice.",
+      "entityType": "Tipo de registo",
+      "entityPlaceholder": "Tipo, ex.: Invoice"
+    },
+    "detail": {
+      "title": "Detalhes da atividade",
+      "when": "Quando",
+      "actor": "Autor",
+      "action": "Ação",
+      "entity": "Registo",
+      "ip": "Endereço IP",
+      "userAgent": "Navegador / cliente",
+      "changes": "Alterações"
+    }
+  },
+  "diff": {
+    "none": "Não foram registadas alterações nesta entrada.",
+    "summary": "{added} adicionados, {removed} removidos, {changed} alterados",
+    "hideUnchanged": "Ocultar inalterados",
+    "showUnchanged": "Mostrar inalterados ({count})",
+    "showDiff": "Mostrar diferenças",
+    "showRaw": "Mostrar JSON original",
+    "caption": "Diferenças campo a campo",
+    "change": "Alteração",
+    "field": "Campo",
+    "before": "Antes",
+    "after": "Depois",
+    "onlyUnchanged": "Nada foi alterado.",
+    "added": "Adicionado",
+    "removed": "Removido",
+    "changed": "Alterado",
+    "same": "Inalterado"
+  },
+  "emails": {
+    "title": "Registo de emails",
+    "subtitle": "Todos os emails que a plataforma enviou, ou tentou enviar, em nome da sua organização.",
+    "caption": "Emails enviados",
+    "searchPlaceholder": "Pesquisar destinatário ou assunto...",
+    "empty": "Ainda não há emails",
+    "errorLabel": "Erro",
+    "retryNote": "As mensagens com falha são repetidas automaticamente pelo serviço de email. O erro e o número de tentativas são apresentados em cada mensagem.",
+    "columns": {
+      "queued": "Em fila",
+      "to": "Destinatário",
+      "subject": "Assunto",
+      "template": "Modelo",
+      "status": "Estado",
+      "attempts": "Tentativas",
+      "sent": "Enviado"
+    },
+    "status": {
+      "QUEUED": "Em fila",
+      "SENT": "Enviado",
+      "FAILED": "Falhou",
+      "BOUNCED": "Devolvido"
+    },
+    "filters": {
+      "status": "Estado",
+      "allStatuses": "Todos os estados",
+      "template": "Chave do modelo"
+    }
+  },
+  "jobs": {
+    "title": "Registo de tarefas",
+    "subtitle": "Tarefas em segundo plano: emails, PDF, faturação, webhooks e provisionamento.",
+    "caption": "Tarefas em segundo plano",
+    "searchPlaceholder": "Pesquisar tarefa ou erro...",
+    "empty": "Ainda não há tarefas registadas",
+    "errorLabel": "Erro",
+    "ms": "{ms} ms",
+    "columns": {
+      "created": "Criada",
+      "queue": "Fila",
+      "job": "Tarefa",
+      "status": "Estado",
+      "attempts": "Tentativas",
+      "duration": "Duração"
+    },
+    "status": {
+      "WAITING": "Em espera",
+      "ACTIVE": "Em execução",
+      "COMPLETED": "Concluída",
+      "FAILED": "Falhou",
+      "DELAYED": "Adiada"
+    },
+    "filters": {
+      "queue": "Fila",
+      "status": "Estado",
+      "allStatuses": "Todos os estados",
+      "jobName": "Nome da tarefa"
+    },
+    "queues": {
+      "title": "Ocupação das filas",
+      "unavailable": "Não foi possível carregar as contagens das filas. Pode não ter acesso ao estado do sistema.",
+      "platformOnly": "As filas são partilhadas por todas as organizações, por isso só são visíveis para a organização da plataforma.",
+      "waiting": "Em espera",
+      "active": "Ativas",
+      "failed": "Falhadas",
+      "delayed": "Adiadas"
+    }
+  },
+  "health": {
+    "title": "Estado do sistema",
+    "subtitle": "Estado em tempo real da base de dados, da cache, das filas e do serviço em segundo plano.",
+    "pause": "Pausar atualização automática",
+    "resume": "Retomar atualização automática",
+    "refresh": "Atualizar agora",
+    "overall": "Estado geral",
+    "checkedAt": "Verificado às {time}",
+    "autoOn": "Atualiza a cada {seconds} segundos",
+    "autoOff": "A atualização automática está em pausa",
+    "refreshFailed": "A última atualização falhou. A mostrar o resultado anterior.",
+    "announce": "Estado do sistema: {status}",
+    "status": {
+      "ok": "Saudável",
+      "degraded": "Degradado",
+      "down": "Indisponível",
+      "disabled": "Desativado"
+    },
+    "cards": {
+      "database": "Base de dados",
+      "redis": "Cache Redis",
+      "worker": "Serviço em segundo plano",
+      "queues": "Filas",
+      "failedJobs": "Tarefas falhadas, últimas 24 horas"
+    },
+    "worker": {
+      "connected": "Serviços ligados: {count}",
+      "none": "Nenhum serviço ligado",
+      "platformOnly": "As ligações dos serviços só são visíveis para a organização da plataforma.",
+      "lastJob": "Última tarefa {time} ({status})",
+      "noJobs": "Ainda não foi executada nenhuma tarefa"
+    },
+    "queues": {
+      "platformOnly": "As filas são partilhadas por todas as organizações, por isso só são visíveis para a organização da plataforma.",
+      "caption": "Ocupação das filas e serviços",
+      "queue": "Fila",
+      "waiting": "Em espera",
+      "active": "Ativas",
+      "failed": "Falhadas",
+      "delayed": "Adiadas",
+      "workers": "Serviços",
+      "state": "Estado",
+      "degradedHint": "Degradado: uma fila tem tarefas em espera mas nenhum serviço ligado, ou não foi possível lê-la."
+    },
+    "unavailable": "Não disponível",
+    "failedHint": "Tarefas que terminaram com falha",
+    "latency": "Respondeu em {ms} ms",
+    "redisDisabled": "As filas estão desativadas neste ambiente."
+  }
+}

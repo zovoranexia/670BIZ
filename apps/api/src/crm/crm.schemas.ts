@@ -89,7 +89,40 @@ export const contactListQuery = pageQuery.extend({
   isSupplier: boolQuery.optional(),
   status: z.enum(['ACTIVE', 'INACTIVE', 'BLOCKED']).optional(),
   groupId: id.optional(),
+  tag: z.string().trim().min(1).max(40).optional(),
+  ownerId: id.optional(),
+  type: z.enum(['PERSON', 'COMPANY']).optional(),
+  marketingOptOut: boolQuery.optional(),
 });
+/** Same filters as the list, without paging (CSV export). */
+export const contactExportQuery = contactListQuery.omit({ page: true, pageSize: true });
+
+const importCell = z.string().trim().max(500).optional();
+/** One CSV row, every cell as text exactly as read from the file; the service normalises and validates it. */
+export const importRow = z.object({
+  type: importCell,
+  name: importCell,
+  firstName: importCell,
+  lastName: importCell,
+  company: importCell,
+  jobTitle: importCell,
+  email: importCell,
+  phone: importCell,
+  mobile: importCell,
+  website: importCell,
+  taxId: importCell,
+  code: importCell,
+  status: importCell,
+  group: importCell,
+  paymentTermsDays: importCell,
+  creditLimit: importCell,
+  currencyCode: importCell,
+  tags: importCell,
+  source: importCell,
+  marketingOptOut: importCell,
+});
+export type ImportRow = z.infer<typeof importRow>;
+export const contactImportBody = z.object({ rows: z.array(importRow).min(1).max(200), dryRun: z.boolean().default(true) });
 
 export const addressBody = z.object({
   type: z.enum(['BILLING', 'SHIPPING', 'OTHER']).default('BILLING'),
@@ -194,6 +227,13 @@ export const leadListQuery = pageQuery.extend({
   status: z.enum(['OPEN', 'CONVERTED', 'LOST']).optional(),
 });
 export const moveBody = z.object({ stageId: id });
+export const stageReorderBody = z.object({ ids: z.array(id).min(1).max(100) });
+export const boardQuery = z.object({
+  ownerId: id.optional(),
+  q: z.string().trim().max(120).optional(),
+  /** Leads returned per stage column; the rest load through the paged list. */
+  perStage: z.coerce.number().int().min(1).max(100).default(30),
+});
 export const lostBody = z.object({ reason: z.string().trim().min(1).max(300) });
 export const convertBody = z.object({
   /** Link to this existing contact instead of creating one. */

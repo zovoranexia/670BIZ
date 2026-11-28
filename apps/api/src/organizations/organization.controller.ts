@@ -204,6 +204,15 @@ export class WebhooksController {
     return this.hooks.deliveries(ctx, q);
   }
 
+  @Post('deliveries/:id/retry')
+  @HttpCode(200)
+  @RequirePermission('webhook:manage')
+  @Validate({ params: idParam })
+  @Audit('webhook.retry_delivery', 'WebhookDelivery')
+  retryDelivery(@Ctx() ctx: AuthContext, @Param('id') id: string) {
+    return this.hooks.retryDelivery(ctx, id);
+  }
+
   @Get(':id')
   @RequirePermission('webhook:read')
   @Validate({ params: idParam })

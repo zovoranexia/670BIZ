@@ -49,7 +49,7 @@ export function LoginForm() {
     try {
       const user = await login(v.email, v.password);
       if (user.role === 'CLIENT') router.push('/client-hub');
-      else setNotice(t('backofficeSoon', { name: user.name }));
+      else router.push('/app');
     } catch (e) {
       setFailure(t(`errors.${errorKind(e)}`));
     } finally {

@@ -1,0 +1,178 @@
+{
+  "activity": {
+    "title": "Rejistu atividade",
+    "subtitle": "Se halo saida no bainhira. Mudansa hotu-hotu iha ita-nia organizasaun rejistu iha ne'e.",
+    "caption": "Entrada rejistu atividade",
+    "searchPlaceholder": "Buka asaun ka rejistu...",
+    "empty": "Seidauk iha atividade rejistadu",
+    "apiKey": "Xave API",
+    "system": "Sistema",
+    "openDetail": "Loke detalle husi {action}",
+    "exporting": "Hakbi'it...",
+    "exportEmpty": "La iha buat ida atu esporta ho filtru sira ne'e.",
+    "exportFailed": "Esporta falla. Favór koko fali.",
+    "exportDone": "Entrada {count} esportadu ona.",
+    "exportTruncated": "Entrada {count} foun liu husi {total} esportadu ona. Hamenus filtru atu esporta resin.",
+    "columns": {
+      "when": "Bainhira",
+      "actor": "Autór",
+      "action": "Asaun",
+      "entity": "Rejistu",
+      "ip": "Enderesu IP"
+    },
+    "filters": {
+      "userId": "ID uza-na'in",
+      "user": "Uza-na'in",
+      "allUsers": "Uza-na'in hotu",
+      "action": "Asaun",
+      "actionPlaceholder": "Asaun, ez.: invoice.",
+      "entityType": "Tipu rejistu",
+      "entityPlaceholder": "Tipu, ez.: Invoice"
+    },
+    "detail": {
+      "title": "Detalle atividade",
+      "when": "Bainhira",
+      "actor": "Autór",
+      "action": "Asaun",
+      "entity": "Rejistu",
+      "ip": "Enderesu IP",
+      "userAgent": "Navegadór / kliente",
+      "changes": "Mudansa"
+    }
+  },
+  "diff": {
+    "none": "La iha mudansa rejistadu ba entrada ne'e.",
+    "summary": "{added} aumenta, {removed} hasai, {changed} troka",
+    "hideUnchanged": "Subar neebé la troka",
+    "showUnchanged": "Hatudu neebé la troka ({count})",
+    "showDiff": "Hatudu diferensa",
+    "showRaw": "Hatudu JSON orijinál",
+    "caption": "Diferensa kampu ida-idak",
+    "change": "Mudansa",
+    "field": "Kampu",
+    "before": "Molok",
+    "after": "Depois",
+    "onlyUnchanged": "La iha buat ida mak troka.",
+    "added": "Aumenta",
+    "removed": "Hasai",
+    "changed": "Troka",
+    "same": "La troka"
+  },
+  "emails": {
+    "title": "Rejistu email",
+    "subtitle": "Email hotu-hotu neebé plataforma haruka ka koko haruka ba ita-nia organizasaun.",
+    "caption": "Email haruka",
+    "searchPlaceholder": "Buka destinatáriu ka asuntu...",
+    "empty": "Seidauk iha email",
+    "errorLabel": "Sala",
+    "retryNote": "Mensajen neebé falla koko fali automatikamente husi servisu email. Sala no dala hira koko hatudu iha mensajen ida-idak.",
+    "columns": {
+      "queued": "Iha fila",
+      "to": "Destinatáriu",
+      "subject": "Asuntu",
+      "template": "Modelu",
+      "status": "Estadu",
+      "attempts": "Tentativa",
+      "sent": "Haruka"
+    },
+    "status": {
+      "QUEUED": "Iha fila",
+      "SENT": "Haruka ona",
+      "FAILED": "Falla",
+      "BOUNCED": "Fila fali"
+    },
+    "filters": {
+      "status": "Estadu",
+      "allStatuses": "Estadu hotu",
+      "template": "Xave modelu"
+    }
+  },
+  "jobs": {
+    "title": "Rejistu servisu",
+    "subtitle": "Servisu iha liña kotuk: email, PDF, faturasaun, webhook no provizionamentu.",
+    "caption": "Servisu iha liña kotuk",
+    "searchPlaceholder": "Buka servisu ka sala...",
+    "empty": "Seidauk iha servisu rejistadu",
+    "errorLabel": "Sala",
+    "ms": "{ms} ms",
+    "columns": {
+      "created": "Kria",
+      "queue": "Fila",
+      "job": "Servisu",
+      "status": "Estadu",
+      "attempts": "Tentativa",
+      "duration": "Durasaun"
+    },
+    "status": {
+      "WAITING": "Hein",
+      "ACTIVE": "Ativu",
+      "COMPLETED": "Remata",
+      "FAILED": "Falla",
+      "DELAYED": "Atrazadu"
+    },
+    "filters": {
+      "queue": "Fila",
+      "status": "Estadu",
+      "allStatuses": "Estadu hotu",
+      "jobName": "Naran servisu"
+    },
+    "queues": {
+      "title": "Kantidade iha fila",
+      "unavailable": "La konsege karrega kontajen fila. Ita bele la iha asesu ba estadu sistema.",
+      "platformOnly": "Fila fahe ba organizasaun hotu, tan ne'e só organizasaun plataforma bele haree.",
+      "waiting": "Hein",
+      "active": "Ativu",
+      "failed": "Falla",
+      "delayed": "Atrazadu"
+    }
+  },
+  "health": {
+    "title": "Estadu sistema",
+    "subtitle": "Estadu moris husi baze de dadus, cache, fila no servisu iha liña kotuk.",
+    "pause": "Para atualizasaun automátika",
+    "resume": "Kontinua atualizasaun automátika",
+    "refresh": "Atualiza agora",
+    "overall": "Estadu jeral",
+    "checkedAt": "Verifika iha {time}",
+    "autoOn": "Atualiza kada segundu {seconds}",
+    "autoOff": "Atualizasaun automátika para ona",
+    "refreshFailed": "Atualizasaun ikus falla. Hatudu rezultadu molok.",
+    "announce": "Estadu sistema: {status}",
+    "status": {
+      "ok": "Saudavel",
+      "degraded": "Degradadu",
+      "down": "La funsiona",
+      "disabled": "Desativadu"
+    },
+    "cards": {
+      "database": "Baze de dadus",
+      "redis": "Cache Redis",
+      "worker": "Servisu iha liña kotuk",
+      "queues": "Fila",
+      "failedJobs": "Servisu falla, oras 24 ikus"
+    },
+    "worker": {
+      "connected": "Servisu konekta: {count}",
+      "none": "La iha servisu konekta",
+      "platformOnly": "Konesaun servisu só organizasaun plataforma mak bele haree.",
+      "lastJob": "Servisu ikus {time} ({status})",
+      "noJobs": "Seidauk iha servisu neebé halao"
+    },
+    "queues": {
+      "platformOnly": "Fila fahe ba organizasaun hotu, tan ne'e só organizasaun plataforma bele haree.",
+      "caption": "Kantidade iha fila no servisu",
+      "queue": "Fila",
+      "waiting": "Hein",
+      "active": "Ativu",
+      "failed": "Falla",
+      "delayed": "Atrazadu",
+      "workers": "Servisu",
+      "state": "Estadu",
+      "degradedHint": "Degradadu: fila ida iha servisu hein maibé la iha servisu konekta, ka la konsege lee fila."
+    },
+    "unavailable": "La disponivel",
+    "failedHint": "Servisu neebé remata ho falla",
+    "latency": "Responde iha {ms} ms",
+    "redisDisabled": "Fila desativadu iha ambiente ida ne'e."
+  }
+}

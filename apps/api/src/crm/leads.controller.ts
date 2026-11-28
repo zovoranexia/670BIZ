@@ -4,7 +4,8 @@ import { z } from 'zod';
 import type { AuthContext } from '../common/auth-context.js';
 import { Audit, Ctx, RequirePermission, Validate } from '../common/decorators.js';
 import { idParam } from '../common/pagination.js';
-import { convertBody, leadCreate, leadListQuery, leadUpdate, lostBody, moveBody, stageBody, stagePatch } from './crm.schemas.js';
+import { ContactsIoService } from './contacts-io.service.js';
+import { boardQuery, convertBody, leadCreate, leadListQuery, leadUpdate, lostBody, moveBody, stageBody, stagePatch, stageReorderBody } from './crm.schemas.js';
 import { LeadsService } from './leads.service.js';
 
 const pipelineQuery = z.object({ ownerId: z.string().min(1).max(40).optional() });
@@ -12,7 +13,10 @@ const pipelineQuery = z.object({ ownerId: z.string().min(1).max(40).optional() }
 @ApiTags('CRM')
 @Controller('crm')
 export class LeadsController {
-  constructor(private readonly leads: LeadsService) {}
+  constructor(
+    private readonly leads: LeadsService,
+    private readonly io: ContactsIoService,
+  ) {}
 
   // ------------------------------------------------------------------ stages
   @Get('lead-stages')
@@ -27,6 +31,15 @@ export class LeadsController {
   @Audit('lead_stage.create', 'LeadStage')
   createStage(@Ctx() ctx: AuthContext, @Body() b: z.infer<typeof stageBody>) {
     return this.leads.createStage(ctx, b);
+  }
+
+  @Post('lead-stages/reorder')
+  @HttpCode(200)
+  @RequirePermission('lead:update')
+  @Validate({ body: stageReorderBody })
+  @Audit('lead_stage.reorder', 'LeadStage')
+  reorderStages(@Ctx() ctx: AuthContext, @Body() b: z.infer<typeof stageReorderBody>) {
+    return this.leads.reorderStages(ctx, b.ids);
   }
 
   @Patch('lead-stages/:id')
@@ -52,6 +65,21 @@ export class LeadsController {
   @Validate({ query: pipelineQuery })
   pipeline(@Ctx() ctx: AuthContext, @Query() q: z.infer<typeof pipelineQuery>) {
     return this.leads.pipeline(ctx, q.ownerId);
+  }
+
+  /** Kanban board: stages with totals and their leads in one request. */
+  @Get('leads/board')
+  @RequirePermission('lead:read')
+  @Validate({ query: boardQuery })
+  board(@Ctx() ctx: AuthContext, @Query() q: z.infer<typeof boardQuery>) {
+    return this.leads.board(ctx, q);
+  }
+
+  /** Members who can own leads (the owner picker; user:read is not needed for this). */
+  @Get('lead-owners')
+  @RequirePermission('lead:read')
+  owners(@Ctx() ctx: AuthContext) {
+    return this.io.owners(ctx);
   }
 
   // ------------------------------------------------------------------ leads

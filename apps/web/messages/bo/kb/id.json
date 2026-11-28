@@ -1,0 +1,129 @@
+{
+  "title": "Basis pengetahuan",
+  "subtitle": "Artikel bantuan untuk pelanggan dan panduan internal untuk tim Anda.",
+  "newArticle": "Artikel baru",
+  "back": "Semua artikel",
+  "searchPlaceholder": "Cari artikel...",
+  "columns": {
+    "title": "Judul",
+    "category": "Kategori",
+    "status": "Status",
+    "visibility": "Visibilitas",
+    "language": "Bahasa",
+    "feedback": "Tayangan dan suara",
+    "views": "Tayangan",
+    "updated": "Diperbarui"
+  },
+  "status": {
+    "DRAFT": "Draf",
+    "PUBLISHED": "Dipublikasikan",
+    "ARCHIVED": "Diarsipkan"
+  },
+  "visibility": {
+    "PUBLIC": "Publik",
+    "INTERNAL": "Internal"
+  },
+  "locale": {
+    "en": "Inggris",
+    "pt": "Portugis",
+    "tet": "Tetun",
+    "id": "Indonesia"
+  },
+  "helpful": {
+    "yes": "Membantu",
+    "no": "Tidak membantu",
+    "question": "Apakah artikel ini membantu?",
+    "thanks": "Terima kasih atas masukan Anda"
+  },
+  "filters": {
+    "status": "Filter menurut status",
+    "allStatuses": "Semua status",
+    "visibility": "Filter menurut visibilitas",
+    "allVisibilities": "Semua visibilitas",
+    "language": "Filter menurut bahasa",
+    "allLanguages": "Semua bahasa"
+  },
+  "empty": {
+    "title": "Belum ada artikel",
+    "body": "Tulis artikel bantuan pertama Anda."
+  },
+  "categories": {
+    "title": "Kategori",
+    "new": "Kategori baru",
+    "all": "Semua artikel",
+    "empty": "Belum ada kategori",
+    "moveUp": "Pindahkan {name} ke atas",
+    "moveDown": "Pindahkan {name} ke bawah",
+    "edit": "Ubah {name}",
+    "editTitle": "Ubah kategori",
+    "deleteBody": "Hanya kategori yang kosong yang dapat dihapus.",
+    "slugHint": "Kosongkan untuk dibuat otomatis dari nama.",
+    "parent": "Kategori induk",
+    "noParent": "Tingkat atas",
+    "visibilityHint": "Artikel dalam kategori internal tidak pernah tampil di pusat bantuan publik."
+  },
+  "fields": {
+    "slug": "Slug URL",
+    "visibility": "Visibilitas",
+    "title": "Judul",
+    "category": "Kategori",
+    "language": "Bahasa",
+    "status": "Status",
+    "tags": "Tag",
+    "excerpt": "Ringkasan",
+    "body": "Artikel"
+  },
+  "errors": {
+    "slug": "Gunakan huruf kecil, angka, dan tanda hubung tunggal",
+    "titleShort": "Judul minimal 3 karakter"
+  },
+  "editor": {
+    "translationOf": "Terjemahan dari \"{title}\". Tulis artikel dalam bahasa yang dipilih.",
+    "slugHint": "Bagian dari alamat artikel. Unik per bahasa.",
+    "noCategory": "Tanpa kategori",
+    "visibilityHint": "Artikel publik tampil di pusat bantuan setelah dipublikasikan; artikel internal hanya untuk tim Anda.",
+    "publishHint": "Anda dapat menyimpan draf. Mempublikasikan memerlukan izin publikasi.",
+    "tagsHint": "Pisahkan tag dengan koma.",
+    "excerptHint": "Ditampilkan dalam daftar dan hasil pencarian.",
+    "markdown": "Markdown",
+    "toolbar": "Pemformatan",
+    "format": {
+      "bold": "Tebal",
+      "italic": "Miring",
+      "heading": "Judul",
+      "ul": "Daftar berpoin",
+      "ol": "Daftar bernomor",
+      "quote": "Kutipan",
+      "code": "Kode",
+      "link": "Tautan"
+    },
+    "view": "Tampilan editor",
+    "write": "Tulis",
+    "preview": "Pratinjau",
+    "previewEmpty": "Belum ada yang dapat dipratinjau.",
+    "safeNote": "Pratinjau ditampilkan dengan aman: HTML dalam teks tampil sebagai teks biasa dan hanya tautan http, https, mailto, dan tel yang dipertahankan.",
+    "newTranslation": "Terjemahan baru",
+    "editTitle": "Ubah artikel"
+  },
+  "actions": {
+    "publish": "Publikasikan",
+    "unpublish": "Jadikan draf",
+    "deleteBody": "Artikel ini akan dihapus. Tindakan ini tidak dapat dibatalkan."
+  },
+  "meta": {
+    "title": "Detail artikel",
+    "category": "Kategori",
+    "language": "Bahasa",
+    "slug": "Slug",
+    "author": "Penulis",
+    "published": "Dipublikasikan",
+    "updated": "Diperbarui",
+    "views": "{count} tayangan"
+  },
+  "translations": {
+    "title": "Terjemahan",
+    "none": "Belum ada terjemahan.",
+    "add": "Tambah terjemahan",
+    "pick": "Pilih bahasa"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Dasbor",
+  "subtitle": "Angka per {date}, dalam {currency}",
+  "kpi": {
+    "revenueMtd": "Pendapatan bulan ini",
+    "expensesMtd": "Beban bulan ini",
+    "netProfitMtd": "Laba bersih bulan ini",
+    "cash": "Kas dan bank",
+    "receivables": "Piutang usaha",
+    "payables": "Utang usaha",
+    "revenueYtd": "Pendapatan tahun fiskal ini",
+    "profitYtd": "Laba bersih tahun fiskal ini",
+    "vsLastMonth": "vs bulan lalu"
+  },
+  "trend": {
+    "title": "Pendapatan dan beban",
+    "subtitle": "12 bulan terakhir, dari buku besar",
+    "revenue": "Pendapatan",
+    "expenses": "Beban",
+    "aria": "Grafik pendapatan dan beban bulanan untuk 12 bulan terakhir"
+  },
+  "invoices": {
+    "title": "Faktur",
+    "outstanding": "Belum dibayar",
+    "overdue": "Jatuh tempo",
+    "count": "{count} faktur",
+    "viewAll": "Lihat faktur"
+  },
+  "bills": {
+    "title": "Tagihan yang harus dibayar"
+  },
+  "topCustomers": {
+    "title": "Pelanggan teratas",
+    "subtitle": "Difakturkan tahun fiskal ini"
+  },
+  "pipeline": {
+    "title": "Pipeline penjualan",
+    "subtitle": "Prospek terbuka per tahap",
+    "leads": "{count} prospek",
+    "weighted": "Nilai tertimbang"
+  },
+  "tickets": {
+    "title": "Dukungan",
+    "open": "Tiket terbuka",
+    "urgent": "Prioritas tinggi",
+    "slaBreached": "SLA terlampaui",
+    "unassigned": "Belum ditugaskan"
+  },
+  "lowStock": {
+    "title": "Stok menipis",
+    "subtitle": "Pada atau di bawah batas pemesanan ulang",
+    "onHand": "{qty} tersedia (pesan ulang di {level})",
+    "none": "Semua di atas batas pemesanan ulang"
+  },
+  "activity": {
+    "title": "Aktivitas terbaru",
+    "system": "Sistem",
+    "by": "oleh {name}",
+    "viewAll": "Lihat log aktivitas"
+  },
+  "empty": {
+    "noData": "Belum ada data",
+    "noSections": "Peran Anda tidak memiliki widget dasbor. Gunakan menu untuk membuka area kerja Anda."
+  }
+}

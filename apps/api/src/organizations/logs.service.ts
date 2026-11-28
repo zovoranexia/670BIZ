@@ -92,14 +92,16 @@ export class LogsService {
     const queuesDisabled = this.env.DISABLE_QUEUES;
     const redis: Check | { status: 'disabled' } = queuesDisabled ? { status: 'disabled' } : await timed(() => this.queues.getConnection().ping());
 
-    const queues: Record<string, { waiting: number; active: number; failed: number; delayed: number } | { error: string }> = {};
+    const queues: Record<string, { waiting: number; active: number; failed: number; delayed: number; workers: number } | { error: string }> = {};
     // BullMQ queues are shared by all tenants, so their depth is platform-level information.
     if (ctx.isPlatformOrg && !queuesDisabled && redis.status === 'ok') {
       await Promise.all(
         QUEUES.map(async (name: QueueName) => {
           try {
-            const c = await within(this.queues.queue(name).getJobCounts('waiting', 'active', 'failed', 'delayed'), 3000);
-            queues[name] = { waiting: c.waiting ?? 0, active: c.active ?? 0, failed: c.failed ?? 0, delayed: c.delayed ?? 0 };
+            const q = this.queues.queue(name);
+            const [c, workers] = await within(Promise.all([q.getJobCounts('waiting', 'active', 'failed', 'delayed'), q.getWorkers()]), 3000);
+            // `workers` = consumers currently connected to the queue (the heartbeat of the worker process).
+            queues[name] = { waiting: c.waiting ?? 0, active: c.active ?? 0, failed: c.failed ?? 0, delayed: c.delayed ?? 0, workers: workers.length };
           } catch (e) {
             queues[name] = { error: (e as Error).message.slice(0, 120) };
           }
@@ -108,7 +110,9 @@ export class LogsService {
     }
 
     const failedJobsLast24h = database.status === 'ok' ? await this.prisma.tenant(ctx.orgId).jobLog.count({ where: { status: 'FAILED', createdAt: { gte: new Date(Date.now() - DAY) } } }) : null;
+    const lastJob = database.status === 'ok' ? await this.prisma.tenant(ctx.orgId).jobLog.findFirst({ orderBy: { createdAt: 'desc' }, select: { createdAt: true, status: true } }) : null;
+    const worker = { lastJobAt: lastJob?.createdAt.toISOString() ?? null, lastJobStatus: lastJob?.status ?? null };
     const status = database.status === 'down' ? 'down' : redis.status === 'down' ? 'degraded' : 'ok';
-    return { status, checkedAt: new Date().toISOString(), checks: { database, redis, queues, failedJobsLast24h } };
+    return { status, checkedAt: new Date().toISOString(), checks: { database, redis, queues, failedJobsLast24h, worker } };
   }
 }

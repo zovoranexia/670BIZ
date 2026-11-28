@@ -7,10 +7,11 @@ import type { AuthContext } from '../common/auth-context.js';
 import { Audit, Ctx, Public, RequirePermission, Validate } from '../common/decorators.js';
 import { forbidden } from '../common/errors.js';
 import { idParam, pageQuery, type PageQuery } from '../common/pagination.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 import { QueueService } from '../queues/queue.service.js';
 import { CreditNotesService, QuotesService } from './documents.service.js';
 import { InvoicePaymentsService } from './invoice-payments.service.js';
-import { applyCreditBody, creditNoteBody, invoiceBody, invoicePatch, invoiceQuery, paymentBody, quoteBody, quotePatch, recurringBody, voidBody } from './invoice.schemas.js';
+import { applyCreditBody, creditNoteBody, creditNoteQuery, creditRefundBody, invoiceBody, invoicePatch, invoiceQuery, paymentBody, paymentQuery, quoteBody, quotePatch, recurringBody, recurringPatch, salesStatsQuery, voidBody } from './invoice.schemas.js';
 import { InvoicesService } from './invoices.service.js';
 import { PdfService } from './pdf.service.js';
 import { RecurringService } from './recurring.service.js';
@@ -29,7 +30,29 @@ export class InvoicingController {
     private readonly recurring: RecurringService,
     private readonly pdf: PdfService,
     private readonly queues: QueueService,
+    private readonly prisma: PrismaService,
   ) {}
+
+  // ------------------------------------------------------------ sales helpers (UI)
+  /** Everything the document editors need to render pickers: tax rates, org defaults and (for payment takers) the receiving accounts. */
+  @Get('sales/options')
+  @RequirePermission('invoice:read')
+  async options(@Ctx() ctx: AuthContext) {
+    const db = this.prisma.tenant(ctx.orgId);
+    const [org, taxRates, banks] = await Promise.all([
+      db.organization.findUniqueOrThrow({ where: { id: ctx.orgId }, select: { baseCurrencyCode: true, defaultPaymentTermsDays: true, invoiceTerms: true, invoiceFooter: true } }),
+      db.taxRate.findMany({ where: { isActive: true }, orderBy: { name: 'asc' }, select: { id: true, name: true, ratePercent: true, isDefault: true } }),
+      ctx.permissions.has('payment:create') ? db.bankAccount.findMany({ where: { isActive: true }, orderBy: [{ isDefault: 'desc' }, { name: 'asc' }], select: { id: true, name: true, type: true, isDefault: true, currencyCode: true } }) : Promise.resolve([]),
+    ]);
+    return { currencyCode: org.baseCurrencyCode, defaultPaymentTermsDays: org.defaultPaymentTermsDays, terms: org.invoiceTerms, footer: org.invoiceFooter, taxRates, bankAccounts: banks };
+  }
+
+  @Get('sales/invoice-stats')
+  @RequirePermission('invoice:read')
+  @Validate({ query: salesStatsQuery })
+  invoiceStats(@Ctx() ctx: AuthContext, @Query() q: z.infer<typeof salesStatsQuery>) {
+    return this.invoices.stats(ctx, q);
+  }
 
   // ------------------------------------------------------------ invoices
   @Get('invoices')
@@ -70,6 +93,26 @@ export class InvoicingController {
   @Audit('invoice.send', 'Invoice')
   sendInvoice(@Ctx() ctx: AuthContext, @Param('id') id: string) {
     return this.invoices.send(ctx, id);
+  }
+
+  /** Issues a draft (number, ledger posting, pay link) WITHOUT e-mailing the customer ("mark as sent"). */
+  @Post('invoices/:id/issue')
+  @HttpCode(200)
+  @RequirePermission('invoice:send')
+  @Validate({ params: idParam })
+  @Audit('invoice.issue', 'Invoice')
+  async issueInvoice(@Ctx() ctx: AuthContext, @Param('id') id: string) {
+    await this.invoices.get(ctx, id);
+    await this.invoices.issue(ctx, id);
+    return this.invoices.get(ctx, id);
+  }
+
+  @Get('invoices/:id/activity')
+  @RequirePermission('invoice:read')
+  @Validate({ params: idParam })
+  async invoiceActivity(@Ctx() ctx: AuthContext, @Param('id') id: string) {
+    await this.invoices.get(ctx, id);
+    return this.invoices.activity(ctx, id);
   }
 
   @Post('invoices/:id/void')
@@ -114,9 +157,9 @@ export class InvoicingController {
   // ------------------------------------------------------------ payments
   @Get('payments')
   @RequirePermission('payment:read')
-  @Validate({ query: pageQuery })
-  listPayments(@Ctx() ctx: AuthContext, @Query() q: PageQuery) {
-    return this.payments.list(ctx, q);
+  @Validate({ query: paymentQuery })
+  listPayments(@Ctx() ctx: AuthContext, @Query() q: z.infer<typeof paymentQuery>) {
+    return this.payments.list(ctx, q as PageQuery & z.infer<typeof paymentQuery>);
   }
 
   @Post('payments/:id/refund')
@@ -167,6 +210,24 @@ export class InvoicingController {
     return this.quotes.send(ctx, id);
   }
 
+  @Post('quotes/:id/accept')
+  @HttpCode(200)
+  @RequirePermission('quote:update')
+  @Validate({ params: idParam })
+  @Audit('quote.accept', 'Quote')
+  acceptQuote(@Ctx() ctx: AuthContext, @Param('id') id: string) {
+    return this.quotes.respond(ctx, id, 'ACCEPTED');
+  }
+
+  @Post('quotes/:id/decline')
+  @HttpCode(200)
+  @RequirePermission('quote:update')
+  @Validate({ params: idParam })
+  @Audit('quote.decline', 'Quote')
+  declineQuote(@Ctx() ctx: AuthContext, @Param('id') id: string) {
+    return this.quotes.respond(ctx, id, 'DECLINED');
+  }
+
   @Post('quotes/:id/convert')
   @RequirePermission('quote:convert', 'invoice:create')
   @Validate({ params: idParam })
@@ -178,9 +239,25 @@ export class InvoicingController {
   // ------------------------------------------------------------ credit notes
   @Get('credit-notes')
   @RequirePermission('credit_note:read')
-  @Validate({ query: pageQuery })
-  listCreditNotes(@Ctx() ctx: AuthContext, @Query() q: PageQuery) {
-    return this.creditNotes.list(ctx, q);
+  @Validate({ query: creditNoteQuery })
+  listCreditNotes(@Ctx() ctx: AuthContext, @Query() q: z.infer<typeof creditNoteQuery>) {
+    return this.creditNotes.list(ctx, q as PageQuery & z.infer<typeof creditNoteQuery>);
+  }
+
+  @Get('credit-notes/:id')
+  @RequirePermission('credit_note:read')
+  @Validate({ params: idParam })
+  getCreditNote(@Ctx() ctx: AuthContext, @Param('id') id: string) {
+    return this.creditNotes.get(ctx, id);
+  }
+
+  @Post('credit-notes/:id/refund')
+  @HttpCode(200)
+  @RequirePermission('credit_note:apply', 'payment:refund')
+  @Validate({ params: idParam, body: creditRefundBody })
+  @Audit('credit_note.refund', 'CreditNote')
+  refundCreditNote(@Ctx() ctx: AuthContext, @Param('id') id: string, @Body() b: z.infer<typeof creditRefundBody>) {
+    return this.creditNotes.refund(ctx, id, b);
   }
 
   @Post('credit-notes')
@@ -223,6 +300,37 @@ export class InvoicingController {
   @Audit('recurring_invoice.create', 'RecurringInvoice')
   createRecurring(@Ctx() ctx: AuthContext, @Body() b: z.infer<typeof recurringBody>) {
     return this.recurring.create(ctx, b);
+  }
+
+  @Get('recurring-invoices/:id')
+  @RequirePermission('recurring_invoice:read')
+  @Validate({ params: idParam })
+  getRecurring(@Ctx() ctx: AuthContext, @Param('id') id: string) {
+    return this.recurring.get(ctx, id);
+  }
+
+  @Patch('recurring-invoices/:id')
+  @RequirePermission('recurring_invoice:update')
+  @Validate({ params: idParam, body: recurringPatch })
+  @Audit('recurring_invoice.update', 'RecurringInvoice')
+  updateRecurring(@Ctx() ctx: AuthContext, @Param('id') id: string, @Body() b: z.infer<typeof recurringPatch>) {
+    return this.recurring.update(ctx, id, b);
+  }
+
+  @Get('recurring-invoices/:id/invoices')
+  @RequirePermission('recurring_invoice:read', 'invoice:read')
+  @Validate({ params: idParam, query: pageQuery })
+  recurringHistory(@Ctx() ctx: AuthContext, @Param('id') id: string, @Query() q: PageQuery) {
+    return this.recurring.history(ctx, id, q);
+  }
+
+  @Post('recurring-invoices/:id/run')
+  @HttpCode(200)
+  @RequirePermission('recurring_invoice:update', 'invoice:create')
+  @Validate({ params: idParam })
+  @Audit('recurring_invoice.run', 'RecurringInvoice')
+  runRecurring(@Ctx() ctx: AuthContext, @Param('id') id: string) {
+    return this.recurring.runNow(ctx, id);
   }
 
   @Post('recurring-invoices/:id/pause')

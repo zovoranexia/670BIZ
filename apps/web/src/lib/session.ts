@@ -60,6 +60,14 @@ export function useAuthActions() {
   return {
     login: async (email: string, password: string) => accept(await api<AuthResponse>('/auth/login', { method: 'POST', auth: false, body: { email, password } })),
     register: async (input: { name: string; company?: string; email: string; password: string; locale: string }) => accept(await api<AuthResponse>('/auth/register', { method: 'POST', auth: false, body: input })),
+    /** Make another organization active: new access token + permissions, then drop all cached org data. */
+    switchOrganization: async (organizationId: string) => {
+      const res = await api<AuthResponse>('/auth/switch-organization', { method: 'POST', body: { organizationId } });
+      setAccessToken(res.accessToken);
+      qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'session' });
+      qc.setQueryData(SESSION_KEY, res.user);
+      return res.user;
+    },
     logout: async () => {
       await api('/auth/logout', { method: 'POST', auth: false, body: {} }).catch(() => undefined);
       setAccessToken(null);

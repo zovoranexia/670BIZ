@@ -6,6 +6,7 @@ import { conflict, notFound } from '../common/errors.js';
 import { paged, skipTake, type PageQuery } from '../common/pagination.js';
 import { ENV, type Env } from '../config/env.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { QueueService } from '../queues/queue.service.js';
 import { WebhookDispatcher } from '../webhooks/dispatcher.service.js';
 import { assertSafeWebhookUrl } from '../webhooks/url-guard.js';
 
@@ -20,6 +21,7 @@ export class WebhookEndpointsService {
     private readonly prisma: PrismaService,
     private readonly crypto: CryptoService,
     private readonly dispatcher: WebhookDispatcher,
+    private readonly queues: QueueService,
   ) {}
 
   /** Production: https only and no private targets (the env override is for dev/test). */
@@ -93,6 +95,22 @@ export class WebhookEndpointsService {
       db.webhookDelivery.count({ where }),
     ]);
     return paged(items, total, q);
+  }
+
+  /**
+   * Manual retry of a FAILED / EXHAUSTED delivery (same event id, so receivers de-duplicate). The status flip is a
+   * compare-and-set, so a double click queues one attempt only.
+   */
+  async retryDelivery(ctx: AuthContext, deliveryId: string) {
+    const db = this.prisma.tenant(ctx.orgId);
+    const d = await db.webhookDelivery.findUnique({ where: { id: deliveryId }, include: { endpoint: { select: { isActive: true, disabledAt: true } } } });
+    if (!d) throw notFound('Webhook delivery');
+    if (d.status !== 'FAILED' && d.status !== 'EXHAUSTED') throw conflict('DELIVERY_NOT_RETRYABLE', 'Only failed deliveries can be retried');
+    if (!d.endpoint.isActive || d.endpoint.disabledAt) throw conflict('ENDPOINT_INACTIVE', 'Enable the endpoint before retrying');
+    const claimed = await db.webhookDelivery.updateMany({ where: { id: deliveryId, status: { in: ['FAILED', 'EXHAUSTED'] } }, data: { status: 'PENDING', nextAttemptAt: null } });
+    if (claimed.count !== 1) throw conflict('DELIVERY_NOT_RETRYABLE', 'Only failed deliveries can be retried');
+    await this.queues.add('webhooks', 'deliver', { deliveryId }, { attempts: 8, backoff: { type: 'exponential', delay: 10_000 } });
+    return { id: deliveryId, status: 'PENDING' as const };
   }
 
   async endpointDeliveries(ctx: AuthContext, id: string, q: PageQuery & { status?: string }) {

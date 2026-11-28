@@ -4,11 +4,23 @@ All-in-one Business Management Suite and commercial licensing platform
 (accounting, sales/POS, inventory, CRM, projects, support, HRM/payroll), sold as a
 **self-hosted perpetual license** or **setup fee + managed hosting**.
 
-Status: **Phases 1-3 complete** (design system, RBAC, database + seed, infrastructure,
+Status: **Phases 1-4 complete** (design system, RBAC, database + seed, infrastructure,
 marketing site, checkout and Client Hub UI, NestJS API with ledger, invoicing, payments,
-CRM, licensing and BullMQ workers). The backoffice dashboard is Phase 4.
+CRM, licensing and BullMQ workers, and the backoffice: executive dashboard, accounting,
+sales and POS, inventory and purchasing, CRM and marketing, projects, support and
+knowledge base, HR and payroll, settings, logs, platform admin and the `/portal/[org]`
+client portal). The deployment guide and final verification checklist are Phase 5.
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) and
 [docs/RBAC.md](docs/RBAC.md).
+
+## Open the backoffice (Phase 4)
+
+Sign in at `/login` with a team account; staff land on `/app`, customers on `/client-hub`
+(or their organization's `/portal/<slug>`). Seeded demo logins (password `ChangeMe!670Biz`, change it):
+`owner@demo.670biz.test`, `accountant@`, `sales@`, `hr@`, `support@`, `staff@demo.670biz.test`,
+`superadmin@670biz.test` (platform administration), `portalclient@demo.670biz.test` (customer portal).
+Press **Ctrl+K** anywhere for the command palette. Backoffice strings live in
+`apps/web/messages/bo/<module>/<locale>.json`; `pnpm --filter @670biz/web i18n:check` verifies parity.
 
 ## Run the API and worker (Phase 3)
 
@@ -20,7 +32,7 @@ Copy-Item .env.example .env        # set DATABASE_URL, REDIS_URL, JWT_ACCESS_SEC
 pnpm api:build
 pnpm api:start                     # http://localhost:4000  (Swagger: /api/docs, JSON: /api/openapi.json)
 pnpm api:worker                    # BullMQ workers + schedulers (separate process)
-pnpm test:api                      # 140+ end-to-end tests against the real database and Redis
+pnpm test:api                      # 420+ end-to-end tests against the real database and Redis
 ```
 
 The API refuses to boot with missing or short secrets. `EMBED_WORKERS=true` runs the workers inside

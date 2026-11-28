@@ -31,6 +31,25 @@ export const DropdownMenuLabel = ({ className, ...props }: React.ComponentPropsW
   <DropdownPrimitive.Label className={cn('px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground', className)} {...props} />
 );
 
+export const DropdownMenuItem = React.forwardRef<
+  React.ElementRef<typeof DropdownPrimitive.Item>,
+  React.ComponentPropsWithoutRef<typeof DropdownPrimitive.Item>
+>(({ className, ...props }, ref) => (
+  <DropdownPrimitive.Item
+    ref={ref}
+    className={cn(
+      'relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-2 text-sm outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-surface-sunken',
+      className,
+    )}
+    {...props}
+  />
+));
+DropdownMenuItem.displayName = 'DropdownMenuItem';
+
+export const DropdownMenuSeparator = ({ className, ...props }: React.ComponentPropsWithoutRef<typeof DropdownPrimitive.Separator>) => (
+  <DropdownPrimitive.Separator className={cn('-mx-1 my-1.5 h-px bg-border', className)} {...props} />
+);
+
 export const DropdownMenuRadioItem = React.forwardRef<
   React.ElementRef<typeof DropdownPrimitive.RadioItem>,
   React.ComponentPropsWithoutRef<typeof DropdownPrimitive.RadioItem>
