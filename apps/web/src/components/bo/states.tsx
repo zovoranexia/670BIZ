@@ -40,9 +40,11 @@ export function EmptyState({ title, children, action }: { title: string; childre
 /** Translate an API failure into a message from `bo.common.errors`. */
 export function useErrorMessage() {
   const t = useTranslations('bo.common.errors');
+  const td = useTranslations('demo');
   return (error: unknown): string => {
     if (!(error instanceof ApiError)) return t('generic');
     if (error.code === 'NETWORK_ERROR') return t('network');
+    if (error.code === 'DEMO_READ_ONLY') return td('readOnly');
     if (error.status === 403) return t('forbidden');
     if (error.status === 404) return t('notFound');
     if (error.status === 429) return t('rateLimited');

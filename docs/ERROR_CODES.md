@@ -10,7 +10,7 @@ Every error response has the same envelope; branch on `code`, never on the messa
 
 Besides the business codes below, every endpoint can return these platform errors: `VALIDATION_ERROR` (400, `details` lists the invalid fields), `UNAUTHORIZED` (401), `MISSING_PERMISSION` (403), `MODULE_DISABLED` (403), `NOT_FOUND` (404), and HTTP 429 when a rate limit is hit (`RATE_LIMITED` for an API key's own limit; see [API.md](API.md#rate-limits)).
 
-391 business codes. "Area" is the part of the API that raises it.
+392 business codes. "Area" is the part of the API that raises it.
 
 | Code | HTTP | Example message | Area |
 |---|---|---|---|
@@ -94,6 +94,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `DEFAULT_TAX_INACTIVE` | 400 | The default tax rate must be active | organizations |
 | `DEFAULT_WAREHOUSE` | 409 | The default warehouse cannot be deactivated. Make another warehouse the default first. | inventory |
 | `DELIVERY_NOT_RETRYABLE` | 409 | Only failed deliveries can be retried | organizations |
+| `DEMO_READ_ONLY` | 403 | The demo is read-only: you can browse everything, but changes are disabled. Create an account or request a quote to try changes. | common |
 | `DEPARTMENT_CYCLE` | 400 | This would create a loop in the department tree | hr |
 | `DEPARTMENT_EXISTS` | 409 | A department with this name already exists | support |
 | `DEPARTMENT_IN_USE` | 409 | Move the employees, sub-departments and job openings out of this department first | hr, support |

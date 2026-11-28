@@ -860,5 +860,16 @@
     "updated": "Atualiza ikus: {date}",
     "draftNotice": "Dokumentu ne'e mak modelu ida ne'ebé seidauk revee husi konsellu jurídiku. Kompleta detalle sira ne'ebé marka no revee molok uza.",
     "checkoutNote": "Molok halo pedidu, lee <terms>termu lisensa</terms> no <privacy>polítika privasidade</privacy>."
+  },
+  "demo": {
+    "tryDemo": "Koko demo",
+    "starting": "Loke demo…",
+    "unavailable": "Demo la disponivel agora.",
+    "bannerTitle": "Modu demo.",
+    "bannerBody": "Hare livre: ne'e dadus ezemplu no mudansa la bele halo.",
+    "requestQuote": "Husu proposta",
+    "seePricing": "Hare folin",
+    "exit": "Sai husi demo",
+    "readOnly": "Demo ne'e bele lee de'it: ita bele hare buat hotu, maibé la bele halo mudansa."
   }
 }

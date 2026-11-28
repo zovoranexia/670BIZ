@@ -74,6 +74,34 @@
         ]
       }
     },
+    "/api/auth/demo": {
+      "get": {
+        "operationId": "AuthController_demoStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Is the public read-only demo available on this server?",
+        "tags": [
+          "Auth"
+        ]
+      },
+      "post": {
+        "operationId": "AuthController_demo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Start a session in the public, read-only demo (404 unless the demo is enabled)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
     "/api/auth/register": {
       "post": {
         "operationId": "AuthController_register",

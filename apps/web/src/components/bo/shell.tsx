@@ -15,6 +15,7 @@ import { useAuthActions, useSession, type SessionUser } from '@/lib/session';
 import { cn } from '@/lib/utils';
 import { can, moduleDisabled, navItemForPath, useVisibleNav } from './access';
 import { CommandPalette } from './command-palette';
+import { DemoBanner } from './demo-banner';
 import { ToastProvider, useToast } from './toast';
 import { ConfirmProvider } from './confirm';
 import { ErrorState, useErrorMessage } from './states';
@@ -299,6 +300,7 @@ export function BackofficeShell({ children }: { children: React.ReactNode }) {
         </Sheet>
 
         <div className={cn('transition-[padding] duration-200', collapsed ? 'lg:pl-16' : 'lg:pl-64')}>
+          {user.role === 'DEMO_VIEWER' ? <DemoBanner onExit={logout} /> : null}
           <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-border bg-background/85 px-3 backdrop-blur sm:px-6">
             <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileOpen(true)} aria-label={t('openMenu')}>
               <Menu className="h-5 w-5" aria-hidden="true" />

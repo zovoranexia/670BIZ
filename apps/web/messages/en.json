@@ -860,5 +860,16 @@
     "updated": "Last updated: {date}",
     "draftNotice": "This document is a template that has not been reviewed by legal counsel yet. Complete the marked details and have it reviewed before relying on it.",
     "checkoutNote": "Before you order, read the <terms>license terms</terms> and the <privacy>privacy policy</privacy>."
+  },
+  "demo": {
+    "tryDemo": "Try demo",
+    "starting": "Opening demo…",
+    "unavailable": "The demo is not available right now.",
+    "bannerTitle": "Demo mode.",
+    "bannerBody": "Browse freely: this is sample data and changes are turned off.",
+    "requestQuote": "Request a quote",
+    "seePricing": "See pricing",
+    "exit": "Exit demo",
+    "readOnly": "The demo is read-only: you can browse everything, but changes are turned off."
   }
 }

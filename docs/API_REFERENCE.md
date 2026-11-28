@@ -9,7 +9,7 @@ All paths are under the API base URL (for example `https://example.com`). **Acce
 - **Public** - no authentication; the figure in brackets is the per-IP rate limit.
 - **Signed-in user** - any authenticated user, not tied to one organization (for example `/api/auth/me`).
 
-Total: **562 routes** in 52 groups.
+Total: **564 routes** in 52 groups.
 
 
 ## Accounting
@@ -67,6 +67,8 @@ Total: **562 routes** in 52 groups.
 |---|---|---|---|---|
 | POST | `/api/auth/accept-invite` | Public (10/60s) | body: token*, name*, password* |  |
 | POST | `/api/auth/change-password` | Signed-in user | body: currentPassword*, newPassword* |  |
+| GET | `/api/auth/demo` | Public (30/60s) | - | Is the public read-only demo available on this server? |
+| POST | `/api/auth/demo` | Public (10/60s) | - | Start a session in the public, read-only demo (404 unless the demo is enabled) |
 | POST | `/api/auth/forgot-password` | Public (5/60s) | body: email* | Request a password reset email (always 202, never reveals whether the email exists) |
 | POST | `/api/auth/link-contacts` | Public (10/60s) | body: token* | Confirm the e-mailed link: connects orders placed as a guest with this e-mail to the Client Hub account |
 | POST | `/api/auth/link-contacts/request` | Signed-in user | - | E-mail the confirmation link again (always 202; nothing is sent when there is nothing to link) |

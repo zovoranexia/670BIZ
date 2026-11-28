@@ -319,6 +319,7 @@ Berkas `.env.example` mendokumentasikan setiap variabel. Compose meneruskannya k
 | `ENCRYPTION_KEY_VERSION` | angka | Versi kunci untuk rotasi |
 | `LICENSE_SIGNING_SECRET` | 32+ karakter | Menandatangani kunci lisensi dan token bayar. **Mengubahnya membatalkan kunci yang sudah terbit** |
 | `COOKIE_SECURE` | `true` di produksi | Cookie penyegar hanya lewat HTTPS. Pada HTTP biasa Anda tidak bisa tetap masuk |
+| `PUBLIC_DEMO_ENABLED` | `false` (produksi) | Menyalakan demo publik baca-saja (tombol *Try demo*). Hanya untuk instalasi demo terpisah; lihat bagian demo publik di bawah |
 | `COOKIE_DOMAIN` | kosong | Biarkan kosong (cookie khusus host). Isi `.domain` hanya bila web dan API berada di subdomain bersaudara dan Anda paham akibatnya |
 
 ### 5.4 Email
@@ -357,6 +358,26 @@ Cek hasil kirim di backoffice: *Settings > Logs > Emails*.
 - Tidak ada variabel `STRIPE_*`, `PAYPAL_*`, `S3_*`, `SMS_*`, atau `SENTRY_DSN`: fitur itu belum ada atau tidak memakainya.
 
 ---
+
+### 5.5 Demo publik (tombol *Try demo*)
+
+Calon pelanggan bisa mencoba lebih dulu lewat tombol **Try demo** di website. Mereka masuk ke perusahaan contoh
+(*Demo Company Lda*) dengan akun **baca-saja tanpa kata sandi**, tanpa membuat akun.
+
+- **Hidup hanya bila** `PUBLIC_DEMO_ENABLED=true` di API. Bawaannya `false`; tanpa itu tombol tidak muncul dan
+  `POST /api/auth/demo` menjawab 404.
+- **Butuh data demo.** Jalankan seed dengan `SEED_DEMO_DATA=true` (membuat perusahaan contoh dan akun
+  `viewer@demo.670biz.test`). Seed berikutnya tetap aman dijalankan ulang.
+- **Baca-saja dijaga di server:** peran demo hanya memegang izin `:read` (tanpa pengguna, peran, API key, webhook,
+  log, brankas, atau gateway), dan API menolak setiap `POST`/`PATCH`/`PUT`/`DELETE` dari akun itu dengan
+  `DEMO_READ_ONLY`, termasuk ganti kata sandi dan keluar dari semua perangkat. Akun ini tidak punya kata sandi, jadi
+  tidak bisa masuk lewat halaman login.
+- **Sangat disarankan: instalasi demo terpisah** (misalnya `demo.domainanda.com`) dengan database sendiri, bukan
+  instalasi produksi. Seed data demo membuat akun contoh lain (`owner@demo...`, dst.) dengan kata sandi bersama
+  `SEED_DEFAULT_PASSWORD`. Di instalasi demo, isi kata sandi itu dengan nilai yang kuat. Seed menolak kata sandi bawaan
+  di produksi.
+- Karena demo baca-saja, datanya tidak berubah dan tidak perlu direset berkala. Untuk memperbarui tanggal contoh,
+  buat ulang database demo.
 
 ## 6. Konfigurasi setelah masuk pertama kali
 

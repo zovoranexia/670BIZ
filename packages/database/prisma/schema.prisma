@@ -64,6 +64,8 @@ enum RoleKey {
   STAFF
   CLIENT
   CUSTOM
+  /// Public shared demo account: read-only (the API refuses every write for it).
+  DEMO_VIEWER
 }
 
 enum OrgStatus {

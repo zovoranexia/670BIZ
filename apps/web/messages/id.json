@@ -860,5 +860,16 @@
     "updated": "Terakhir diperbarui: {date}",
     "draftNotice": "Dokumen ini adalah templat yang belum ditinjau penasihat hukum. Lengkapi data yang ditandai dan minta tinjauan sebelum dipakai.",
     "checkoutNote": "Sebelum memesan, baca <terms>ketentuan lisensi</terms> dan <privacy>kebijakan privasi</privacy>."
+  },
+  "demo": {
+    "tryDemo": "Coba demo",
+    "starting": "Membuka demo…",
+    "unavailable": "Demo sedang tidak tersedia.",
+    "bannerTitle": "Mode demo.",
+    "bannerBody": "Silakan jelajahi: ini data contoh dan perubahan dinonaktifkan.",
+    "requestQuote": "Minta penawaran",
+    "seePricing": "Lihat harga",
+    "exit": "Keluar dari demo",
+    "readOnly": "Demo ini hanya baca: Anda bisa melihat semuanya, tetapi perubahan dinonaktifkan."
   }
 }

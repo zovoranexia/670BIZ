@@ -51,6 +51,17 @@ export function useSession() {
   return query;
 }
 
+/** Is the public read-only demo switched on at the server? (Hides the "Try demo" buttons when not.) */
+export function useDemoAvailable(): boolean {
+  const q = useQuery<boolean>({
+    queryKey: ['demo-available'],
+    queryFn: async () => (await api<{ enabled: boolean }>('/auth/demo', { auth: false })).enabled,
+    staleTime: 5 * 60_000,
+    retry: 0,
+  });
+  return q.data === true;
+}
+
 export function useAuthActions() {
   const qc = useQueryClient();
   const accept = (res: AuthResponse) => {
@@ -62,6 +73,8 @@ export function useAuthActions() {
   };
   return {
     login: async (email: string, password: string) => accept(await api<AuthResponse>('/auth/login', { method: 'POST', auth: false, body: { email, password } })),
+    /** Sign in to the shared read-only demo company (no credentials). */
+    demo: async () => accept(await api<AuthResponse>('/auth/demo', { method: 'POST', auth: false })),
     register: async (input: { name: string; company?: string; email: string; password: string; locale: string }) => accept(await api<AuthResponse>('/auth/register', { method: 'POST', auth: false, body: input })),
     /**
      * Accept a team invitation. A new account is signed in straight away; an existing account is not (the API
