@@ -1,0 +1,779 @@
+{
+  "meta": {
+    "title": "670Biz | Your Business, All in One",
+    "description": "Accounting, invoicing, POS, inventory, CRM, projects, support and HR in one platform. Own it with a perpetual license or let us host it for you.",
+    "clientHubTitle": "Client Hub | 670Biz",
+    "loginTitle": "Sign in | 670Biz",
+    "registerTitle": "Create account | 670Biz",
+    "checkoutTitle": "Checkout | 670Biz",
+    "estimatorTitle": "B2B Estimator | 670Biz"
+  },
+  "common": {
+    "appName": "670Biz",
+    "tagline": "Your Business, All in One",
+    "loading": "Loading",
+    "loadingLabel": "Loading 670Biz",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "save": "Save",
+    "copy": "Copy",
+    "copied": "Copied",
+    "close": "Close",
+    "learnMore": "Learn more",
+    "getStarted": "Get started",
+    "required": "Required",
+    "optional": "Optional",
+    "perMonth": "/month",
+    "perYear": "/year",
+    "oneTime": "one-time",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "free": "Free",
+    "yes": "Yes",
+    "no": "No",
+    "skipToContent": "Skip to content",
+    "estimateDisclaimer": "Estimates are indicative. A final quote is confirmed after a short discovery call.",
+    "decrease": "Decrease",
+    "increase": "Increase"
+  },
+  "nav": {
+    "modules": "Modules",
+    "pricing": "Pricing",
+    "estimator": "Estimator",
+    "faq": "FAQ",
+    "login": "Sign in",
+    "register": "Create account",
+    "clientHub": "Client Hub",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "home": "670Biz home",
+    "main": "Main navigation"
+  },
+  "hero": {
+    "eyebrow": "Business suite and licensing platform",
+    "title": "Run your entire business",
+    "titleAccent": "from one place",
+    "subtitle": "Accounting, invoicing, POS, inventory, CRM, projects, support and HR in one fast platform. Buy it once and own it, or let us set it up and host it for you.",
+    "ctaPrimary": "See pricing",
+    "ctaSecondary": "Get a quote",
+    "point1": "Full source code and white-label rights",
+    "point2": "English, Portuguese, Tetum and Indonesian",
+    "point3": "Double-entry accounting built in",
+    "previewAlt": "Preview of the 670Biz executive dashboard",
+    "floatPaid": "Invoice INV-00042 paid",
+    "floatPaidAmount": "+$1,240.00",
+    "floatLead": "New lead: Suai Fisheries",
+    "floatStock": "Low stock: Arabica 1kg",
+    "floatTicket": "Ticket resolved in 14 min"
+  },
+  "dashboardPreview": {
+    "revenue": "Revenue",
+    "expenses": "Expenses",
+    "profit": "Net profit",
+    "receivables": "Receivables",
+    "thisMonth": "This month",
+    "cashflow": "Cash flow",
+    "recentInvoices": "Recent invoices",
+    "paid": "Paid",
+    "sent": "Sent",
+    "overdue": "Overdue",
+    "partial": "Partial"
+  },
+  "trust": {
+    "item1Value": "12",
+    "item1Label": "toggleable modules",
+    "item2Value": "4",
+    "item2Label": "languages",
+    "item3Value": "100%",
+    "item3Label": "white-label",
+    "item4Value": "UTC+9",
+    "item4Label": "Dili time by default"
+  },
+  "modules": {
+    "eyebrow": "Everything in one suite",
+    "title": "Every module your business runs on",
+    "subtitle": "Switch modules on or off per organization. They all share one database, so a sale updates stock, ledger and customer history at once.",
+    "groups": {
+      "accounting": {
+        "name": "Accounting",
+        "tagline": "Real double-entry books",
+        "description": "A full chart of accounts, bank and cash accounts, and an append-only journal. Mistakes are corrected with reversing entries, never edits.",
+        "bullets": [
+          "Profit and loss, balance sheet, cash flow, trial balance",
+          "General ledger and account statements (PDF and CSV)",
+          "Bills, fixed assets and inter-account transfers",
+          "Multi-currency with exact decimal arithmetic"
+        ]
+      },
+      "sales": {
+        "name": "Sales and POS",
+        "tagline": "Quote to cash",
+        "description": "Quotes convert to invoices in one click. Clients open a secure pay link, download the PDF and pay without logging in.",
+        "bullets": [
+          "Recurring invoices, credit notes and partial payments",
+          "Automatic payment reminders",
+          "Stripe, PayPal, bank transfer, local QR, e-wallet and cash",
+          "Fast keyboard and touch POS synced to stock and books"
+        ]
+      },
+      "inventory": {
+        "name": "Inventory and purchasing",
+        "tagline": "Know what you have",
+        "description": "Track stock only where it matters. Service-only companies simply switch it off.",
+        "bullets": [
+          "Products, services and categories",
+          "Multiple warehouses with weighted-average cost",
+          "Purchase orders and supplier bills",
+          "Low-stock alerts and full stock history"
+        ]
+      },
+      "crm": {
+        "name": "CRM and client portal",
+        "tagline": "Know every customer",
+        "description": "A 360-degree view of each company and person, a lead pipeline, and a white-label portal your clients log in to.",
+        "bullets": [
+          "Customer groups, custom fields and interaction timeline",
+          "Lead pipeline from capture to conversion",
+          "Email and SMS campaigns and sequences",
+          "Portal for invoices, orders, projects and tickets"
+        ]
+      },
+      "work": {
+        "name": "Projects and work",
+        "tagline": "Deliver on time",
+        "description": "Plan work, track time and bill it, all connected to the customer and the invoice.",
+        "bullets": [
+          "Tasks as lists or Kanban, with milestones",
+          "Timesheets and project-based billing",
+          "Calendar, contracts and shared files",
+          "Encrypted team vault for credentials"
+        ]
+      },
+      "support": {
+        "name": "Support and knowledge base",
+        "tagline": "Answer faster",
+        "description": "Agents see the customer's billing and order context right beside each ticket.",
+        "bullets": [
+          "Multi-department ticketing with SLA priorities",
+          "Canned replies and internal notes",
+          "Public and private knowledge base",
+          "Customers raise tickets from their portal"
+        ]
+      },
+      "hrm": {
+        "name": "HR and payroll",
+        "tagline": "Look after your people",
+        "description": "From the employee directory to payslips, with leave, attendance and expense claims in between.",
+        "bullets": [
+          "Employee directory and recruitment pipeline",
+          "Attendance and leave management",
+          "Payroll runs with downloadable payslips",
+          "Configurable deductions for local rules"
+        ]
+      }
+    }
+  },
+  "why": {
+    "eyebrow": "Built for real businesses",
+    "title": "Serious engineering, simple to use",
+    "items": {
+      "ledger": {
+        "title": "Books you can trust",
+        "body": "Every sale, bill and payroll posts a balanced double-entry. The journal is append-only, enforced by the database itself."
+      },
+      "whitelabel": {
+        "title": "Your brand, not ours",
+        "body": "Change the logo, colors and domain of the admin area and client portal. Resell it as your own."
+      },
+      "languages": {
+        "title": "Speaks your language",
+        "body": "English, Portuguese, Tetum and Indonesian across the product, with Dili time and US dollars by default."
+      },
+      "payments": {
+        "title": "Get paid locally",
+        "body": "International cards plus bank transfer, QR and e-wallet. Webhooks are idempotent, so a retry never double-charges."
+      },
+      "security": {
+        "title": "Granular permissions",
+        "body": "Nine roles with permission-level guards on every API route and screen, plus audit logs of every change."
+      },
+      "api": {
+        "title": "Open by design",
+        "body": "REST API with keys and scopes, plus outgoing webhooks, to connect the tools you already use."
+      }
+    }
+  },
+  "showcase": {
+    "eyebrow": "One platform, many views",
+    "title": "From the counter to the boardroom",
+    "subtitle": "The same data powers the POS screen, the accountant's ledger and the owner's dashboard.",
+    "layerPos": "POS checkout",
+    "layerLedger": "General ledger",
+    "layerPipeline": "Lead pipeline"
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Two ways to own 670Biz",
+    "subtitle": "Pick the model that fits how your company buys software. Sample pricing shown in US dollars.",
+    "modelPerpetual": "Self-hosted perpetual license",
+    "modelManaged": "Setup fee + managed hosting",
+    "perpetualSummary": "Pay once. Download the full source code, host it yourself and rebrand it. Updates and support included for 12 months, renewable yearly.",
+    "managedSummary": "We implement it for you, then run it. A one-time setup fee plus a recurring hosting and priority support fee. Built for companies that want it working, not to run servers.",
+    "intervalMonthly": "Monthly",
+    "intervalAnnual": "Annual",
+    "saveAnnual": "Save {amount} a year",
+    "mostPopular": "Most popular",
+    "oneTimePayment": "One-time payment",
+    "setupFee": "One-time setup and implementation",
+    "hostingFee": "Managed hosting and priority support",
+    "billedMonthly": "billed monthly",
+    "billedAnnually": "billed annually",
+    "renewal": "Optional renewal of updates and support: {amount} per year",
+    "includesUsers": "Includes up to {count} users",
+    "unlimitedUsers": "Unlimited users",
+    "installations": "{count, plural, one {# production installation} other {# production installations}}",
+    "buyNow": "Buy now",
+    "chooseManaged": "Choose this plan",
+    "requestQuote": "Request a quote",
+    "plans": {
+      "perpetual-standard": {
+        "name": "Standard",
+        "tagline": "Own it forever. Pay once.",
+        "features": [
+          "Full source code download",
+          "100% white-label (admin and client portal)",
+          "12 months of updates and support",
+          "Automated license key and domain binding",
+          "All core modules"
+        ]
+      },
+      "perpetual-enterprise": {
+        "name": "Enterprise",
+        "tagline": "Everything, including API and priority support.",
+        "features": [
+          "Everything in Standard",
+          "REST API v2 and API key management",
+          "Outgoing webhooks",
+          "Priority support in the first year",
+          "12 months of updates"
+        ]
+      },
+      "managed-business": {
+        "name": "Business",
+        "tagline": "We set it up and run it for you.",
+        "features": [
+          "Brand customization",
+          "Data migration from your current system",
+          "Local payment gateway integration",
+          "Staff onboarding and training",
+          "Managed VPS, SSL, monitoring and daily backups",
+          "Updates and SLA support"
+        ]
+      },
+      "managed-enterprise": {
+        "name": "Enterprise",
+        "tagline": "Dedicated resources and a priority SLA.",
+        "features": [
+          "Everything in Business",
+          "Dedicated server resources",
+          "Priority SLA support",
+          "Extended onboarding program",
+          "REST API and webhooks"
+        ]
+      }
+    },
+    "compare": {
+      "title": "Which model is right for you?",
+      "feature": "Feature",
+      "perpetual": "Perpetual license",
+      "managed": "Setup + hosting",
+      "rows": {
+        "payment": "How you pay",
+        "source": "Full source code",
+        "whitelabel": "White-label rights",
+        "users": "Users",
+        "hosting": "Hosting and servers",
+        "backups": "Backups, SSL and monitoring",
+        "setup": "Setup and data migration",
+        "updates": "Updates",
+        "support": "Support"
+      },
+      "values": {
+        "paymentPerpetual": "Once, up front",
+        "paymentManaged": "Setup fee + monthly or annual",
+        "yes": "Included",
+        "no": "Not included",
+        "unlimited": "Unlimited",
+        "usersManaged": "Scaled by hosting plan",
+        "hostingPerpetual": "You host it",
+        "hostingManaged": "We host it",
+        "backupsPerpetual": "Your responsibility",
+        "backupsManaged": "Included",
+        "setupPerpetual": "Optional add-on",
+        "setupManaged": "Included",
+        "updatesPerpetual": "12 months, then optional renewal",
+        "updatesManaged": "Continuous while subscribed",
+        "supportPerpetual": "12 months, then optional renewal",
+        "supportManaged": "SLA support while subscribed"
+      }
+    }
+  },
+  "estimator": {
+    "eyebrow": "B2B Estimator",
+    "title": "Estimate your investment",
+    "subtitle": "Tell us about your company and see an instant estimate. Send it to us and we will confirm a final quote.",
+    "stepPlan": "Plan",
+    "stepScope": "Scope",
+    "stepContact": "Contact",
+    "model": "Purchase model",
+    "plan": "Plan",
+    "billingInterval": "Hosting billing",
+    "userCount": "Number of users",
+    "userCountHelp": "Users above the included amount are billed in blocks of {size}.",
+    "modules": "Modules you need",
+    "modulesHelp": "You can change these later in Settings.",
+    "addons": "Services and add-ons",
+    "quantity": "Quantity",
+    "perUnit": {
+      "flat": "flat fee",
+      "perInstallation": "per installation",
+      "perDay": "per day",
+      "perGateway": "per gateway",
+      "perYear": "per year"
+    },
+    "addonNames": {
+      "extra-installation": "Additional production installation",
+      "data-migration": "Data migration",
+      "gateway-integration": "Local payment gateway integration",
+      "staff-training": "Staff onboarding and training",
+      "brand-customization": "Brand customization package",
+      "priority-support": "Priority support upgrade"
+    },
+    "summary": "Your estimate",
+    "lineLicense": "{plan} license",
+    "lineSetup": "{plan} setup and implementation",
+    "lineHosting": "{plan} managed hosting",
+    "lineUsers": "Extra user capacity ({count, plural, one {# block} other {# blocks}})",
+    "dueUpFront": "Due up front",
+    "recurringMonthly": "Recurring, monthly",
+    "recurringAnnual": "Recurring, annual",
+    "firstYear": "First-year total",
+    "companyName": "Company name",
+    "contactName": "Your name",
+    "email": "Work email",
+    "phone": "Phone or WhatsApp",
+    "country": "Country",
+    "industry": "Industry",
+    "message": "Anything we should know?",
+    "messagePlaceholder": "Current system, go-live date, special requirements...",
+    "consent": "I agree that 670Biz may contact me about this quote.",
+    "send": "Send quote request",
+    "sending": "Sending",
+    "or": "or",
+    "checkoutDirect": "Skip the quote and check out now",
+    "successTitle": "Request received",
+    "successBody": "Thank you, {name}. Your reference is {reference}. We will reply to {email} within one business day.",
+    "newEstimate": "Start a new estimate",
+    "errors": {
+      "companyName": "Enter your company name",
+      "contactName": "Enter your name",
+      "email": "Enter a valid email address",
+      "consent": "Please confirm so we can contact you",
+      "userCount": "Enter a number between 1 and 5000",
+      "generic": "Something went wrong. Please try again."
+    },
+    "progress": "Progress",
+    "moduleNames": {
+      "ACCOUNTING": "Accounting",
+      "SALES": "Sales",
+      "POS": "POS",
+      "INVENTORY": "Inventory",
+      "PURCHASES": "Purchasing",
+      "CRM": "CRM",
+      "MARKETING": "Marketing",
+      "WORK": "Projects",
+      "SUPPORT": "Support",
+      "KNOWLEDGE_BASE": "Knowledge base",
+      "HRM": "HR",
+      "PAYROLL": "Payroll"
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Create your order. You will receive an invoice with a secure payment link.",
+    "stepDetails": "Your details",
+    "stepPayment": "Payment",
+    "stepDone": "Confirmation",
+    "orderSummary": "Order summary",
+    "plan": "Plan",
+    "changePlan": "Change plan",
+    "billingInterval": "Hosting billing",
+    "companyName": "Company name",
+    "contactName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "country": "Country",
+    "taxId": "Tax ID (optional)",
+    "domain": "Production domain (optional)",
+    "domainHelp": "You can bind your license to a domain later in the Client Hub.",
+    "paymentMethod": "Payment method",
+    "methods": {
+      "card": "Card (Stripe)",
+      "paypal": "PayPal",
+      "bank": "Bank transfer",
+      "qr": "Local QR payment",
+      "wallet": "E-wallet"
+    },
+    "methodHints": {
+      "card": "Visa, Mastercard and others. Instant license delivery.",
+      "paypal": "Pay with your PayPal balance or card.",
+      "bank": "We email bank details. License is issued when payment clears.",
+      "qr": "Scan with your banking app. Delivered after confirmation.",
+      "wallet": "Pay from your mobile wallet."
+    },
+    "terms": "I accept the license terms and privacy policy.",
+    "placeOrder": "Place order",
+    "placing": "Placing order",
+    "secureNote": "Payments go through our encrypted payment links. We never see your card details.",
+    "whatHappensNext": "What happens next",
+    "next1": "You receive an invoice with a secure pay link by email.",
+    "next2": "After payment your license key is issued automatically and appears in the Client Hub.",
+    "next3": "Managed plans: we contact you to schedule setup and onboarding.",
+    "successTitle": "Order placed",
+    "successBody": "Thank you, {name}. Your order {order} is created. Pay invoice {invoice} to activate it.",
+    "payInvoice": "Open payment link",
+    "goToHub": "Go to Client Hub",
+    "demoNotice": "Demo checkout: no order is created until the API goes live.",
+    "empty": "Choose a plan to continue.",
+    "errors": {
+      "companyName": "Enter your company name",
+      "contactName": "Enter your name",
+      "email": "Enter a valid email address",
+      "terms": "You must accept the terms to continue",
+      "generic": "Something went wrong. Please try again.",
+      "country": "Choose your country"
+    }
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to your Client Hub or backoffice.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Manage your licenses, downloads and hosting in one place.",
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full name",
+    "company": "Company",
+    "confirmPassword": "Confirm password",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign in",
+    "signingIn": "Signing in",
+    "createAccount": "Create account",
+    "creating": "Creating account",
+    "noAccount": "New to 670Biz?",
+    "haveAccount": "Already have an account?",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "demoNotice": "Authentication connects to the API in the next release. This form validates only.",
+    "errors": {
+      "email": "Enter a valid email address",
+      "passwordMin": "Use at least 10 characters",
+      "passwordRequired": "Enter your password",
+      "nameRequired": "Enter your name",
+      "mismatch": "Passwords do not match",
+      "invalidCredentials": "Email or password is incorrect",
+      "locked": "Too many attempts. Try again in 15 minutes.",
+      "emailTaken": "An account with this email already exists",
+      "rateLimited": "Too many requests. Please wait a moment.",
+      "network": "Cannot reach the server. Check your connection.",
+      "generic": "Something went wrong. Please try again.",
+      "validation": "Please check the highlighted fields."
+    },
+    "backofficeSoon": "Signed in as {name}. The backoffice for your role opens in the next release."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, answered",
+    "items": [
+      {
+        "q": "What do I get with the perpetual license?",
+        "a": "The complete source code, white-label rights for the admin area and client portal, unlimited users, one production installation, and 12 months of updates and support. Renewing afterwards is optional."
+      },
+      {
+        "q": "What happens if I do not renew?",
+        "a": "Your software keeps working forever. You simply stop receiving new releases and support until you renew."
+      },
+      {
+        "q": "How does the managed hosting plan work?",
+        "a": "You pay a one-time setup fee for branding, data migration, payment gateway integration and training, then a monthly or annual fee for managed hosting, backups, SSL, monitoring, updates and SLA support."
+      },
+      {
+        "q": "Can I move from managed hosting to a license later?",
+        "a": "Yes. Talk to us and we will credit part of your setup investment towards a perpetual license."
+      },
+      {
+        "q": "Which payment methods can I accept from my clients?",
+        "a": "Stripe and PayPal for international payments, plus bank transfer, local QR, e-wallet and cash. Clients pay from a secure link without needing an account."
+      },
+      {
+        "q": "Is accounting really double-entry?",
+        "a": "Yes. Every document posts balanced debits and credits to a chart of accounts. The journal cannot be edited or deleted, only corrected with reversing entries."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to run your business on one platform?",
+    "body": "Start with a license today, or tell us about your company and we will prepare a quote.",
+    "primary": "Choose a plan",
+    "secondary": "Talk to us"
+  },
+  "footer": {
+    "description": "The all-in-one business suite for growing companies in Timor-Leste and beyond.",
+    "product": "Product",
+    "company": "Company",
+    "account": "Account",
+    "terms": "License terms",
+    "privacy": "Privacy",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "madeIn": "Built for Dili and the world."
+  },
+  "hub": {
+    "title": "Client Hub",
+    "welcome": "Welcome back, {name}",
+    "subtitle": "Your licenses, downloads, hosting and invoices.",
+    "signOut": "Sign out",
+    "nav": {
+      "overview": "Overview",
+      "licenses": "Licenses",
+      "downloads": "Downloads",
+      "hosting": "Managed hosting",
+      "invoices": "Invoices",
+      "tickets": "Support"
+    },
+    "overview": {
+      "activeLicenses": "Active licenses",
+      "domainsBound": "Domains bound",
+      "hostingStatus": "Hosting status",
+      "openInvoices": "Open invoices",
+      "latestRelease": "Latest release",
+      "quickActions": "Quick actions",
+      "bindDomain": "Bind a domain",
+      "downloadLatest": "Download latest release",
+      "newTicket": "Open a support ticket",
+      "noRelease": "No release has been published yet."
+    },
+    "licenses": {
+      "title": "Your licenses",
+      "key": "License key",
+      "plan": "Plan",
+      "status": "Status",
+      "issued": "Issued",
+      "updatesUntil": "Updates until",
+      "supportUntil": "Support until",
+      "installations": "Installations",
+      "usedOf": "{used} of {max} used",
+      "domains": "Bound domains",
+      "addDomain": "Bind domain",
+      "domainPlaceholder": "erp.yourcompany.com",
+      "domainHelp": "Enter the host only, without https:// or paths.",
+      "deactivate": "Deactivate",
+      "lastCheckIn": "Last check-in",
+      "renew": "Renew updates and support",
+      "noDomains": "No domain bound yet.",
+      "limitReached": "Installation limit reached. Deactivate a domain or buy an extra installation.",
+      "invalidDomain": "Enter a valid domain such as erp.company.com",
+      "duplicateDomain": "This domain is already bound",
+      "copyKey": "Copy license key",
+      "statusValues": {
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "EXPIRED": "Expired",
+        "REVOKED": "Revoked",
+        "PENDING": "Pending"
+      },
+      "empty": "You have no licenses yet.",
+      "environments": {
+        "PRODUCTION": "Production",
+        "STAGING": "Staging",
+        "DEVELOPMENT": "Development"
+      },
+      "notActive": "Only active licenses can bind domains."
+    },
+    "downloads": {
+      "title": "Release downloads",
+      "subtitle": "Releases published up to your updates date are available.",
+      "version": "Version",
+      "channel": "Channel",
+      "published": "Published",
+      "files": "Files",
+      "download": "Download",
+      "locked": "After your update window",
+      "lockedHint": "Renew updates and support to unlock this release.",
+      "checksum": "SHA-256",
+      "notes": "Release notes",
+      "stable": "Stable",
+      "beta": "Beta",
+      "empty": "No releases have been published yet.",
+      "preparing": "Preparing your download",
+      "errors": {
+        "expired": "This release was published after your updates period ended. Renew updates and support to download it.",
+        "noLicense": "An active license is required to download releases.",
+        "notFound": "This file is not available right now. Please contact support.",
+        "generic": "The download failed. Please try again."
+      }
+    },
+    "hosting": {
+      "title": "Managed hosting",
+      "subscription": "Subscription",
+      "status": "Status",
+      "nextInvoice": "Next invoice",
+      "amount": "Fee",
+      "interval": "Billing",
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "server": "Server",
+      "domain": "Domain",
+      "region": "Region",
+      "version": "App version",
+      "uptime": "Uptime (30 days)",
+      "lastBackup": "Last backup",
+      "sslExpires": "SSL expires",
+      "disk": "Disk",
+      "cpu": "CPU",
+      "memory": "Memory",
+      "backups": "Recent backups",
+      "backupOk": "Successful",
+      "backupFailed": "Failed",
+      "instanceStatus": {
+        "ONLINE": "Online",
+        "DEGRADED": "Degraded",
+        "OFFLINE": "Offline",
+        "MAINTENANCE": "Maintenance",
+        "PROVISIONING": "Provisioning",
+        "DECOMMISSIONED": "Decommissioned"
+      },
+      "subscriptionStatus": {
+        "ACTIVE": "Active",
+        "PAST_DUE": "Past due",
+        "SUSPENDED": "Suspended",
+        "CANCELLED": "Cancelled",
+        "PROVISIONING": "Provisioning"
+      },
+      "empty": "You have no managed hosting subscription.",
+      "noBackups": "No backups yet.",
+      "noInstance": "Your server is being prepared. Details will appear here once it is online."
+    },
+    "invoices": {
+      "title": "Invoices",
+      "number": "Invoice",
+      "date": "Issued",
+      "due": "Due",
+      "amount": "Amount",
+      "balance": "Balance",
+      "status": "Status",
+      "pay": "Pay now",
+      "pdf": "Download PDF",
+      "statusValues": {
+        "PAID": "Paid",
+        "SENT": "Sent",
+        "PARTIALLY_PAID": "Partially paid",
+        "OVERDUE": "Overdue",
+        "DRAFT": "Draft",
+        "VOID": "Void",
+        "VIEWED": "Viewed"
+      },
+      "empty": "No invoices yet.",
+      "actions": "Actions",
+      "generatingPdf": "Generating PDF",
+      "linkUnavailable": "No payment link is available for this invoice. Please contact support.",
+      "openingPayment": "Opening payment page"
+    },
+    "tickets": {
+      "title": "Support tickets",
+      "newTicket": "New ticket",
+      "subject": "Subject",
+      "type": "Type",
+      "types": {
+        "support": "Technical support",
+        "implementation": "Implementation request",
+        "billing": "Billing question"
+      },
+      "relatedTo": "Related to",
+      "relatedNone": "Nothing specific",
+      "message": "Describe the issue",
+      "priority": "Priority",
+      "priorities": {
+        "LOW": "Low",
+        "MEDIUM": "Medium",
+        "HIGH": "High",
+        "URGENT": "Urgent"
+      },
+      "statusLabel": "Status",
+      "statuses": {
+        "OPEN": "Open",
+        "IN_PROGRESS": "In progress",
+        "RESOLVED": "Resolved",
+        "PENDING": "Pending",
+        "ON_HOLD": "On hold",
+        "CLOSED": "Closed"
+      },
+      "updated": "Updated",
+      "create": "Submit ticket",
+      "created": "Ticket {number} created",
+      "empty": "No tickets yet.",
+      "errors": {
+        "subject": "Enter a subject",
+        "message": "Describe the issue in a few words"
+      },
+      "relatedLicense": "License",
+      "relatedHosting": "Hosting"
+    },
+    "clientOnly": {
+      "title": "Customer accounts only",
+      "body": "The Client Hub is for customer accounts. You are signed in with a staff account, so no customer data is shown."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "network": "Cannot reach the server. Check your connection.",
+      "forbidden": "You do not have access to this section.",
+      "retry": "Try again"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has moved.",
+    "home": "Back to home"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
+  },
+  "pay": {
+    "notFound": "This payment link is not valid or has expired.",
+    "error": "Something went wrong. Please try again.",
+    "confirming": "Confirming your payment. This page updates automatically.",
+    "cancelled": "Payment was cancelled. You can choose a method and try again.",
+    "paidThanks": "Payment received. Thank you!",
+    "billedTo": "Billed to",
+    "description": "Description",
+    "qty": "Qty",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "paid": "Paid",
+    "chooseMethod": "Choose a payment method",
+    "noMethods": "No payment methods are available. Please contact the sender.",
+    "instructions": "Payment instructions",
+    "afterTransfer": "Your payment is confirmed once the sender receives it. Use the reference below.",
+    "redirecting": "Opening secure payment",
+    "secure": "Payments are processed securely. We never see your card details."
+  }
+}

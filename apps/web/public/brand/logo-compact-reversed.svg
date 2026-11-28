@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 120" width="412" height="120" role="img" aria-label="670Biz">
+  <title>670Biz</title>
+  <rect width="120" height="120" rx="28" fill="#F8FAFC"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+    <path d="M36 100 V80 M60 100 V64 M84 100 V48" stroke="#0B4F5C"/>
+    <path d="M24 54 L46 36 L62 48 L96 18 M82 18 H96 V32" stroke="#E6511A"/>
+  </g>
+  <g transform="translate(155 28)">
+    <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#F8FAFC"><path d="M27.16 14.21 A14 14 0 0 0 0 19 V45"/><circle cx="14" cy="45" r="14"/></g>
+      <g stroke="#F8FAFC"><path d="M46 5 H74 L55 59"/></g>
+      <g stroke="#F8FAFC"><rect x="91" y="5" width="28" height="54" rx="14"/></g>
+      <g stroke="#FF7A45">
+        <path transform="translate(145 0)" d="M0 5 V59 M0 5 H13 A12.5 12.5 0 0 1 13 30 H0 M0 30 H15 A14.5 14.5 0 0 1 15 59 H0"/>
+        <g transform="translate(196.5 0)"><path d="M0 27 V59"/><circle cx="0" cy="6" r="6" fill="#FF7A45" stroke="none"/></g>
+        <path transform="translate(218.5 0)" d="M0 27 H26 L0 59 H26"/>
+      </g>
+    </g>
+  </g>
+</svg>

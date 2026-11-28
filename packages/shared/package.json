@@ -1,0 +1,43 @@
+{
+  "name": "@670biz/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared constants, RBAC definitions, Zod schemas and helpers for 670Biz",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.cjs"
+    },
+    "./rbac": {
+      "types": "./dist/rbac.d.ts",
+      "import": "./dist/rbac.js",
+      "require": "./dist/rbac.cjs",
+      "default": "./dist/rbac.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "docs:rbac": "tsx scripts/gen-rbac-doc.ts"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "tsup": "^8.5.0"
+  },
+  "module": "./dist/index.js",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "type": "module"
+}

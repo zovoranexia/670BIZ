@@ -1,0 +1,22 @@
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+build/
+.next/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+# runtime data
+storage/
+backups/
+# local docker overrides / secrets
+infra/secrets/
+infra/certbot/
+.claude/settings.local.json
+dist-test/

@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+.git
+.claude
+.env
+.env.*
+!.env.example
+storage
+backups
+docs
+infra
+*.log
+**/dist-test

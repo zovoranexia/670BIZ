@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="670Biz">
+  <title>670Biz</title>
+  <rect width="120" height="120" rx="28" fill="#0B4F5C"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+    <path d="M36 100 V80 M60 100 V64 M84 100 V48" stroke="#F8FAFC"/>
+    <path d="M24 54 L46 36 L62 48 L96 18 M82 18 H96 V32" stroke="#E6511A"/>
+  </g>
+</svg>

@@ -1,0 +1,779 @@
+{
+  "meta": {
+    "title": "670Biz | Ita Boot nia Negósiu, Hotu iha Fatin Ida",
+    "description": "Kontabilidade, fatura, POS, inventáriu, CRM, projetu, apoiu no rekursu umanu iha plataforma ida. Sai nain ho lisensa permanente ka husik ami hosting ba ita boot.",
+    "clientHubTitle": "Client Hub | 670Biz",
+    "loginTitle": "Tama | 670Biz",
+    "registerTitle": "Kria konta | 670Biz",
+    "checkoutTitle": "Pagamentu | 670Biz",
+    "estimatorTitle": "Estimadór B2B | 670Biz"
+  },
+  "common": {
+    "appName": "670Biz",
+    "tagline": "Ita Boot nia Negósiu, Hotu iha Fatin Ida",
+    "loading": "Karga",
+    "loadingLabel": "Karga 670Biz",
+    "back": "Fila",
+    "next": "Tuir mai",
+    "continue": "Kontinua",
+    "cancel": "Kansela",
+    "submit": "Haruka",
+    "save": "Rai",
+    "copy": "Kopia",
+    "copied": "Kopia tiha ona",
+    "close": "Taka",
+    "learnMore": "Hatene liu tan",
+    "getStarted": "Hahú",
+    "required": "Presiza",
+    "optional": "Opsionál",
+    "perMonth": "/fulan",
+    "perYear": "/tinan",
+    "oneTime": "dala ida deit",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "free": "Gratuita",
+    "yes": "Sin",
+    "no": "Lae",
+    "skipToContent": "Liu ba konteúdu",
+    "estimateDisclaimer": "Estimasaun ne'e indikativu deit. Kotasaun final konfirma depois de diskusaun badak.",
+    "decrease": "Hamenus",
+    "increase": "Aumenta"
+  },
+  "nav": {
+    "modules": "Módulu sira",
+    "pricing": "Folin",
+    "estimator": "Estimadór",
+    "faq": "FAQ",
+    "login": "Tama",
+    "register": "Kria konta",
+    "clientHub": "Client Hub",
+    "language": "Lian",
+    "theme": "Tema",
+    "themeLight": "Naroman",
+    "themeDark": "Nakukun",
+    "themeSystem": "Sistema",
+    "openMenu": "Loke menu",
+    "closeMenu": "Taka menu",
+    "home": "Pájina inísiu 670Biz",
+    "main": "Navigasaun prinsipál"
+  },
+  "hero": {
+    "eyebrow": "Suite negósiu no plataforma lisensa",
+    "title": "Jere ita boot nia negósiu tomak",
+    "titleAccent": "husi fatin ida",
+    "subtitle": "Kontabilidade, fatura, POS, inventáriu, CRM, projetu, apoiu no rekursu umanu iha plataforma lalais ida. Sosa dala ida deit no sai nain, ka husik ami hatuur no hosting ba ita boot.",
+    "ctaPrimary": "Haree folin",
+    "ctaSecondary": "Husu kotasaun",
+    "point1": "Kódigu fonte kompletu no direitu white-label",
+    "point2": "Inglés, Portugés, Tetun no Indonézia",
+    "point3": "Kontabilidade partida dobrada iha laran",
+    "previewAlt": "Vizualizasaun ba dashboard ezekutivu 670Biz",
+    "floatPaid": "Fatura INV-00042 selu tiha ona",
+    "floatPaidAmount": "+$1,240.00",
+    "floatLead": "Lead foun: Suai Fisheries",
+    "floatStock": "Estoke ki'ik: Arabica 1kg",
+    "floatTicket": "Tiket rezolve iha minutu 14"
+  },
+  "dashboardPreview": {
+    "revenue": "Reseita",
+    "expenses": "Despeza",
+    "profit": "Lukru liquidu",
+    "receivables": "Osan atu simu",
+    "thisMonth": "Fulan ne'e",
+    "cashflow": "Fluxu osan",
+    "recentInvoices": "Fatura foin dadauk",
+    "paid": "Selu tiha",
+    "sent": "Haruka tiha",
+    "overdue": "Liu prazu",
+    "partial": "Parsiál"
+  },
+  "trust": {
+    "item1Value": "12",
+    "item1Label": "módulu bele loke/taka",
+    "item2Value": "4",
+    "item2Label": "lian",
+    "item3Value": "100%",
+    "item3Label": "white-label",
+    "item4Value": "UTC+9",
+    "item4Label": "oras Dili hanesan padraun"
+  },
+  "modules": {
+    "eyebrow": "Hotu iha suite ida",
+    "title": "Módulu hotu neʼebé ita boot nia negósiu presiza",
+    "subtitle": "Loke ka taka módulu ba organizasaun ida-idak. Sira hotu uza baze dadus ida deit, tan ne'e fa'an ida atualiza estoke, livru razaun no istória kliente iha tempu ida deit.",
+    "groups": {
+      "accounting": {
+        "name": "Kontabilidade",
+        "tagline": "Livru partida dobrada loloos",
+        "description": "Planu konta kompletu, konta banku no kaixa, no jornál neʼebé bele aumenta deit. Sala sei korrije ho lansamentu revérsu, la edita.",
+        "bullets": [
+          "Lukru no perda, balansu, fluxu osan, balansete",
+          "Livru razaun jerál no extratu konta (PDF no CSV)",
+          "Konta atu selu, ativu fixu no transferénsia entre konta",
+          "Multi-moeda ho aritmétika desimál ezata"
+        ]
+      },
+      "sales": {
+        "name": "Vendas no POS",
+        "tagline": "Husi kotasaun to'o simu osan",
+        "description": "Kotasaun bele sai fatura ho klik ida deit. Kliente loke link selu seguru, download PDF no selu la presiza tama konta.",
+        "bullets": [
+          "Fatura rekorrente, nota kréditu no pagamentu parsiál",
+          "Lembrete pagamentu automátiku",
+          "Stripe, PayPal, transferénsia banku, QR lokál, e-wallet no osan kontante",
+          "POS lalais ho teklado no touch, sinkroniza ho estoke no livru"
+        ]
+      },
+      "inventory": {
+        "name": "Inventáriu no sosa",
+        "tagline": "Hatene saida mak ita boot iha",
+        "description": "Kontrola estoke iha fatin neʼebé importante deit. Kompañia serbisu deit bele taka ba fali.",
+        "bullets": [
+          "Produtu, servisu no kategoria",
+          "Armazén barak ho kustu média ponderada",
+          "Orden sosa no fatura fornesedór",
+          "Alerta estoke ki'ik no istória estoke kompletu"
+        ]
+      },
+      "crm": {
+        "name": "CRM no portál kliente",
+        "tagline": "Hatene kliente ida-idak",
+        "description": "Vizaun 360 graus ba kompañia no ema ida-idak, pipeline lead, no portál white-label neʼebé ita boot nia kliente bele tama.",
+        "bullets": [
+          "Grupu kliente, kampu personalizadu no liña tempu interasaun",
+          "Pipeline lead husi kaptura to'o konversaun",
+          "Kampaña no sekuénsia email no SMS",
+          "Portál ba fatura, orden, projetu no tiket"
+        ]
+      },
+      "work": {
+        "name": "Projetu no serbisu",
+        "tagline": "Entrega tuir tempu",
+        "description": "Planeia serbisu, kontrola tempu no kobra, hotu liga ba kliente no fatura.",
+        "bullets": [
+          "Tarefa nu'udar lista ka Kanban, ho marka importante",
+          "Folha tempu no kobransa bazeia ba projetu",
+          "Kalendáriu, kontratu no fikheiru partilla",
+          "Cofre ekipa ho enkriptasaun ba kredensiál"
+        ]
+      },
+      "support": {
+        "name": "Apoiu no baze koñesimentu",
+        "tagline": "Responde lalais liu",
+        "description": "Ajente haree kontestu kobransa no orden kliente iha sorin tiket ida-idak.",
+        "bullets": [
+          "Tiket departamentu barak ho prioridade SLA",
+          "Resposta pronta no nota internu",
+          "Baze koñesimentu públiku no privadu",
+          "Kliente halo tiket husi sira nia portál"
+        ]
+      },
+      "hrm": {
+        "name": "Rekursu umanu no folha pagamentu",
+        "tagline": "Kuidadu ita boot nia ema sira",
+        "description": "Husi diretóriu funsionáriu to'o rejistu saláriu, ho lisensa, prezensa no pedidu reembolsu iha klaran.",
+        "bullets": [
+          "Diretóriu funsionáriu no pipeline rekrutamentu",
+          "Jestaun prezensa no lisensa",
+          "Folha pagamentu ho rejistu saláriu bele download",
+          "Dedusaun bele konfigura tuir regra lokál"
+        ]
+      }
+    }
+  },
+  "why": {
+    "eyebrow": "Halo ba negósiu loloos",
+    "title": "Enjeñaria seriu, fasil atu uza",
+    "items": {
+      "ledger": {
+        "title": "Livru neʼebé ita bele fiar",
+        "body": "Fa'an, konta atu selu no folha pagamentu hotu rejista partida dobrada neʼebé balansu. Jornál bele aumenta deit, baze dadus rasik mak obriga."
+      },
+      "whitelabel": {
+        "title": "Ita boot nia marka, la'ós ami nian",
+        "body": "Troka logo, kór no domíniu ba área admin no portál kliente. Fa'an nu'udar ita boot nian rasik."
+      },
+      "languages": {
+        "title": "Ko'alia ita boot nia lian",
+        "body": "Inglés, Portugés, Tetun no Indonézia iha produtu tomak, ho oras Dili no dolar amerikanu hanesan padraun."
+      },
+      "payments": {
+        "title": "Simu osan iha rai laran",
+        "body": "Kartaun internasionál no transferénsia banku, QR no e-wallet. Webhook idempotente, tan ne'e tenta fali nunka kobra dala rua."
+      },
+      "security": {
+        "title": "Lisensa detalladu",
+        "body": "Papél sia ho proteksaun nível lisensa iha rota API no ekran hotu, no log auditoria ba mudansa hotu."
+      },
+      "api": {
+        "title": "Loke husi dezeñu",
+        "body": "REST API ho xave no eskopu, no webhook sai, atu konekta ferramenta neʼebé ita boot uza tiha ona."
+      }
+    }
+  },
+  "showcase": {
+    "eyebrow": "Plataforma ida, vizaun barak",
+    "title": "Husi kaixa to'o sala reuniaun",
+    "subtitle": "Dadus hanesan fó enerjia ba ekran POS, livru kontabilista nian no dashboard na'i-nain nian.",
+    "layerPos": "Pagamentu POS",
+    "layerLedger": "Livru razaun jerál",
+    "layerPipeline": "Pipeline lead"
+  },
+  "pricing": {
+    "eyebrow": "Folin",
+    "title": "Dalan rua atu sai nain 670Biz",
+    "subtitle": "Hili modelu neʼebé loos ho oinsá ita boot nia kompañia sosa software. Folin ezemplu hatudu iha dolar amerikanu.",
+    "modelPerpetual": "Lisensa permanente self-hosted",
+    "modelManaged": "Taxa setup + hosting jestionadu",
+    "perpetualSummary": "Selu dala ida deit. Download kódigu fonte kompletu, hosting rasik no troka marka. Atualizasaun no apoiu inklui ba fulan 12, bele renova kada tinan.",
+    "managedSummary": "Ami implementa ba ita boot, depois ami jere. Taxa setup dala ida deit ho taxa hosting no apoiu prioritáriu rekorrente. Ba kompañia neʼebé hakarak sistema funsiona, la'ós jere servidór.",
+    "intervalMonthly": "Fulan-fulan",
+    "intervalAnnual": "Tinan-tinan",
+    "saveAnnual": "Poupa {amount} kada tinan",
+    "mostPopular": "Popular liu",
+    "oneTimePayment": "Pagamentu dala ida deit",
+    "setupFee": "Setup no implementasaun dala ida deit",
+    "hostingFee": "Hosting jestionadu no apoiu prioritáriu",
+    "billedMonthly": "kobra kada fulan",
+    "billedAnnually": "kobra kada tinan",
+    "renewal": "Renovasaun opsionál ba atualizasaun no apoiu: {amount} kada tinan",
+    "includesUsers": "Inklui to'o utilizadór {count}",
+    "unlimitedUsers": "Utilizadór la limitadu",
+    "installations": "{count, plural, other {# instalasaun produsaun}}",
+    "buyNow": "Sosa agora",
+    "chooseManaged": "Hili planu ne'e",
+    "requestQuote": "Husu kotasaun",
+    "plans": {
+      "perpetual-standard": {
+        "name": "Standard",
+        "tagline": "Sai nain nafatin. Selu dala ida deit.",
+        "features": [
+          "Download kódigu fonte kompletu",
+          "White-label 100% (admin no portál kliente)",
+          "Atualizasaun no apoiu ba fulan 12",
+          "Xave lisensa automátiku no ligasaun ba domíniu",
+          "Módulu prinsipál hotu"
+        ]
+      },
+      "perpetual-enterprise": {
+        "name": "Enterprise",
+        "tagline": "Hotu-hotu, inklui API no apoiu prioritáriu.",
+        "features": [
+          "Buat hotu iha Standard",
+          "REST API v2 no jestaun xave API",
+          "Webhook sai",
+          "Apoiu prioritáriu iha tinan dahuluk",
+          "Atualizasaun ba fulan 12"
+        ]
+      },
+      "managed-business": {
+        "name": "Business",
+        "tagline": "Ami hatuur no jere ba ita boot.",
+        "features": [
+          "Personalizasaun marka",
+          "Migrasaun dadus husi sistema atuál",
+          "Integrasaun gateway pagamentu lokál",
+          "Indusaun no formasaun ba funsionáriu",
+          "VPS jestionadu, SSL, monitorizasaun no backup loron-loron",
+          "Atualizasaun no apoiu SLA"
+        ]
+      },
+      "managed-enterprise": {
+        "name": "Enterprise",
+        "tagline": "Rekursu dedikadu no SLA prioritáriu.",
+        "features": [
+          "Buat hotu iha Business",
+          "Rekursu servidór dedikadu",
+          "Apoiu SLA prioritáriu",
+          "Programa indusaun luan liu",
+          "REST API no webhook"
+        ]
+      }
+    },
+    "compare": {
+      "title": "Modelu ida mak loos ba ita boot?",
+      "feature": "Karakterístika",
+      "perpetual": "Lisensa permanente",
+      "managed": "Setup + hosting",
+      "rows": {
+        "payment": "Oinsá selu",
+        "source": "Kódigu fonte kompletu",
+        "whitelabel": "Direitu white-label",
+        "users": "Utilizadór",
+        "hosting": "Hosting no servidór",
+        "backups": "Backup, SSL no monitorizasaun",
+        "setup": "Setup no migrasaun dadus",
+        "updates": "Atualizasaun",
+        "support": "Apoiu"
+      },
+      "values": {
+        "paymentPerpetual": "Dala ida deit, uluk",
+        "paymentManaged": "Taxa setup + fulan-fulan ka tinan-tinan",
+        "yes": "Inklui",
+        "no": "La inklui",
+        "unlimited": "La limitadu",
+        "usersManaged": "Tuir planu hosting",
+        "hostingPerpetual": "Ita boot hosting rasik",
+        "hostingManaged": "Ami hosting",
+        "backupsPerpetual": "Ita boot nia responsabilidade",
+        "backupsManaged": "Inklui",
+        "setupPerpetual": "Add-on opsionál",
+        "setupManaged": "Inklui",
+        "updatesPerpetual": "Fulan 12, depois renovasaun opsionál",
+        "updatesManaged": "Kontínuu durante subscreve",
+        "supportPerpetual": "Fulan 12, depois renovasaun opsionál",
+        "supportManaged": "Apoiu SLA durante subscreve"
+      }
+    }
+  },
+  "estimator": {
+    "eyebrow": "Estimadór B2B",
+    "title": "Estima ita boot nia investimentu",
+    "subtitle": "Hatete mai ami kona-ba ita boot nia kompañia no haree estimasaun lalais. Haruka mai ami no ami sei konfirma kotasaun final.",
+    "stepPlan": "Planu",
+    "stepScope": "Eskopu",
+    "stepContact": "Kontaktu",
+    "model": "Modelu sosa",
+    "plan": "Planu",
+    "billingInterval": "Kobransa hosting",
+    "userCount": "Númeru utilizadór",
+    "userCountHelp": "Utilizadór neʼebé liu kuantidade inklui kobra iha bloku {size}.",
+    "modules": "Módulu neʼebé ita boot presiza",
+    "modulesHelp": "Ita boot bele troka depois iha Konfigurasaun.",
+    "addons": "Servisu no add-on",
+    "quantity": "Kuantidade",
+    "perUnit": {
+      "flat": "taxa fixa",
+      "perInstallation": "kada instalasaun",
+      "perDay": "kada loron",
+      "perGateway": "kada gateway",
+      "perYear": "kada tinan"
+    },
+    "addonNames": {
+      "extra-installation": "Instalasaun produsaun adisionál",
+      "data-migration": "Migrasaun dadus",
+      "gateway-integration": "Integrasaun gateway pagamentu lokál",
+      "staff-training": "Indusaun no formasaun ba funsionáriu",
+      "brand-customization": "Pakote personalizasaun marka",
+      "priority-support": "Upgrade apoiu prioritáriu"
+    },
+    "summary": "Ita boot nia estimasaun",
+    "lineLicense": "Lisensa {plan}",
+    "lineSetup": "Setup no implementasaun {plan}",
+    "lineHosting": "Hosting jestionadu {plan}",
+    "lineUsers": "Kapasidade utilizadór extra ({count, plural, other {# bloku}})",
+    "dueUpFront": "Selu uluk",
+    "recurringMonthly": "Rekorrente, fulan-fulan",
+    "recurringAnnual": "Rekorrente, tinan-tinan",
+    "firstYear": "Total tinan dahuluk",
+    "companyName": "Naran kompañia",
+    "contactName": "Ita boot nia naran",
+    "email": "Email serbisu",
+    "phone": "Telefone ka WhatsApp",
+    "country": "Nasaun",
+    "industry": "Setór",
+    "message": "Iha buat ruma neʼebé ami tenke hatene?",
+    "messagePlaceholder": "Sistema atuál, data hahú uza, presiza espesiál...",
+    "consent": "Haʼu konkorda katak 670Biz bele kontaktu haʼu kona-ba kotasaun ne'e.",
+    "send": "Haruka pedidu kotasaun",
+    "sending": "Haruka hela",
+    "or": "ka",
+    "checkoutDirect": "Liu kotasaun no selu agora",
+    "successTitle": "Pedidu simu tiha ona",
+    "successBody": "Obrigadu, {name}. Ita boot nia referénsia mak {reference}. Ami sei responde ba {email} iha loron servisu ida laran.",
+    "newEstimate": "Hahú estimasaun foun",
+    "errors": {
+      "companyName": "Hatama naran kompañia",
+      "contactName": "Hatama ita boot nia naran",
+      "email": "Hatama enderesu email neʼebé válidu",
+      "consent": "Favór konfirma atu ami bele kontaktu ita boot",
+      "userCount": "Hatama númeru entre 1 no 5000",
+      "generic": "Iha problema ruma. Favór koko fali."
+    },
+    "progress": "Progresu",
+    "moduleNames": {
+      "ACCOUNTING": "Kontabilidade",
+      "SALES": "Vendas",
+      "POS": "POS",
+      "INVENTORY": "Inventáriu",
+      "PURCHASES": "Sosa",
+      "CRM": "CRM",
+      "MARKETING": "Marketing",
+      "WORK": "Projetu",
+      "SUPPORT": "Apoiu",
+      "KNOWLEDGE_BASE": "Baze koñesimentu",
+      "HRM": "Rekursu umanu",
+      "PAYROLL": "Folha pagamentu"
+    }
+  },
+  "checkout": {
+    "title": "Pagamentu",
+    "subtitle": "Kria ita boot nia orden. Ita boot sei simu fatura ho link selu seguru.",
+    "stepDetails": "Ita boot nia detallu",
+    "stepPayment": "Pagamentu",
+    "stepDone": "Konfirmasaun",
+    "orderSummary": "Rezumu orden",
+    "plan": "Planu",
+    "changePlan": "Troka planu",
+    "billingInterval": "Kobransa hosting",
+    "companyName": "Naran kompañia",
+    "contactName": "Naran kompletu",
+    "email": "Email",
+    "phone": "Telefone",
+    "country": "Nasaun",
+    "taxId": "Númeru fiskál (opsionál)",
+    "domain": "Domíniu produsaun (opsionál)",
+    "domainHelp": "Ita boot bele liga lisensa ba domíniu depois iha Client Hub.",
+    "paymentMethod": "Métodu pagamentu",
+    "methods": {
+      "card": "Kartaun (Stripe)",
+      "paypal": "PayPal",
+      "bank": "Transferénsia banku",
+      "qr": "Pagamentu QR lokál",
+      "wallet": "E-wallet"
+    },
+    "methodHints": {
+      "card": "Visa, Mastercard no seluk. Lisensa entrega imediatamente.",
+      "paypal": "Selu ho ita boot nia saldu PayPal ka kartaun.",
+      "bank": "Ami haruka detallu banku liu email. Lisensa emite kuandu pagamentu to'o.",
+      "qr": "Skan ho aplikasaun banku. Entrega depois konfirmasaun.",
+      "wallet": "Selu husi ita boot nia e-wallet iha telemovel."
+    },
+    "terms": "Haʼu simu termu lisensa no polítika privasidade.",
+    "placeOrder": "Halo orden",
+    "placing": "Halo orden hela",
+    "secureNote": "Pagamentu liu husi link pagamentu ami nian neʼebé enkriptadu. Ami nunka haree ita boot nia detallu kartaun.",
+    "whatHappensNext": "Saida mak akontese tuir mai",
+    "next1": "Ita boot simu fatura ho link selu seguru liu email.",
+    "next2": "Depois selu, ita boot nia xave lisensa emite automátikamente no hatudu iha Client Hub.",
+    "next3": "Planu jestionadu: ami kontaktu ita boot atu agenda setup no indusaun.",
+    "successTitle": "Orden halo tiha ona",
+    "successBody": "Obrigadu, {name}. Ita boot nia orden {order} kria tiha ona. Selu fatura {invoice} atu ativa.",
+    "payInvoice": "Loke link pagamentu",
+    "goToHub": "Ba Client Hub",
+    "demoNotice": "Pagamentu demo: laiha orden kria to'o API loke.",
+    "empty": "Hili planu atu kontinua.",
+    "errors": {
+      "companyName": "Hatama naran kompañia",
+      "contactName": "Hatama ita boot nia naran",
+      "email": "Hatama enderesu email neʼebé válidu",
+      "terms": "Ita boot tenke simu termu atu kontinua",
+      "generic": "Iha problema ruma. Favór koko fali.",
+      "country": "Hili ita nia nasaun"
+    }
+  },
+  "auth": {
+    "loginTitle": "Bem-vindu fila mai",
+    "loginSubtitle": "Tama ba ita boot nia Client Hub ka backoffice.",
+    "registerTitle": "Kria ita boot nia konta",
+    "registerSubtitle": "Jere ita boot nia lisensa, download no hosting iha fatin ida deit.",
+    "email": "Email",
+    "password": "Senha",
+    "fullName": "Naran kompletu",
+    "company": "Kompañia",
+    "confirmPassword": "Konfirma senha",
+    "forgotPassword": "Haluha senha?",
+    "signIn": "Tama",
+    "signingIn": "Tama hela",
+    "createAccount": "Kria konta",
+    "creating": "Kria konta hela",
+    "noAccount": "Foun iha 670Biz?",
+    "haveAccount": "Iha konta tiha ona?",
+    "showPassword": "Hatudu senha",
+    "hidePassword": "Subar senha",
+    "demoNotice": "Autentikasaun sei konekta ba API iha versaun tuir mai. Formuláriu ne'e valida deit.",
+    "errors": {
+      "email": "Hatama enderesu email neʼebé válidu",
+      "passwordMin": "Uza karákter 10 ka liu",
+      "passwordRequired": "Hatama ita boot nia senha",
+      "nameRequired": "Hatama ita boot nia naran",
+      "mismatch": "Senha la hanesan",
+      "invalidCredentials": "Email ka pasword la loos",
+      "locked": "Koko beibeik liu. Koko fali iha minutu 15.",
+      "emailTaken": "Konta ho email ne'e existe ona",
+      "rateLimited": "Pedidu barak liu. Favor hein uitoan.",
+      "network": "La konsege liga ba servidór. Verifika ita nia ligasaun.",
+      "generic": "Iha problema. Favor koko fali.",
+      "validation": "Favor verifika kampu sira ne'ebé marka."
+    },
+    "backofficeSoon": "Tama ona nu'udar {name}. Backoffice ba ita nia papél sei loke iha versaun tuir mai."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Pergunta no resposta",
+    "items": [
+      {
+        "q": "Saida mak haʼu simu ho lisensa permanente?",
+        "a": "Kódigu fonte kompletu, direitu white-label ba área admin no portál kliente, utilizadór la limitadu, instalasaun produsaun ida, no atualizasaun no apoiu ba fulan 12. Renova depois ne'e opsionál."
+      },
+      {
+        "q": "Saida mak akontese se haʼu la renova?",
+        "a": "Ita boot nia software kontinua servisu nafatin. Ita boot para deit simu versaun foun no apoiu to'o ita boot renova."
+      },
+      {
+        "q": "Oinsá planu hosting jestionadu funsiona?",
+        "a": "Ita boot selu taxa setup dala ida deit ba marka, migrasaun dadus, integrasaun gateway pagamentu no formasaun, depois taxa fulan-fulan ka tinan-tinan ba hosting jestionadu, backup, SSL, monitorizasaun, atualizasaun no apoiu SLA."
+      },
+      {
+        "q": "Haʼu bele muda husi hosting jestionadu ba lisensa iha tempu oin?",
+        "a": "Bele. Koalia ho ami no ami sei kréditu parte ida husi ita boot nia investimentu setup ba lisensa permanente."
+      },
+      {
+        "q": "Métodu pagamentu saida mak haʼu bele simu husi haʼu nia kliente?",
+        "a": "Stripe no PayPal ba pagamentu internasionál, no tan transferénsia banku, QR lokál, e-wallet no osan kontante. Kliente selu husi link seguru la presiza konta."
+      },
+      {
+        "q": "Kontabilidade ne'e loloos partida dobrada?",
+        "a": "Loloos. Dokumentu hotu rejista débitu no kréditu balansu ba planu konta. Jornál la bele edita ka hamoos, bele korrije deit ho lansamentu revérsu."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Prontu atu jere ita boot nia negósiu iha plataforma ida?",
+    "body": "Hahú ho lisensa ohin, ka hatete mai ami kona-ba ita boot nia kompañia no ami sei prepara kotasaun.",
+    "primary": "Hili planu",
+    "secondary": "Koalia ho ami"
+  },
+  "footer": {
+    "description": "Suite negósiu kompletu ba kompañia neʼebé kresce iha Timor-Leste no liu tan.",
+    "product": "Produtu",
+    "company": "Kompañia",
+    "account": "Konta",
+    "terms": "Termu lisensa",
+    "privacy": "Privasidade",
+    "contact": "Kontaktu",
+    "rights": "Direitu hotu rezerva.",
+    "madeIn": "Halo ba Dili no mundu."
+  },
+  "hub": {
+    "title": "Client Hub",
+    "welcome": "Bem-vindu fila mai, {name}",
+    "subtitle": "Ita boot nia lisensa, download, hosting no fatura.",
+    "signOut": "Sai",
+    "nav": {
+      "overview": "Vizaun jerál",
+      "licenses": "Lisensa",
+      "downloads": "Download",
+      "hosting": "Hosting jestionadu",
+      "invoices": "Fatura",
+      "tickets": "Apoiu"
+    },
+    "overview": {
+      "activeLicenses": "Lisensa ativa",
+      "domainsBound": "Domíniu liga tiha",
+      "hostingStatus": "Estadu hosting",
+      "openInvoices": "Fatura loke",
+      "latestRelease": "Versaun ikus",
+      "quickActions": "Asaun lalais",
+      "bindDomain": "Liga domíniu",
+      "downloadLatest": "Download versaun ikus",
+      "newTicket": "Loke tiket apoiu",
+      "noRelease": "Seidauk iha versaun ida publika."
+    },
+    "licenses": {
+      "title": "Ita boot nia lisensa",
+      "key": "Xave lisensa",
+      "plan": "Planu",
+      "status": "Estadu",
+      "issued": "Emite iha",
+      "updatesUntil": "Atualizasaun to'o",
+      "supportUntil": "Apoiu to'o",
+      "installations": "Instalasaun",
+      "usedOf": "Uza {used} husi {max}",
+      "domains": "Domíniu ne'ebé liga ona",
+      "addDomain": "Liga domíniu",
+      "domainPlaceholder": "erp.yourcompany.com",
+      "domainHelp": "Hatama host deit, la ho https:// ka dalan.",
+      "deactivate": "Dezativa",
+      "lastCheckIn": "Check-in ikus",
+      "renew": "Renova atualizasaun no apoiu",
+      "noDomains": "Seidauk iha domíniu liga.",
+      "limitReached": "Limite instalasaun to'o tiha ona. Dezativa domíniu ida ka sosa instalasaun extra.",
+      "invalidDomain": "Hatama domíniu válidu hanesan erp.company.com",
+      "duplicateDomain": "Domíniu ne'e liga tiha ona",
+      "copyKey": "Kopia xave lisensa",
+      "statusValues": {
+        "ACTIVE": "Ativu",
+        "SUSPENDED": "Suspende",
+        "EXPIRED": "Expira",
+        "REVOKED": "Revoga",
+        "PENDING": "Hein"
+      },
+      "empty": "Ita boot seidauk iha lisensa.",
+      "environments": {
+        "PRODUCTION": "Produsaun",
+        "STAGING": "Pre-produsaun",
+        "DEVELOPMENT": "Dezenvolvimentu"
+      },
+      "notActive": "Lisensa ativu deit mak bele liga domíniu."
+    },
+    "downloads": {
+      "title": "Download versaun",
+      "subtitle": "Versaun publika to'o data atualizasaun ita boot nian disponivel.",
+      "version": "Versaun",
+      "channel": "Kanál",
+      "published": "Publika",
+      "files": "Fikheiru",
+      "download": "Download",
+      "locked": "Liu períodu atualizasaun",
+      "lockedHint": "Renova atualizasaun no apoiu atu loke versaun ne'e.",
+      "checksum": "SHA-256",
+      "notes": "Nota versaun",
+      "stable": "Estável",
+      "beta": "Beta",
+      "empty": "Seidauk iha versaun publika.",
+      "preparing": "Prepara ita boot nia download",
+      "errors": {
+        "expired": "Versaun ne'e publika liu ona ita boot nia períodu atualizasaun. Renova atualizasaun no apoiu atu download.",
+        "noLicense": "Presiza lisensa ativu atu download versaun.",
+        "notFound": "Fikheiru ne'e la disponivel agora. Favór kontaktu apoiu.",
+        "generic": "Download falla. Favór koko fali."
+      }
+    },
+    "hosting": {
+      "title": "Hosting jestionadu",
+      "subscription": "Subskrisaun",
+      "status": "Estadu",
+      "nextInvoice": "Fatura tuir mai",
+      "amount": "Taxa",
+      "interval": "Kobransa",
+      "monthly": "Fulan-fulan",
+      "annual": "Tinan-tinan",
+      "server": "Servidór",
+      "domain": "Domíniu",
+      "region": "Rejiaun",
+      "version": "Versaun aplikasaun",
+      "uptime": "Uptime (loron 30)",
+      "lastBackup": "Backup ikus",
+      "sslExpires": "SSL expira",
+      "disk": "Disku",
+      "cpu": "CPU",
+      "memory": "Memória",
+      "backups": "Backup foin dadauk",
+      "backupOk": "Susesu",
+      "backupFailed": "Falla",
+      "instanceStatus": {
+        "ONLINE": "Online",
+        "DEGRADED": "Degradadu",
+        "OFFLINE": "Offline",
+        "MAINTENANCE": "Manutensaun",
+        "PROVISIONING": "Prepara",
+        "DECOMMISSIONED": "Taka tiha"
+      },
+      "subscriptionStatus": {
+        "ACTIVE": "Ativu",
+        "PAST_DUE": "Liu prazu selu",
+        "SUSPENDED": "Suspende",
+        "CANCELLED": "Kansela",
+        "PROVISIONING": "Prepara"
+      },
+      "empty": "Ita boot seidauk iha subskrisaun hosting jestionadu.",
+      "noBackups": "Seidauk iha backup.",
+      "noInstance": "Ita boot nia servidór sei prepara hela. Detalle sei hatudu iha ne'e bainhira online ona."
+    },
+    "invoices": {
+      "title": "Fatura",
+      "number": "Fatura",
+      "date": "Emite iha",
+      "due": "Prazu",
+      "amount": "Montante",
+      "balance": "Saldu",
+      "status": "Estadu",
+      "pay": "Selu agora",
+      "pdf": "Download PDF",
+      "statusValues": {
+        "PAID": "Selu tiha",
+        "SENT": "Haruka tiha",
+        "PARTIALLY_PAID": "Selu balu",
+        "OVERDUE": "Liu prazu",
+        "DRAFT": "Rascunhu",
+        "VOID": "Anula",
+        "VIEWED": "Haree tiha"
+      },
+      "empty": "Seidauk iha fatura.",
+      "actions": "Asaun sira",
+      "generatingPdf": "Halo PDF",
+      "linkUnavailable": "La iha ligasaun pagamentu ba fatura ne'e. Favór kontaktu apoiu.",
+      "openingPayment": "Loke pájina pagamentu"
+    },
+    "tickets": {
+      "title": "Tiket apoiu",
+      "newTicket": "Tiket foun",
+      "subject": "Asuntu",
+      "type": "Tipu",
+      "types": {
+        "support": "Apoiu tékniku",
+        "implementation": "Pedidu implementasaun",
+        "billing": "Pergunta kona-ba kobransa"
+      },
+      "relatedTo": "Relasiona ho",
+      "relatedNone": "La espesífiku",
+      "message": "Esplika problema",
+      "priority": "Prioridade",
+      "priorities": {
+        "LOW": "Ki'ik",
+        "MEDIUM": "Média",
+        "HIGH": "Aas",
+        "URGENT": "Urjente"
+      },
+      "statusLabel": "Estadu",
+      "statuses": {
+        "OPEN": "Loke",
+        "IN_PROGRESS": "Hala'o hela",
+        "RESOLVED": "Rezolve tiha",
+        "PENDING": "Hein",
+        "ON_HOLD": "Para uitoan",
+        "CLOSED": "Taka tiha"
+      },
+      "updated": "Atualiza",
+      "create": "Haruka tiket",
+      "created": "Tiket {number} kria tiha ona",
+      "empty": "Seidauk iha tiket.",
+      "errors": {
+        "subject": "Hatama asuntu",
+        "message": "Esplika problema ho liafuan balu"
+      },
+      "relatedLicense": "Lisensa",
+      "relatedHosting": "Hosting"
+    },
+    "clientOnly": {
+      "title": "Konta kliente deit",
+      "body": "Client Hub ne'e ba konta kliente. Ita boot tama ho konta ekipa, tan ne'e la hatudu dadus kliente."
+    },
+    "errors": {
+      "generic": "Buat ruma sala. Favór koko fali.",
+      "network": "La konsege konekta ba servidór. Hare ita boot nia konexaun.",
+      "forbidden": "Ita boot la iha asesu ba seksaun ne'e.",
+      "retry": "Koko fali"
+    }
+  },
+  "notFound": {
+    "title": "La hetan pájina",
+    "body": "Pájina neʼebé ita boot buka la existe ka muda tiha ona.",
+    "home": "Fila ba pájina inísiu"
+  },
+  "errorPage": {
+    "title": "Iha problema ruma",
+    "body": "Erru la espera akontese. Favór koko fali.",
+    "retry": "Koko fali"
+  },
+  "pay": {
+    "notFound": "Liga pagamentu ida-ne'e la válidu ka ona hotu tempu.",
+    "error": "Iha problema. Favor koko fali.",
+    "confirming": "Konfirma ita nia pagamentu. Pájina ne'e atualiza an.",
+    "cancelled": "Pagamentu kansela. Ita bele hili métodu seluk no koko fali.",
+    "paidThanks": "Pagamentu simu ona. Obrigadu!",
+    "billedTo": "Fatura ba",
+    "description": "Deskrisaun",
+    "qty": "Kant.",
+    "subtotal": "Subtotal",
+    "tax": "Impostu",
+    "paid": "Selu ona",
+    "chooseMethod": "Hili métodu pagamentu",
+    "noMethods": "La iha métodu pagamentu disponível. Favor kontaktu ema ne'ebé haruka.",
+    "instructions": "Instrusaun pagamentu",
+    "afterTransfer": "Pagamentu konfirma bainhira ema ne'ebé haruka simu. Uza referénsia iha okos.",
+    "redirecting": "Loke pagamentu seguru",
+    "secure": "Pagamentu prosesa ho seguru. Ami la hare ita nia dadus kartaun."
+  }
+}
