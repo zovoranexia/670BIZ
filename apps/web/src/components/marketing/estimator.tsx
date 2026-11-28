@@ -358,7 +358,7 @@ function EstimatorFlow({ standalone, catalog }: { standalone: boolean; catalog: 
               ))}
             </ul>
             <dl className="mt-4 space-y-2 rounded-xl bg-surface-sunken p-4 text-sm">
-              <div className="flex justify-between"><dt className="font-medium">{t('dueUpFront')}</dt><dd className="tabular font-bold">{formatCents(result.oneTimeCents)}</dd></div>
+              <div className="flex justify-between"><dt className="font-medium">{t('dueUpFront')}</dt><dd className="tabular font-bold">{formatCents(result.dueNowCents)}</dd></div>
               {result.recurringCents > 0 ? (
                 <div className="flex justify-between"><dt className="font-medium">{result.interval === 'MONTHLY' ? t('recurringMonthly') : t('recurringAnnual')}</dt><dd className="tabular font-bold">{formatCents(result.recurringCents)}</dd></div>
               ) : null}

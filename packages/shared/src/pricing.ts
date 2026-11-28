@@ -69,7 +69,7 @@ export const PLANS: readonly PlanDef[] = [
     key: 'managed-business',
     model: 'MANAGED_HYBRID',
     includesSourceCode: false,
-    setupCents: 99_000,
+    setupCents: 49_000,
     hostingMonthlyCents: 14_900,
     hostingAnnualCents: 149_000,
     includedUsers: 25,
@@ -79,7 +79,7 @@ export const PLANS: readonly PlanDef[] = [
     model: 'MANAGED_HYBRID',
     featured: true,
     includesSourceCode: false,
-    setupCents: 249_000,
+    setupCents: 149_000,
     hostingMonthlyCents: 34_900,
     hostingAnnualCents: 349_000,
     includedUsers: 100,
@@ -161,10 +161,15 @@ export interface Estimate {
   planKey: string;
   model: PlanModel;
   lines: EstimateLine[];
-  /** One-time total due up front (setup, license, one-time add-ons). */
+  /** One-time part of the price (setup, license, one-time add-ons). */
   oneTimeCents: number;
-  /** Recurring total per `interval` (hosting, recurring add-ons). */
+  /** Recurring total per `interval` (hosting, extra users, recurring add-ons). */
   recurringCents: number;
+  /**
+   * What the first invoice charges, i.e. what is due up front: the one-time part PLUS the first period of
+   * everything recurring (managed hosting is billed in advance). The recurring invoice then starts one period later.
+   */
+  dueNowCents: number;
   interval: BillingInterval;
   /** First-year total cost of ownership. */
   firstYearCents: number;
@@ -221,6 +226,7 @@ export function estimate(input: EstimateInput, catalog: Catalog = DEFAULT_CATALO
     lines,
     oneTimeCents,
     recurringCents,
+    dueNowCents: oneTimeCents + recurringCents,
     interval,
     firstYearCents: oneTimeCents + recurringYear,
   };

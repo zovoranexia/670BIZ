@@ -82,7 +82,7 @@ const PLANS = [
     supportLevel: 'standard',
     sortOrder: 30,
     prices: [
-      { kind: 'SETUP_FEE' as const, amount: 990 },
+      { kind: 'SETUP_FEE' as const, amount: 490 },
       { kind: 'HOSTING_MONTHLY' as const, amount: 149 },
       { kind: 'HOSTING_ANNUAL' as const, amount: 1490 },
     ],
@@ -105,7 +105,7 @@ const PLANS = [
     supportLevel: 'priority',
     sortOrder: 40,
     prices: [
-      { kind: 'SETUP_FEE' as const, amount: 2490 },
+      { kind: 'SETUP_FEE' as const, amount: 1490 },
       { kind: 'HOSTING_MONTHLY' as const, amount: 349 },
       { kind: 'HOSTING_ANNUAL' as const, amount: 3490 },
     ],

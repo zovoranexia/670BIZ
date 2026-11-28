@@ -151,6 +151,10 @@ Yang perlu diketahui:
 - **Pesanan, faktur, dan langganan yang sudah ada tidak berubah.** Harga dikunci saat pesanan dibuat; hanya pesanan
   baru dan perpanjangan berikutnya yang memakai harga baru.
 - Hanya harga **USD** yang dipakai website dan faktur.
+- **Hosting managed ditagih di muka.** Faktur pertama (*Due up front*) berisi biaya setup, add-on sekali bayar, dan
+  **periode hosting pertama** (termasuk pengguna tambahan). Faktur hosting berulang otomatis baru terbit satu periode
+  setelah pesanan (sebulan atau setahun kemudian), jadi tidak ada tagihan ganda. *First-year total* di estimator sama
+  dengan yang benar-benar ditagih dalam 12 bulan pertama.
 - Paket baru bisa ditambahkan langsung di *Platform > Pricing > New plan*. Paket **tidak tampil dan tidak bisa dibeli**
   sebelum semua harga wajibnya terisi: lisensi sekali bayar untuk paket perpetual; biaya setup, hosting bulanan, dan
   hosting tahunan **serta jumlah pengguna yang termasuk** untuk paket managed. Kartu paket di backoffice menampilkan

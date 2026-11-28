@@ -121,7 +121,7 @@ describe('public plans and quote requests', () => {
     const est = estimate({ planKey: 'managed-business', interval: 'ANNUAL', userCount: 60, addons: { 'data-migration': 1, 'staff-training': 2 } });
     assert.equal(row.estimatedSetupFee.toFixed(2), (est.oneTimeCents / 100).toFixed(2));
     assert.equal(row.estimatedHostingFee.toFixed(2), (est.recurringCents / 100).toFixed(2));
-    assert.equal(row.estimatedSetupFee.toFixed(2), '1840.00');
+    assert.equal(row.estimatedSetupFee.toFixed(2), '1340.00');
     assert.equal(row.status, 'NEW');
     assert.deepEqual(row.addonKeys.sort(), ['data-migration', 'staff-training']);
     assert.ok(row.needsDataMigration && row.needsTraining && !row.needsGatewayIntegration);
@@ -361,8 +361,13 @@ describe('managed hybrid provisioning', () => {
     orderId = order.id;
     assert.equal(order.model, 'MANAGED_HYBRID');
     assert.equal(order.billingInterval, 'MONTHLY');
-    assert.equal(order.total.toFixed(2), (est.oneTimeCents / 100).toFixed(2), 'only setup + one-time items are on the order invoice');
-    assert.equal(order.total.toFixed(2), '1640.00');
+    // Managed hosting is billed in advance: the first invoice carries the one-time items AND the first hosting period.
+    assert.equal(order.total.toFixed(2), (est.dueNowCents / 100).toFixed(2), 'the order invoice is what the estimator calls "due up front"');
+    assert.equal(est.oneTimeCents, 114_000);
+    assert.equal(order.total.toFixed(2), '1318.80', '1140.00 setup and one-time items + 149.00 hosting + 29.80 for one started block of extra users');
+    const invoiced = await t.prisma.invoice.findFirstOrThrow({ where: { id: order.invoiceId! }, include: { lines: true } });
+    assert.ok(invoiced.lines.some((l) => /managed hosting \(monthly\)/.test(l.description)), 'the hosting period is a line of the first invoice');
+    assert.ok(invoiced.lines.some((l) => /Additional users/.test(l.description)), 'and so are the extra users');
 
     await payAndConfirm(co.body.payToken);
 

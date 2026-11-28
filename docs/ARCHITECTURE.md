@@ -102,7 +102,7 @@
 |---|---|---|
 | A1 | **Prisma 6.19** (stable). Prisma 8 is only at RC and changes the config model (`prisma.config.ts`). | Small: swap generator/config when 8 is GA. |
 | A2 | `packages/shared` is consumed as TypeScript source ("just-in-time"). Fine for Next.js and `tsx`; Phase 3 may add a build step for NestJS. | Minor build-config change. |
-| A3 | **Perpetual-license prices, hosting fees and add-ons are sample numbers** I invented ($1,490 / $2,990 one-time; $990 / $2,490 setup; $149 / $349 per month). | Edit `seed/platform.ts` or use the pricing admin in Phase 4. |
+| A3 | **Perpetual-license prices, hosting fees and add-ons are sample numbers** I invented ($1,490 / $2,990 one-time; $490 / $1,490 setup (lowered from $990 / $2,490); $149 / $349 per month). | Edit `seed/platform.ts` or use the pricing admin in Phase 4. |
 | A4 | **Tetum/Portuguese/Indonesian copy is machine-drafted** (plan names in the seed; full UI strings in Phase 2). | Needs native-speaker review before launch, especially Tetum. |
 | A5 | Seeded tax (`Sample Tax 10%`), income-tax and social-security rates, and Timor-Leste holidays are **placeholders**, not tax advice. | Must be configured/verified by the client's accountant. |
 | A6 | Typography: Inter + Nunito (closest free match to the rounded logo wordmark). | One-line `next/font` change. |
