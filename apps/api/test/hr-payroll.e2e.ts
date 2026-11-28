@@ -912,3 +912,74 @@ describe('cross-cutting', () => {
     assert.ok(n >= 4);
   });
 });
+
+// =============================================================================================================
+describe('review regressions', () => {
+  let eurBankId: string;
+
+  it('/hr/me returns only the caller\'s own leave balances, even for HR who hold leave:approve', async () => {
+    const self = await post(owner, '/hr/employees', { firstName: 'HrSelf', lastName: RUN, hireDate: '2020-01-01', userId: hr.userId }).expect(201);
+    const me = await get(hr.session, '/hr/me').expect(200);
+    assert.equal(me.body.employee.id, self.body.id);
+    assert.ok(me.body.leaveBalances.length > 0, 'own balances are granted lazily');
+    assert.ok(
+      me.body.leaveBalances.every((b: { employeeId: string }) => b.employeeId === self.body.id),
+      'no other employee\'s balance may appear in /hr/me',
+    );
+  });
+
+  it('money amounts beyond the column range are a 400, not a 500', async () => {
+    const huge = `1${'0'.repeat(19)}`;
+    const e = await post(hr.session, '/hr/employees', { firstName: 'Huge', lastName: RUN, hireDate: '2020-01-01', baseSalary: huge }).expect(400);
+    assert.equal(e.body.code, 'VALIDATION_ERROR');
+    const c = await post(staffA.session, '/hr/expense-claims', { title: 'huge', lines: [{ expenseDate: '2030-01-10', category: 'Taxi', amount: huge }] }).expect(400);
+    assert.equal(c.body.code, 'VALIDATION_ERROR');
+  });
+
+  it('a percentage component cannot be overridden above 100% for an employee', async () => {
+    const pc = await post(hr.session, '/hr/payroll/components', { name: `Bonus ${RUN}`, code: `BON${uid()}`.slice(0, 20), type: 'EARNING', calcMethod: 'PERCENT_OF_BASE', value: '10' }).expect(201);
+    const bad = await post(hr.session, '/hr/payroll/assignments', { employeeId: emp.Alice, componentId: pc.body.id, valueOverride: '5000', effectiveFrom: '2031-01-01' }).expect(400);
+    assert.equal(bad.body.code, 'INVALID_COMPONENT');
+    await post(hr.session, '/hr/payroll/assignments', { employeeId: emp.Alice, componentId: pc.body.id, valueOverride: '12.5', effectiveFrom: '2031-01-01' }).expect(201);
+  });
+
+  it('a run\'s pay date cannot be moved before the period start', async () => {
+    const r = await post(hr.session, '/hr/payroll/runs', { name: `Sep ${RUN}`, periodStart: '2031-09-01', periodEnd: '2031-09-30', payDate: '2031-10-01' }).expect(201);
+    const bad = await patch(hr.session, `/hr/payroll/runs/${r.body.id}`, { payDate: '2031-08-01' }).expect(400);
+    assert.equal(bad.body.code, 'INVALID_PERIOD');
+    await patch(hr.session, `/hr/payroll/runs/${r.body.id}`, { payDate: '2031-10-05' }).expect(200);
+  });
+
+  it('paying from a bank account in another currency is refused (claims and payroll)', async () => {
+    const eurAcct = await t.prisma.account.create({ data: { organizationId: orgId, code: '1030', name: 'EUR bank', type: 'ASSET' as never, subtype: 'BANK' as never } });
+    eurBankId = (await t.prisma.bankAccount.create({ data: { organizationId: orgId, accountId: eurAcct.id, name: 'EUR', currencyCode: 'EUR' } })).id;
+
+    const claim = await post(staffB.session, '/hr/expense-claims', { title: `Fx ${RUN}`, submit: true, lines: [{ expenseDate: '2030-01-10', category: 'Taxi', amount: '5' }] }).expect(201);
+    await post(accountant.session, `/hr/expense-claims/${claim.body.id}/approve`).expect(200);
+    const badClaim = await post(accountant.session, `/hr/expense-claims/${claim.body.id}/pay`, { bankAccountId: eurBankId }).expect(422);
+    assert.equal(badClaim.body.code, 'CURRENCY_MISMATCH');
+    await post(accountant.session, `/hr/expense-claims/${claim.body.id}/pay`, { bankAccountId: bankId }).expect(200);
+
+    const run = await post(hr.session, '/hr/payroll/runs', { name: `Jul ${RUN}`, periodStart: '2031-07-01', periodEnd: '2031-07-31', payDate: '2031-08-01' }).expect(201);
+    await post(hr.session, `/hr/payroll/runs/${run.body.id}/calculate`).expect(200);
+    await post(owner, `/hr/payroll/runs/${run.body.id}/approve`).expect(200);
+    await post(accountant.session, `/hr/payroll/runs/${run.body.id}/post`).expect(200);
+    const badRun = await post(owner, `/hr/payroll/runs/${run.body.id}/pay`, { bankAccountId: eurBankId }).expect(422);
+    assert.equal(badRun.body.code, 'CURRENCY_MISMATCH');
+    assert.equal((await get(owner, `/hr/payroll/runs/${run.body.id}`).expect(200)).body.status, 'APPROVED', 'a refused payment leaves the run approved');
+    await post(owner, `/hr/payroll/runs/${run.body.id}/pay`, { bankAccountId: bankId }).expect(200);
+  });
+
+  it('approve racing cancel never leaves a cancelled request with days still deducted', async () => {
+    const lt = await post(hr.session, '/hr/leave/types', { name: `Cancel race ${RUN}`, code: `CR${uid()}`.slice(0, 18), defaultDaysPerYear: '50', isPaid: true }).expect(201);
+    for (let i = 0; i < 6; i++) {
+      const day = addDays(mondayOnOrAfter('2032-02-02'), i * 7);
+      const req = await post(hr.session, '/hr/leave/requests', { employeeId: emp.Cara, leaveTypeId: lt.body.id, startDate: day, endDate: day }).expect(201);
+      await Promise.all([post(owner, `/hr/leave/requests/${req.body.id}/approve`), post(hr.session, `/hr/leave/requests/${req.body.id}/cancel`)]);
+    }
+    const reqs = await t.prisma.leaveRequest.findMany({ where: { employeeId: emp.Cara, leaveTypeId: lt.body.id } });
+    const expected = reqs.filter((r) => r.status === 'APPROVED').length;
+    const bal = await t.prisma.leaveBalance.findFirstOrThrow({ where: { employeeId: emp.Cara, leaveTypeId: lt.body.id, year: 2032 } });
+    assert.equal(bal.used.toFixed(2), `${expected}.00`, 'used days equal the approved requests only');
+  });
+});

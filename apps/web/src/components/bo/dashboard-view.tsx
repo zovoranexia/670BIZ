@@ -168,7 +168,7 @@ export function DashboardView() {
                   ariaLabel={t('pipeline.title')}
                   xKey="name"
                   height={180}
-                  data={d.pipeline.map((p) => ({ name: p.name, value: Number(p.value) }))}
+                  data={d.pipeline.map((p) => ({ name: p.name, value: Number(p.weighted) }))}
                   series={[{ key: 'value', label: t('pipeline.weighted') }]}
                   format={compact}
                 />

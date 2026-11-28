@@ -32,7 +32,9 @@ export class NumberingService {
       UPDATE "NumberSequence" s SET
         "nextNumber" = CASE
           WHEN s."resetPeriod" = 'NEVER' THEN s."nextNumber" + 1
-          WHEN s."lastResetKey" = (CASE s."resetPeriod" WHEN 'YEARLY' THEN ${yearKey} ELSE ${monthKey} END) THEN s."nextNumber" + 1
+          -- NULL = the reset period was just switched on for a sequence that is already in use: adopt the current
+          -- period and keep counting (restarting would re-issue numbers that already exist).
+          WHEN s."lastResetKey" IS NULL OR s."lastResetKey" = (CASE s."resetPeriod" WHEN 'YEARLY' THEN ${yearKey} ELSE ${monthKey} END) THEN s."nextNumber" + 1
           ELSE 2 END,
         "lastResetKey" = CASE s."resetPeriod" WHEN 'NEVER' THEN s."lastResetKey" WHEN 'YEARLY' THEN ${yearKey} ELSE ${monthKey} END,
         "updatedAt" = now()

@@ -163,7 +163,7 @@ export class ProjectsService {
     const db = this.prisma.tenant(ctx.orgId);
     await this.checkRefs(ctx, db, b);
     const billingType = b.billingType ?? 'NON_BILLABLE';
-    if (billingType === 'FIXED_PRICE' && b.fixedPrice === undefined) throw badRequest('FIXED_PRICE_REQUIRED', 'A fixed-price project needs a fixed price');
+    if (billingType === 'FIXED_PRICE' && (b.fixedPrice === undefined || b.fixedPrice === null)) throw badRequest('FIXED_PRICE_REQUIRED', 'A fixed-price project needs a fixed price');
     const id = await db.$transaction(async (tx) => {
       const code = b.code ?? (await this.numbering.next(tx as never, ctx.orgId, 'PROJECT'));
       const p = await tx.project.create({

@@ -35,6 +35,7 @@ export class QuotesService {
     const lines = await this.invoices.prepareLines(db, dto.lines);
     const totals = computeTotals(lines);
     const issueDate = toDate(dto.issueDate ?? todayStr());
+    if (dto.expiryDate && toDate(dto.expiryDate) < issueDate) throw badRequest('INVALID_EXPIRY_DATE', 'The expiry date cannot be before the issue date');
     const quote = await db.$transaction(async (tx) => {
       const number = await this.numbering.next(tx as never, ctx.orgId, 'QUOTE', issueDate);
       return tx.quote.create({
@@ -52,7 +53,11 @@ export class QuotesService {
     if (!q) throw notFound('Quote');
     if (q.status !== 'DRAFT') throw conflict('QUOTE_NOT_DRAFT', 'Only draft quotes can be edited');
     const data: Record<string, unknown> = {};
+    if (dto.issueDate) data.issueDate = toDate(dto.issueDate);
     if (dto.expiryDate) data.expiryDate = toDate(dto.expiryDate);
+    const finalIssue = (data.issueDate as Date | undefined) ?? q.issueDate;
+    const finalExpiry = (data.expiryDate as Date | undefined) ?? q.expiryDate;
+    if (finalExpiry && finalExpiry < finalIssue) throw badRequest('INVALID_EXPIRY_DATE', 'The expiry date cannot be before the issue date');
     for (const k of ['reference', 'notes', 'terms'] as const) if (dto[k] !== undefined) data[k] = dto[k];
     if (dto.lines) {
       const lines = await this.invoices.prepareLines(db, dto.lines);
@@ -101,8 +106,12 @@ export class QuotesService {
     if (q.expiryDate && q.expiryDate < toDate(todayStr()) && q.status !== 'ACCEPTED') throw conflict('QUOTE_EXPIRED', 'This quote has expired');
     if (!['SENT', 'VIEWED', 'ACCEPTED'].includes(q.status)) throw conflict('QUOTE_FINAL', 'This quote can no longer be accepted');
     if (q.status !== 'ACCEPTED') {
-      await this.prisma.quote.update({ where: { id: q.id }, data: { status: 'ACCEPTED', acceptedAt: new Date() } });
-      await this.webhooks.emit(q.organizationId, 'quote.accepted', { quoteId: q.id, number: q.number }, `quote.accepted:${q.id}`);
+      // Conditional claim: a staff decline / expiry / conversion that lands between the read above and this write must win.
+      const claimed = await this.prisma.quote.updateMany({ where: { id: q.id, status: { in: ['SENT', 'VIEWED'] } }, data: { status: 'ACCEPTED', acceptedAt: new Date() } });
+      if (claimed.count !== 1) {
+        const now = await this.prisma.quote.findUnique({ where: { id: q.id }, select: { status: true } });
+        if (now?.status !== 'ACCEPTED') throw conflict('QUOTE_FINAL', 'This quote can no longer be accepted');
+      } else await this.webhooks.emit(q.organizationId, 'quote.accepted', { quoteId: q.id, number: q.number }, `quote.accepted:${q.id}`);
     }
     return { number: q.number, status: 'ACCEPTED' };
   }
@@ -130,8 +139,13 @@ export class QuotesService {
       contactId: q.contactId, currencyCode: q.currencyCode, reference: q.number, notes: q.notes ?? undefined, terms: q.terms ?? undefined, shippingAmount: '0', issue: false,
       lines: q.lines.map((l) => ({ productId: l.productId ?? undefined, description: l.description, quantity: l.quantity.toString(), unit: l.unit ?? undefined, unitPrice: l.unitPrice.toString(), discountPercent: l.discountPercent.toString(), taxRateId: l.taxRateId ?? undefined })),
     }, { source: 'QUOTE' });
-    const claimed = await db.quote.updateMany({ where: { id, convertedInvoiceId: null }, data: { status: 'CONVERTED', convertedInvoiceId: invoice.id } });
-    if (claimed.count !== 1) throw conflict('ALREADY_CONVERTED', 'This quote was already converted');
+    // The claim re-checks the status: a decline (or a second convert) that landed since the read above must win.
+    const claimed = await db.quote.updateMany({ where: { id, convertedInvoiceId: null, status: { in: ['SENT', 'VIEWED', 'ACCEPTED', 'DRAFT'] } }, data: { status: 'CONVERTED', convertedInvoiceId: invoice.id } });
+    if (claimed.count !== 1) {
+      await this.invoices.void(ctx, invoice.id, 'Quote conversion cancelled').catch(() => undefined); // do not leave an orphan draft behind
+      const now = await db.quote.findUnique({ where: { id }, select: { convertedInvoiceId: true } });
+      throw now?.convertedInvoiceId ? conflict('ALREADY_CONVERTED', 'This quote was already converted') : conflict('QUOTE_FINAL', 'The quote status changed; reload and try again');
+    }
     return { quoteId: id, invoice };
   }
 }
@@ -189,7 +203,10 @@ export class CreditNotesService {
     const db = this.prisma.tenant(ctx.orgId);
     const amount = D(dto.amount);
     return db.$transaction(async (tx) => {
-      const cn = await tx.creditNote.findUnique({ where: { id } });
+      // Row-lock the credit note before reading its balance: two concurrent applies (same or different invoices)
+      // would otherwise both see the full balance and credit it twice.
+      const rows = await tx.$queryRaw<{ id: string; status: string; balance: Dec; amountApplied: Dec; contactId: string }[]>`SELECT "id","status"::text AS status,"balance","amountApplied","contactId" FROM "CreditNote" WHERE "id" = ${id} AND "organizationId" = ${ctx.orgId} FOR UPDATE`;
+      const cn = rows[0];
       if (!cn || !['ISSUED', 'PARTIALLY_APPLIED'].includes(cn.status)) throw conflict('CREDIT_NOTE_NOT_APPLICABLE', 'Credit note is not available to apply');
       const inv = await this.invoices.lock(tx, ctx.orgId, dto.invoiceId);
       if (inv.contactId !== cn.contactId) throw badRequest('CONTACT_MISMATCH', 'Credit note and invoice belong to different customers');

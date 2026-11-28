@@ -12,7 +12,7 @@ import { errorKind } from '@/lib/http';
 import { useAuthActions } from '@/lib/session';
 import { loginSchema, registerSchema, type LoginValues, type RegisterValues } from '@/lib/schemas';
 
-function PasswordInput(props: React.ComponentProps<typeof Input> & { showLabel: string; hideLabel: string }) {
+export function PasswordInput(props: React.ComponentProps<typeof Input> & { showLabel: string; hideLabel: string }) {
   const { showLabel, hideLabel, ...rest } = props;
   const [show, setShow] = useState(false);
   return (
@@ -66,7 +66,7 @@ export function LoginForm() {
         {(a) => <PasswordInput {...a} showLabel={t('showPassword')} hideLabel={t('hidePassword')} autoComplete="current-password" {...form.register('password')} />}
       </Field>
       <div className="text-right">
-        <Link href="/login" className="text-sm font-semibold text-brand-primary hover:underline">{t('forgotPassword')}</Link>
+        <Link href="/forgot-password" className="text-sm font-semibold text-brand-primary hover:underline">{t('forgotPassword')}</Link>
       </div>
       <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? t('signingIn') : t('signIn')}</Button>
       <p className="text-center text-sm text-muted-foreground">

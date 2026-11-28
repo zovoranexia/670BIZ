@@ -36,8 +36,8 @@ const journalBody = z.object({
   memo: z.string().trim().max(500).optional(),
   lines: z.array(z.object({
     account: z.string().min(1),
-    debit: z.coerce.string().regex(/^\d+(\.\d{1,4})?$/).optional(),
-    credit: z.coerce.string().regex(/^\d+(\.\d{1,4})?$/).optional(),
+    debit: z.coerce.string().regex(/^\d{1,15}(\.\d{1,4})?$/).optional(),
+    credit: z.coerce.string().regex(/^\d{1,15}(\.\d{1,4})?$/).optional(),
     description: z.string().max(300).optional(),
     contactId: z.string().optional(),
   })).min(2).max(200),
@@ -47,17 +47,19 @@ const JOURNAL_SOURCES = ['MANUAL', 'OPENING_BALANCE', 'INVOICE', 'CREDIT_NOTE', 
 const journalQuery = pageQuery.extend({ from: dateString.optional(), to: dateString.optional(), source: z.enum(JOURNAL_SOURCES).optional() });
 
 const asOfQuery = z.object({ asOf: dateString.default(() => todayStr()), format: z.enum(['json', 'csv']).default('json') });
-const rangeQuery = z.object({ from: dateString, to: dateString, format: z.enum(['json', 'csv']).default('json') });
-const glQuery = rangeQuery.extend({ accountId: z.string().min(1) });
-const stmtQuery = rangeQuery.extend({ contactId: z.string().min(1) });
+const rangeFields = { from: dateString, to: dateString, format: z.enum(['json', 'csv']).default('json') };
+const orderedRange = { message: '"from" must not be after "to"', path: ['to'] };
+const rangeQuery = z.object(rangeFields).refine((q) => q.from <= q.to, orderedRange);
+const glQuery = z.object({ ...rangeFields, accountId: z.string().min(1) }).refine((q) => q.from <= q.to, orderedRange);
+const stmtQuery = z.object({ ...rangeFields, contactId: z.string().min(1) }).refine((q) => q.from <= q.to, orderedRange);
 
 const bankBody = z.object({
   name: z.string().trim().min(1).max(120),
   type: z.enum(['BANK', 'CASH', 'MOBILE_WALLET', 'CARD']).default('BANK'),
   bankName: z.string().max(120).optional(),
   accountNumber: z.string().max(60).optional(),
-  currencyCode: z.string().length(3).default('USD'),
-  openingBalance: z.coerce.string().regex(/^\d+(\.\d{1,4})?$/).default('0'),
+  currencyCode: z.string().length(3).toUpperCase().default('USD'),
+  openingBalance: z.coerce.string().regex(/^\d{1,15}(\.\d{1,4})?$/).default('0'),
   openingBalanceDate: dateString.optional(),
 });
 const periodBody = z.object({ name: z.string().trim().min(1).max(60), startDate: dateString, endDate: dateString }).refine((b) => b.endDate >= b.startDate, { message: 'End date must not be before the start date', path: ['endDate'] });
@@ -212,6 +214,9 @@ export class AccountingController {
   create_entry(@Ctx() ctx: AuthContext, @Body() b: z.infer<typeof journalBody>) {
     return this.prisma.tenant(ctx.orgId).$transaction(async (tx) => {
       await assertPeriodOpen(tx, ctx.orgId, toDate(b.date));
+      // Nested line writes are not tenant-scoped: a contact id of another organization would otherwise be linked.
+      const contactIds = [...new Set(b.lines.map((l) => l.contactId).filter((c): c is string => !!c))];
+      if (contactIds.length && (await tx.contact.count({ where: { id: { in: contactIds }, deletedAt: null } })) !== contactIds.length) throw badRequest('CONTACT_NOT_FOUND', 'Contact not found');
       return this.ledger.post(asLedgerTx(tx), { organizationId: ctx.orgId, date: toDate(b.date), memo: b.memo, sourceType: 'MANUAL', createdById: ctx.userId, lines: b.lines });
     });
   }
@@ -260,7 +265,12 @@ export class AccountingController {
     return this.prisma.tenant(ctx.orgId).$transaction(async (tx) => {
       const opening = D(b.openingBalance);
       const openingDate = toDate(b.openingBalanceDate ?? todayStr());
-      if (opening.gt(0)) await assertPeriodOpen(tx, ctx.orgId, openingDate);
+      if (opening.gt(0)) {
+        // Ledger amounts are base-currency only: an opening balance in another currency would be booked at face value.
+        const org = await tx.organization.findUniqueOrThrow({ where: { id: ctx.orgId }, select: { baseCurrencyCode: true } });
+        if (b.currencyCode.toUpperCase() !== org.baseCurrencyCode) throw unprocessable('FX_NOT_ENABLED', `Opening balances are posted in the base currency (${org.baseCurrencyCode}); multi-currency posting is not enabled yet`);
+        await assertPeriodOpen(tx, ctx.orgId, openingDate);
+      }
       const parent = await tx.account.findFirst({ where: { code: '1000' }, select: { id: true } });
       const last = await tx.account.findMany({ where: { type: 'ASSET', subtype: { in: ['CASH', 'BANK'] } }, select: { code: true }, orderBy: { code: 'desc' }, take: 1 });
       const taken = new Set((await tx.account.findMany({ select: { code: true } })).map((a) => a.code));
@@ -399,7 +409,8 @@ export class AccountingController {
 
   private csv(res: Response, filename: string, body: string) {
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    // Account codes are free text: keep the header value to safe characters (quotes, CR/LF and non-Latin-1 would break or throw).
+    res.setHeader('Content-Disposition', `attachment; filename="${filename.replace(/[^A-Za-z0-9._-]/g, '_')}"`);
     return body;
   }
 }

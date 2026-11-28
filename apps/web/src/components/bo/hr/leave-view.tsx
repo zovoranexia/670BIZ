@@ -106,7 +106,7 @@ export function LeaveView() {
 
 function MyBalances() {
   const t = useTranslations('bo.hr');
-  const year = new Date().getFullYear();
+  const year = Number(todayIso().slice(0, 4));
   const q = useResource<Balance[]>('hr-balances', `/hr/leave/balances?year=${year}`);
   if (q.isError || !q.data || q.data.length === 0) return null;
   return (
@@ -308,10 +308,10 @@ function LeaveRequestSheet({ open, onOpenChange }: { open: boolean; onOpenChange
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id="lr-start" label={t('leave.startDate')} required error={errors.startDate}>
-            {(aria) => <Input {...aria} type="date" value={v.startDate} onChange={(e) => set({ startDate: e.target.value, endDate: v.endDate < e.target.value ? e.target.value : v.endDate })} />}
+            {(aria) => <Input {...aria} type="date" value={v.startDate} onChange={(e) => set({ startDate: e.target.value, endDate: v.isHalfDay || v.endDate < e.target.value ? e.target.value : v.endDate })} />}
           </Field>
           <Field id="lr-end" label={t('leave.endDate')} required error={errors.endDate}>
-            {(aria) => <Input {...aria} type="date" value={v.endDate} min={v.startDate} onChange={(e) => set({ endDate: e.target.value })} />}
+            {(aria) => <Input {...aria} type="date" value={v.endDate} min={v.startDate} disabled={v.isHalfDay} onChange={(e) => set({ endDate: e.target.value })} />}
           </Field>
         </div>
         <CheckField id="lr-half" label={t('leave.halfDay')} checked={v.isHalfDay} onChange={(on) => set({ isHalfDay: on, endDate: on ? v.startDate : v.endDate })} />
@@ -336,7 +336,7 @@ function LeaveRequestSheet({ open, onOpenChange }: { open: boolean; onOpenChange
 function CalendarPanel() {
   const t = useTranslations('bo.hr');
   const locale = useLocale();
-  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
+  const [month, setMonth] = useState(todayIso().slice(0, 7));
   const valid = /^\d{4}-(0[1-9]|1[0-2])$/.test(month);
   const [y, m] = month.split('-').map(Number) as [number, number];
   const first = new Date(Date.UTC(y, m - 1, 1));
@@ -430,7 +430,7 @@ function BalancesPanel() {
   const tc = useTranslations('bo.common');
   const canTypes = useCan('leave:manage_types');
   const confirm = useConfirm();
-  const [year, setYear] = useState(new Date().getFullYear());
+  const [year, setYear] = useState(Number(todayIso().slice(0, 4)));
   const [adjust, setAdjust] = useState<Balance | null>(null);
   const q = useResource<Balance[]>('hr-balances', `/hr/leave/balances?year=${year}`, [year]);
   const allocate = useApiMutation<boolean>({ resource: 'hr-balances', successMessage: (r) => t('leave.allocated', { count: (r as unknown as { created: number }).created }), mutationFn: (carryOver) => api('/hr/leave/balances/allocate', { method: 'POST', body: { year, carryOver } }) });
@@ -527,7 +527,7 @@ function HolidaysPanel() {
   const locale = useLocale();
   const canTypes = useCan('leave:manage_types');
   const confirm = useConfirm();
-  const [year, setYear] = useState(new Date().getFullYear());
+  const [year, setYear] = useState(Number(todayIso().slice(0, 4)));
   const [open, setOpen] = useState(false);
   const q = useResource<Holiday[]>('hr-holidays', `/hr/leave/holidays?year=${year}`, [year]);
   const add = useApiMutation<Record<string, unknown>>({ resource: ['hr-holidays', 'hr-leave-calendar', 'hr-leave-preview'], silentError: true, successMessage: tc('toast.created'), mutationFn: (body) => api('/hr/leave/holidays', { method: 'POST', body }) });

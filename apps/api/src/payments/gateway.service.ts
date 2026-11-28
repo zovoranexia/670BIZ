@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Prisma, type GatewayProvider } from '@prisma/client';
 import type { AuthContext } from '../common/auth-context.js';
@@ -9,7 +10,7 @@ import { InvoicePaymentsService } from '../invoicing/invoice-payments.service.js
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ManualGatewayAdapter } from './adapters/manual.adapter.js';
 import { PayPalAdapter } from './adapters/paypal.adapter.js';
-import { StripeAdapter } from './adapters/stripe.adapter.js';
+import { StripeAdapter, ZERO_DECIMAL } from './adapters/stripe.adapter.js';
 import { WebhookSignatureError, type GatewayConfigRuntime, type PaymentGatewayAdapter } from './gateway.types.js';
 
 const PAYABLE = ['SENT', 'VIEWED', 'PARTIALLY_PAID', 'OVERDUE'];
@@ -95,18 +96,25 @@ export class GatewayService {
     if (!inv || !PAYABLE.includes(inv.status) || !D(inv.balanceDue).isPositive()) throw conflict('INVOICE_NOT_PAYABLE', 'This invoice cannot be paid');
     const configRow = await db.paymentGatewayConfig.findFirst({ where: { id: input.configId, isActive: true } });
     if (!configRow) throw badRequest('GATEWAY_NOT_AVAILABLE', 'That payment method is not available');
+    if (configRow.supportedCurrencies.length && !configRow.supportedCurrencies.includes(inv.currencyCode)) throw badRequest('GATEWAY_NOT_AVAILABLE', 'That payment method is not available');
     const config = this.toRuntime(configRow);
     const adapter = this.adapter(config.provider);
     const amount = D(inv.balanceDue);
-    const idempotencyKey = `paylink:${input.payLinkId}:${config.id}:${amount.toFixed(4)}`;
+    const baseKey = `paylink:${input.payLinkId}:${config.id}:${amount.toFixed(4)}`;
 
-    const existing = await db.gatewayTransaction.findFirst({ where: { idempotencyKey } });
-    if (existing && ['INITIATED', 'PENDING'].includes(existing.status) && existing.response) {
-      return { transactionId: existing.id, ...(existing.response as Record<string, unknown>), reused: true };
-    }
-    let tx = existing;
+    // One OPEN transaction per (pay link, gateway, amount): re-clicking returns it. A transaction that already
+    // settled (or failed) is never reused: the invoice may have been refunded and be payable again for the same
+    // amount, and a reused settled transaction would swallow the new payment (settlement is idempotent per transaction).
+    const open = await db.gatewayTransaction.findFirst({ where: { idempotencyKey: { startsWith: baseKey }, status: { in: ['INITIATED', 'PENDING'] } }, orderBy: { createdAt: 'desc' } });
+    if (open?.response) return { transactionId: open.id, ...(open.response as Record<string, unknown>), reused: true };
+    let tx = open;
+    let idempotencyKey = open?.idempotencyKey ?? baseKey;
     try {
-      tx ??= await db.gatewayTransaction.create({ data: { gatewayConfigId: config.id, provider: config.provider, type: 'CHARGE', status: 'INITIATED', amount, currencyCode: inv.currencyCode, idempotencyKey, request: { invoiceId: inv.id, payLinkId: input.payLinkId } } as never });
+      if (!tx) {
+        const earlier = await db.gatewayTransaction.count({ where: { idempotencyKey: { startsWith: baseKey } } });
+        idempotencyKey = earlier ? `${baseKey}:${randomUUID()}` : baseKey;
+        tx = await db.gatewayTransaction.create({ data: { gatewayConfigId: config.id, provider: config.provider, type: 'CHARGE', status: 'INITIATED', amount, currencyCode: inv.currencyCode, idempotencyKey, request: { invoiceId: inv.id, payLinkId: input.payLinkId } } as never });
+      }
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') tx = await db.gatewayTransaction.findFirst({ where: { idempotencyKey } });
       else throw e;
@@ -135,14 +143,16 @@ export class GatewayService {
    * webhook): the payment is created under key `gw:<transactionId>`, so it is
    * applied exactly once, and only then is the transaction marked SUCCEEDED.
    */
-  async settle(organizationId: string, transactionId: string, opts: { bankAccountId?: string; userId?: string; reference?: string } = {}) {
+  async settle(organizationId: string, transactionId: string, opts: { bankAccountId?: string; userId?: string; reference?: string; fromProvider?: boolean } = {}) {
     const db = this.prisma.tenant(organizationId);
     const tx = await db.gatewayTransaction.findUnique({ where: { id: transactionId } });
     if (!tx) throw notFound('Gateway transaction');
     const invoiceId = (tx.request as { invoiceId?: string } | null)?.invoiceId;
     if (!invoiceId) throw badRequest('NO_INVOICE', 'Transaction is not linked to an invoice');
     if (tx.status === 'SUCCEEDED' && tx.paymentId) return { paymentId: tx.paymentId, created: false };
-    if (['FAILED', 'CANCELLED'].includes(tx.status)) throw conflict('TRANSACTION_CLOSED', `Transaction is ${tx.status.toLowerCase()}`);
+    // A signature-verified provider "succeeded" outranks an earlier failure: Stripe Checkout reports every declined card
+    // as payment_failed and lets the payer retry in the same session, so FAILED may still end in a real charge.
+    if (tx.status === 'CANCELLED' || (tx.status === 'FAILED' && !opts.fromProvider)) throw conflict('TRANSACTION_CLOSED', `Transaction is ${tx.status.toLowerCase()}`);
 
     const config = await db.paymentGatewayConfig.findUniqueOrThrow({ where: { id: tx.gatewayConfigId } });
     const method = ({ STRIPE: 'STRIPE', PAYPAL: 'PAYPAL', BANK_TRANSFER: 'BANK_TRANSFER', LOCAL_QR: 'LOCAL_QR', E_WALLET: 'E_WALLET', CASH: 'CASH' } as const)[config.provider];
@@ -150,7 +160,7 @@ export class GatewayService {
     const result = await this.payments.apply({
       organizationId, invoiceId, amount: tx.amount, method, gatewayConfigId: config.id, bankAccountId: opts.bankAccountId, payLinkId, reference: opts.reference ?? tx.externalId ?? undefined, idempotencyKey: `gw:${tx.id}`, createdById: opts.userId,
     });
-    await db.gatewayTransaction.updateMany({ where: { id: tx.id, status: { in: ['INITIATED', 'PENDING'] } }, data: { status: 'SUCCEEDED', paymentId: result.paymentId } });
+    await db.gatewayTransaction.updateMany({ where: { id: tx.id, status: { in: opts.fromProvider ? ['INITIATED', 'PENDING', 'FAILED'] : ['INITIATED', 'PENDING'] } }, data: { status: 'SUCCEEDED', paymentId: result.paymentId, failureReason: null } });
     await this.prisma.invoiceAccessLog.create({ data: { organizationId, invoiceId, payLinkId, action: 'PAYMENT_SUCCEEDED' } });
     return { paymentId: result.paymentId, created: result.created };
   }
@@ -228,8 +238,11 @@ export class GatewayService {
       return 'processed';
     }
     // SUCCEEDED: the amount the provider says it collected must equal what we asked for.
-    if (event.amount && !D(event.amount).equals(tx.amount)) throw conflict('AMOUNT_MISMATCH', `Provider amount ${event.amount} does not match expected ${tx.amount.toFixed(2)}`);
-    await this.settle(config.organizationId, tx.id);
+    if (event.currency && event.currency.toUpperCase() !== tx.currencyCode.toUpperCase()) throw conflict('CURRENCY_MISMATCH', `Provider currency ${event.currency} does not match expected ${tx.currencyCode}`);
+    // Providers charge whole minor units (cents) while invoice totals carry 4 decimals: allow half a minor unit of rounding.
+    const tolerance = ZERO_DECIMAL.has(tx.currencyCode.toUpperCase()) ? D('0.5') : D('0.005');
+    if (event.amount && D(event.amount).minus(tx.amount).abs().greaterThan(tolerance)) throw conflict('AMOUNT_MISMATCH', `Provider amount ${event.amount} does not match expected ${tx.amount.toFixed(2)}`);
+    await this.settle(config.organizationId, tx.id, { fromProvider: true });
     return 'processed';
   }
 }

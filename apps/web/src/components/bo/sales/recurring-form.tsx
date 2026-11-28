@@ -84,7 +84,7 @@ export function RecurringForm({ id }: { id?: string }) {
     resource: SALES_RESOURCES,
     silentError: true,
     mutationFn: () => {
-      const common = { name: name.trim(), frequency, intervalCount: Number(interval), daysUntilDue: Number(daysDue), autoSend, notes: notes.trim() || undefined, terms: terms.trim() || undefined, lines: linesToPayload(lines, { unit: false }) };
+      const common = { name: name.trim(), frequency, intervalCount: Number(interval), daysUntilDue: Number(daysDue), autoSend, notes: id ? notes.trim() : notes.trim() || undefined, terms: id ? terms.trim() : terms.trim() || undefined, lines: linesToPayload(lines, { unit: false }) };
       if (id) return api<{ id: string }>(`/recurring-invoices/${id}`, { method: 'PATCH', body: { ...common, nextRunDate: startDate, endDate: endDate || null, maxOccurrences: intOrNull(maxOcc) } });
       return api<{ id: string }>('/recurring-invoices', { method: 'POST', body: { ...common, contactId: contact!.id, startDate, endDate: endDate || undefined, maxOccurrences: intOrNull(maxOcc) ?? undefined } });
     },

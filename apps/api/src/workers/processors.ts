@@ -47,7 +47,9 @@ export class WorkerProcessors {
   async pdfInvoice(job: Job<{ organizationId: string; invoiceId: string }>) {
     const { organizationId, invoiceId } = job.data;
     return this.tracked('pdf', 'invoice', job, organizationId, async () => {
-      const { buffer, filename } = await this.pdf.invoicePdf(organizationId, invoiceId);
+      const { buffer, filename: rawName } = await this.pdf.invoicePdf(organizationId, invoiceId);
+      // The invoice number comes from an organization-configurable prefix ("../../x"): never let it pick the path.
+      const filename = rawName.replace(/[^\w.\- ]/g, '_');
       const storageKey = join(organizationId, 'invoices', filename);
       const full = join(this.env.STORAGE_LOCAL_PATH, storageKey);
       await mkdir(dirname(full), { recursive: true });

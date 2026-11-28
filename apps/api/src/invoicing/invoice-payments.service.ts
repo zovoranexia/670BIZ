@@ -169,13 +169,15 @@ export class InvoicePaymentsService {
     const db = this.prisma.tenant(ctx.orgId);
     const amount = D(dto.amount);
     const result = await db.$transaction(async (tx) => {
-      const p = await tx.payment.findUnique({ where: { id: paymentId }, include: { allocations: true, refunds: { select: { amount: true } } } });
+      const p = await tx.payment.findUnique({ where: { id: paymentId }, include: { allocations: true } });
       if (!p || p.direction !== 'INBOUND') throw notFound('Payment');
-      const refunded = p.refunds.reduce<Dec>((s, r) => s.plus(r.amount), ZERO);
-      if (amount.plus(refunded).greaterThan(p.amount)) throw unprocessable('REFUND_EXCEEDS_PAYMENT', 'Refund exceeds the amount paid');
       const alloc = p.allocations.find((a) => a.invoiceId);
       if (!alloc?.invoiceId) throw badRequest('NOT_AN_INVOICE_PAYMENT', 'Only invoice payments can be refunded here');
+      // Lock the invoice FIRST, then read what was already refunded: concurrent refunds of one payment serialize here
+      // and each sees the previous one (reading before the lock let two requests both pass the "not more than paid" check).
       const inv = await this.invoices.lock(tx, ctx.orgId, alloc.invoiceId);
+      const refunded = (await tx.payment.findMany({ where: { refundOfPaymentId: p.id }, select: { amount: true } })).reduce<Dec>((s, r) => s.plus(r.amount), ZERO);
+      if (amount.plus(refunded).greaterThan(p.amount)) throw unprocessable('REFUND_EXCEEDS_PAYMENT', 'Refund exceeds the amount paid');
       const bank = await tx.bankAccount.findFirstOrThrow({ where: { id: dto.bankAccountId ?? p.bankAccountId ?? '' } });
       const number = await this.numbering.next(tx as never, ctx.orgId, 'PAYMENT');
       const refund = await tx.payment.create({ data: { number, direction: 'OUTBOUND', contactId: p.contactId, bankAccountId: bank.id, method: p.method, status: 'COMPLETED', paymentDate: toDate(todayStr()), amount, currencyCode: p.currencyCode, reference: dto.reason, refundOfPaymentId: p.id, createdById: ctx.userId } as never });

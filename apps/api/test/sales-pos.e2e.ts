@@ -225,6 +225,16 @@ describe('a cash sale', () => {
     assert.equal(await levelOf(p1.id), stockBefore - 1, 'stock moved once');
   });
 
+  it('prints the receipt time in the organization time zone, not UTC', async () => {
+    const res = await sell(staff, sessionA, [{ productId: svc.id, quantity: 1 }], [{ method: 'CASH', amount: '25' }]).expect(201);
+    const org = await t.prisma.organization.findUniqueOrThrow({ where: { id: orgId }, select: { timezone: true } });
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: org.timezone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(res.body.createdAt));
+    const g = (type: string) => parts.find((p) => p.type === type)!.value;
+    const local = `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
+    const html = await t.http.get(`/api/pos/sales/${res.body.id}/receipt.html`).set(staff.auth).expect(200);
+    assert.ok(html.text.includes(`<td class="n">${local}</td>`), `receipt shows ${local} (${org.timezone})`);
+  });
+
   it('renders a printable 80mm receipt and escapes everything it prints', async () => {
     const res = await sell(staff, sessionA, [{ productId: evil.id, quantity: 1 }], [{ method: 'CASH', amount: '5' }]).expect(201);
     const html = await t.http.get(`/api/pos/sales/${res.body.id}/receipt.html`).set(staff.auth).expect(200);

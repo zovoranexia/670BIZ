@@ -158,7 +158,8 @@ export class FixedAssetsService {
     if (financial.length) {
       if (a.status === 'DISPOSED') throw conflict('ASSET_DISPOSED', 'A disposed asset cannot be changed');
       if (a._count.depreciation > 0) throw conflict('ASSET_HAS_DEPRECIATION', 'Depreciation terms cannot change once depreciation has been posted');
-      const acquired = await db.journalEntry.findFirst({ where: { postingKey: `ASSET_ACQ:${id}` }, select: { id: true } });
+      // The acquisition entry carries either `ASSET_ACQ:<id>` or, when the request had an idempotency key, `FA:<key>`; its sourceId is the asset in both cases.
+      const acquired = await db.journalEntry.findFirst({ where: { sourceType: 'TRANSACTION', sourceId: id }, select: { id: true } });
       if (acquired && (dto.purchaseCost !== undefined || dto.purchaseDate !== undefined)) throw conflict('ASSET_COST_POSTED', 'The purchase cost and date were posted to the ledger and cannot change');
       const cost = r4(String(dto.purchaseCost ?? a.purchaseCost));
       const salvage = r4(String(dto.salvageValue ?? a.salvageValue));

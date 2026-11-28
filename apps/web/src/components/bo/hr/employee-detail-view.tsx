@@ -307,7 +307,7 @@ function AssignmentsPanel({ employeeId }: { employeeId: string }) {
 
 function BalancesPanel({ employeeId }: { employeeId: string }) {
   const t = useTranslations('bo.hr');
-  const year = new Date().getFullYear();
+  const year = Number(todayIso().slice(0, 4));
   const q = useResource<Balance[]>('hr-balances', `/hr/leave/balances?employeeId=${employeeId}&year=${year}`);
   return (
     <Section title={`${t('detail.leaveBalances')} ${year}`}>

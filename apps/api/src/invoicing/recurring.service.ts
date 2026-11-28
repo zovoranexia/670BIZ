@@ -51,6 +51,7 @@ export class RecurringService {
     const db = this.prisma.tenant(ctx.orgId);
     if (!(await db.contact.findFirst({ where: { id: dto.contactId, deletedAt: null }, select: { id: true } }))) throw badRequest('CONTACT_NOT_FOUND', 'Customer not found');
     const org = await db.organization.findUniqueOrThrow({ where: { id: ctx.orgId }, select: { baseCurrencyCode: true } });
+    await this.invoices.prepareLines(db, dto.lines); // unknown products / tax rates fail now (400), not silently on every scheduled run
     return db.recurringInvoice.create({
       data: { name: dto.name, contactId: dto.contactId, frequency: dto.frequency, intervalCount: dto.intervalCount, startDate: toDate(dto.startDate), endDate: dto.endDate ? toDate(dto.endDate) : undefined, nextRunDate: toDate(dto.startDate), maxOccurrences: dto.maxOccurrences, daysUntilDue: dto.daysUntilDue, autoSend: dto.autoSend, currencyCode: dto.currencyCode ?? org.baseCurrencyCode, notes: dto.notes, terms: dto.terms, createdById: ctx.userId,
         lines: { create: dto.lines.map((l, i) => ({ position: i + 1, productId: l.productId, description: l.description, quantity: l.quantity, unitPrice: l.unitPrice, discountPercent: l.discountPercent ?? '0', taxRateId: l.taxRateId })) } } as never,
@@ -93,6 +94,7 @@ export class RecurringService {
       const end = dto.endDate === undefined ? r.endDate : data.endDate as Date | null;
       if (end && end < next) throw badRequest('INVALID_END_DATE', 'The end date cannot be before the next run date');
       if (dto.lines) {
+        await this.invoices.prepareLines(tx, dto.lines);
         await tx.recurringInvoiceLine.deleteMany({ where: { recurringInvoiceId: id } });
         await tx.recurringInvoiceLine.createMany({ data: dto.lines.map((l, i) => ({ recurringInvoiceId: id, position: i + 1, productId: l.productId, description: l.description, quantity: l.quantity, unitPrice: l.unitPrice, discountPercent: l.discountPercent ?? '0', taxRateId: l.taxRateId })) as never });
       }

@@ -67,7 +67,9 @@ export function QuoteForm({ id }: { id?: string }) {
     resource: SALES_RESOURCES,
     silentError: true,
     mutationFn: async ({ send }) => {
-      const body = { issueDate, expiryDate: expiryDate || undefined, reference: reference.trim() || undefined, notes: notes.trim() || undefined, terms: terms.trim() || undefined, lines: linesToPayload(lines) };
+      // On edit an emptied field must be sent as '' (undefined means "leave unchanged" in a PATCH).
+      const text = (v: string) => (id ? v.trim() : v.trim() || undefined);
+      const body = { issueDate, expiryDate: expiryDate || undefined, reference: text(reference), notes: text(notes), terms: text(terms), lines: linesToPayload(lines) };
       const saved = id ? await api<{ id: string }>(`/quotes/${id}`, { method: 'PATCH', body }) : await api<{ id: string }>('/quotes', { method: 'POST', body: { contactId: contact!.id, ...body } });
       if (send) await api(`/quotes/${saved.id}/send`, { method: 'POST' });
       return saved;

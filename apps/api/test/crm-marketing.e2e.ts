@@ -638,3 +638,64 @@ describe('contacts: filters, CSV import validation and export', () => {
     await t.http.get('/api/crm/owners').expect(401);
   });
 });
+
+// =============================================================================================================
+describe('review regressions: lead convert race, lead interactions, preview visibility, orphan custom fields', () => {
+  let org: TestOrg;
+  let support: TestUser;
+  let sales: TestUser;
+  let stageId: string;
+
+  before(async () => {
+    org = await createOrg('rev', ['CRM', 'MARKETING', 'PURCHASES']);
+    support = await addUser(org.orgId, org.slug, 'SUPPORT_AGENT', 'revsupport');
+    sales = await addUser(org.orgId, org.slug, 'SALES_CRM', 'revsales');
+    stageId = (await t.http.post('/api/crm/lead-stages').set(org.session.auth).send({ name: `${RUN} rev new`, type: 'OPEN', probability: 10 }).expect(201)).body.id;
+    await t.http.post('/api/crm/lead-stages').set(org.session.auth).send({ name: `${RUN} rev won`, type: 'WON' }).expect(201);
+  });
+
+  it('two simultaneous conversions of one lead create exactly one contact (the loser gets 409)', async () => {
+    const email = `race-${RUN}@example.test`;
+    const lead = await t.http.post('/api/crm/leads').set(org.session.auth).send({ name: `${RUN} racer`, email, stageId }).expect(201);
+    const results = await Promise.all([1, 2, 3].map(() => t.http.post(`/api/crm/leads/${lead.body.id}/convert`).set(org.session.auth).send({})));
+    const statuses = results.map((r) => r.status).sort();
+    assert.deepEqual(statuses, [200, 409, 409], `got ${statuses.join(',')}`);
+    const contacts = await t.prisma.contact.count({ where: { organizationId: org.orgId, email } });
+    assert.equal(contacts, 1, 'a double click must not create duplicate customers');
+    const row = await t.prisma.lead.findUniqueOrThrow({ where: { id: lead.body.id } });
+    assert.ok(row.convertedContactId);
+  });
+
+  it('interactions on a lead need lead:read (interaction:read alone is not enough)', async () => {
+    const lead = await t.http.post('/api/crm/leads').set(org.session.auth).send({ name: `${RUN} secret lead`, stageId }).expect(201);
+    await t.http.post('/api/crm/interactions').set(org.session.auth).send({ leadId: lead.body.id, type: 'NOTE', body: 'private pipeline note' }).expect(201);
+    await t.http.get('/api/crm/leads').set(support.session.auth).expect(403); // SUPPORT_AGENT has no lead permissions at all
+    await t.http.get('/api/crm/interactions').query({ leadId: lead.body.id }).set(support.session.auth).expect(403);
+    await t.http.post('/api/crm/interactions').set(support.session.auth).send({ leadId: lead.body.id, type: 'NOTE', body: 'x' }).expect(403);
+    // the contact timeline is still available to support
+    const contact = await t.http.post('/api/crm/contacts').set(org.session.auth).send({ name: `${RUN} support contact` }).expect(201);
+    await t.http.get('/api/crm/interactions').query({ contactId: contact.body.id }).set(support.session.auth).expect(200);
+  });
+
+  it('template preview with a contactId respects the supplier-only visibility rule of the contact list', async () => {
+    const supplier = await t.http.post('/api/crm/suppliers').set(org.session.auth).send({ name: `${RUN} only supplier`, email: `sup-${RUN}@example.test` }).expect(201);
+    assert.equal(supplier.body.isCustomer, false);
+    await t.http.post('/api/marketing/templates/preview').set(sales.session.auth).send({ body: 'Hi {{contact.name}} {{contact.email}}', contactId: supplier.body.id }).expect(404);
+    const ok = await t.http.post('/api/marketing/templates/preview').set(org.session.auth).send({ body: 'Hi {{contact.name}}', contactId: supplier.body.id }).expect(200);
+    assert.ok(ok.body.text.includes(`${RUN} only supplier`));
+  });
+
+  it('values of a deleted custom field are kept, and editing the record with them still works', async () => {
+    const def = await t.http.post('/api/crm/custom-fields').set(org.session.auth).send({ entityType: 'CONTACT', key: 'region', label: 'Region', type: 'TEXT' }).expect(201);
+    const contact = await t.http.post('/api/crm/contacts').set(org.session.auth).send({ name: `${RUN} cf`, customFields: { region: 'Dili' } }).expect(201);
+    await t.http.delete(`/api/crm/custom-fields/${def.body.id}`).set(org.session.auth).expect(204);
+    // the form sends back what it loaded, including the orphan value
+    await t.http.patch(`/api/crm/contacts/${contact.body.id}`).set(org.session.auth).send({ name: `${RUN} cf renamed`, customFields: { region: 'Dili' } }).expect(200);
+    // a client that omits it must not wipe it
+    const again = await t.http.patch(`/api/crm/contacts/${contact.body.id}`).set(org.session.auth).send({ customFields: {} }).expect(200);
+    assert.equal((again.body.customFields as Record<string, unknown>).region, 'Dili');
+    // but a NEW value for an undefined key is still refused
+    const bad = await t.http.patch(`/api/crm/contacts/${contact.body.id}`).set(org.session.auth).send({ customFields: { region: 'Baucau' } }).expect(400);
+    assert.equal(bad.body.code, 'CUSTOM_FIELD_INVALID');
+  });
+});

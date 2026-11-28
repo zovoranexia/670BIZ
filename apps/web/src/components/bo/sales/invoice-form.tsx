@@ -84,7 +84,8 @@ export function InvoiceForm({ id }: { id?: string }) {
     silentError: true,
     mutationFn: ({ issue }) => {
       const body = {
-        ...(id ? {} : { contactId: contact!.id }),
+        // Documents are posted in the base currency: say so explicitly, otherwise the API defaults to the customer's own currency.
+        ...(id ? {} : { contactId: contact!.id, currencyCode: options.data!.currencyCode }),
         issueDate,
         dueDate,
         reference: reference.trim(),

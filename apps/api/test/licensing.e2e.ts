@@ -993,3 +993,60 @@ describe('admin back-office', () => {
     await t.http.delete('/api/licensing/pricing/addons/nope').set(admin.auth).expect(404);
   });
 });
+
+// ================================================================== review regressions
+
+describe('review regressions', () => {
+  it('an Idempotency-Key cannot be replayed for a different purchase (plan, add-ons...) by the same buyer', async () => {
+    const email = `idem-diff-${uid()}@example.test`;
+    const key = `key-${uid()}-${uid()}`;
+    const first = await t.http.post('/api/public/orders').set('Idempotency-Key', key).send(checkoutBody(email)).expect(201);
+    // same key + same email + same purchase: replay
+    assert.deepEqual((await t.http.post('/api/public/orders').set('Idempotency-Key', key).send(checkoutBody(email)).expect(201)).body, first.body);
+    // same key + same email but another plan / add-ons: must not silently return the first order
+    const other = await t.http.post('/api/public/orders').set('Idempotency-Key', key).send(checkoutBody(email, { planKey: 'perpetual-enterprise' })).expect(409);
+    assert.equal(other.body.code, 'IDEMPOTENCY_KEY_REUSED');
+    assert.equal((await t.http.post('/api/public/orders').set('Idempotency-Key', key).send(checkoutBody(email, { addons: { 'extra-installation': 1 } })).expect(409)).body.code, 'IDEMPOTENCY_KEY_REUSED');
+    assert.equal(await t.prisma.licenseOrder.count({ where: { organizationId: platformId, contact: { email } } }), 1);
+  });
+
+  it('suspending a license twice (suspend, reactivate, suspend) emits a webhook for every transition', async () => {
+    const b = await buyPerpetual();
+    const hooks = () => t.prisma.webhookDelivery.findMany({ where: { endpointId: webhookEndpointId, event: 'license.revoked', payload: { path: ['data', 'licenseId'], equals: b.license.id } } });
+    await t.http.post(`/api/licensing/licenses/${b.license.id}/suspend`).set(admin.auth).send({ reason: 'first dispute' }).expect(200);
+    await t.http.post(`/api/licensing/licenses/${b.license.id}/reactivate`).set(admin.auth).send({}).expect(200);
+    await new Promise((r) => setTimeout(r, 5));
+    await t.http.post(`/api/licensing/licenses/${b.license.id}/suspend`).set(admin.auth).send({ reason: 'second dispute' }).expect(200);
+    const rows = await hooks();
+    assert.equal(rows.length, 2, 'the second suspension is not swallowed by the unique (endpoint, eventId) delivery key');
+    assert.deepEqual(rows.map((h) => (h.payload as { data: { reason: string } }).data.reason).sort(), ['first dispute', 'second dispute']);
+  });
+
+  it('a cancelled hosting subscription cannot be put back to ACTIVE (its recurring invoice stays cancelled)', async () => {
+    const buyer = await registerBuyer('cancelled-host');
+    const co = await t.http.post('/api/public/orders').send(checkoutBody(buyer.email, { planKey: 'managed-business', interval: 'ANNUAL' })).expect(201);
+    await payAndConfirm(co.body.payToken);
+    const order = await t.prisma.licenseOrder.findFirstOrThrow({ where: { number: co.body.orderNumber } });
+    const sub = await t.prisma.hostingSubscription.findFirstOrThrow({ where: { orderId: order.id } });
+    await t.http.patch(`/api/licensing/hosting/${sub.id}`).set(admin.auth).send({ status: 'CANCELLED' }).expect(200);
+    const back = await t.http.patch(`/api/licensing/hosting/${sub.id}`).set(admin.auth).send({ status: 'ACTIVE' }).expect(409);
+    assert.equal(back.body.code, 'SUBSCRIPTION_CANCELLED');
+    const row = await t.prisma.hostingSubscription.findUniqueOrThrow({ where: { id: sub.id }, include: { recurringInvoice: true } });
+    assert.equal(row.status, 'CANCELLED');
+    assert.equal(row.recurringInvoice!.status, 'CANCELLED');
+    // non-status edits of a cancelled subscription are still fine
+    await t.http.patch(`/api/licensing/hosting/${sub.id}`).set(admin.auth).send({ slaTier: 'gold' }).expect(200);
+  });
+
+  it('null / numeric dates are rejected instead of becoming 1970-01-01', async () => {
+    const b = await buyPerpetual();
+    const before = await t.prisma.license.findUniqueOrThrow({ where: { id: b.license.id } });
+    for (const bad of [null, 0, true, '']) {
+      await t.http.patch(`/api/licensing/licenses/${b.license.id}`).set(admin.auth).send({ updatesUntil: bad }).expect(400);
+    }
+    const after = await t.prisma.license.findUniqueOrThrow({ where: { id: b.license.id } });
+    assert.equal(after.updatesUntil.getTime(), before.updatesUntil.getTime());
+    await t.http.patch(`/api/licensing/licenses/${b.license.id}`).set(admin.auth).send({ updatesUntil: '2031-05-06' }).expect(200);
+    assert.equal(iso((await t.prisma.license.findUniqueOrThrow({ where: { id: b.license.id } })).updatesUntil), '2031-05-06');
+  });
+});

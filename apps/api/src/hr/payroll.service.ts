@@ -6,10 +6,10 @@ import type { AuthContext } from '../common/auth-context.js';
 import { badRequest, conflict, notFound, unprocessable } from '../common/errors.js';
 import { D, sum, ZERO, type Dec } from '../common/money.js';
 import { NumberingService } from '../common/numbering.service.js';
-import { paged, skipTake, todayStr, toDate } from '../common/pagination.js';
+import { paged, skipTake, toDate } from '../common/pagination.js';
 import { PrismaService, type TenantTx } from '../prisma/prisma.service.js';
 import { HrContextService } from './hr-context.service.js';
-import { countWeekdays, m4, ymd, ymdReq } from './hr-common.js';
+import { countWeekdays, m4, orgToday, ymd, ymdReq } from './hr-common.js';
 import { LeaveService } from './leave.service.js';
 import { calculatePayslip, type CalcComponent } from './payroll-calc.js';
 import type { assignAll, assignmentCreate, assignmentQuery, componentCreate, componentPatch, payrollSettings, payslipListQuery, runCreate, runListQuery, runPatch } from './hr.schemas.js';
@@ -165,9 +165,11 @@ export class PayrollService {
 
   async assign(ctx: AuthContext, b: z.infer<typeof assignmentCreate>) {
     const db = this.prisma.tenant(ctx.orgId);
-    const [emp, comp] = await Promise.all([db.employee.findFirst({ where: { id: b.employeeId, deletedAt: null }, select: { id: true } }), db.payComponent.findFirst({ where: { id: b.componentId }, select: { id: true } })]);
+    const [emp, comp] = await Promise.all([db.employee.findFirst({ where: { id: b.employeeId, deletedAt: null }, select: { id: true } }), db.payComponent.findFirst({ where: { id: b.componentId }, select: { id: true, calcMethod: true } })]);
     if (!emp) throw notFound('Employee');
     if (!comp) throw notFound('Pay component');
+    // An override of a percentage component is itself a percentage: 5000% of base would silently pay 50x the salary.
+    if (comp.calcMethod !== 'FIXED' && b.valueOverride && D(b.valueOverride).greaterThan(100)) throw badRequest('INVALID_COMPONENT', 'A percentage cannot exceed 100');
     if (b.effectiveTo && b.effectiveTo < b.effectiveFrom) throw badRequest('INVALID_DATES', 'The end date cannot be before the start date');
     const row = await this.prisma.employeePayComponent.create({ data: { employeeId: b.employeeId, componentId: b.componentId, valueOverride: b.valueOverride ?? null, effectiveFrom: toDate(b.effectiveFrom), effectiveTo: b.effectiveTo ? toDate(b.effectiveTo) : null } });
     return { id: row.id };
@@ -191,7 +193,7 @@ export class PayrollService {
   async runs(ctx: AuthContext, q: z.infer<typeof runListQuery>) {
     const db = this.prisma.tenant(ctx.orgId);
     const where: Prisma.PayrollRunWhereInput = { ...(q.status ? { status: q.status } : {}), ...(q.q ? { OR: [{ number: { contains: q.q, mode: 'insensitive' } }, { name: { contains: q.q, mode: 'insensitive' } }] } : {}) };
-    const [rows, total] = await Promise.all([db.payrollRun.findMany({ where, orderBy: [{ periodEnd: 'desc' }, { createdAt: 'desc' }], ...skipTake(q) }), db.payrollRun.count({ where })]);
+    const [rows, total] = await Promise.all([db.payrollRun.findMany({ where, orderBy: [{ periodEnd: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }], ...skipTake(q) }), db.payrollRun.count({ where })]);
     return paged(rows.map((r) => runDto(r)), total, q);
   }
 
@@ -219,8 +221,10 @@ export class PayrollService {
 
   private async checkBank(ctx: AuthContext, id: string | null | undefined) {
     if (!id) return;
-    const bank = await this.prisma.tenant(ctx.orgId).bankAccount.findFirst({ where: { id }, select: { isActive: true } });
+    const bank = await this.prisma.tenant(ctx.orgId).bankAccount.findFirst({ where: { id }, select: { isActive: true, currencyCode: true } });
     if (!bank || !bank.isActive) throw badRequest('INVALID_BANK_ACCOUNT', 'Choose an active bank or cash account');
+    const cfg = await this.hr.config(ctx.orgId);
+    if (bank.currencyCode !== cfg.currencyCode) throw unprocessable('CURRENCY_MISMATCH', `Payroll is paid in ${cfg.currencyCode} but the bank account is in ${bank.currencyCode}`);
   }
 
   async createRun(ctx: AuthContext, b: z.infer<typeof runCreate>) {
@@ -245,6 +249,7 @@ export class PayrollService {
     const end = b.periodEnd ?? ymdReq(cur.periodEnd);
     const periodChanged = start !== ymdReq(cur.periodStart) || end !== ymdReq(cur.periodEnd);
     if (periodChanged) await this.validatePeriod(ctx, start, end, id);
+    if ((b.payDate ?? ymdReq(cur.payDate)) < start) throw badRequest('INVALID_PERIOD', 'The pay date cannot be before the period start');
     await this.checkBank(ctx, b.bankAccountId);
     // Conditional update: a run that was approved a moment ago can no longer be edited.
     const done = await db.payrollRun.updateMany({
@@ -419,9 +424,10 @@ export class PayrollService {
       const bankId = b.bankAccountId ?? run.bankAccountId;
       const bank = bankId ? await tx.bankAccount.findFirst({ where: { id: bankId } }) : await tx.bankAccount.findFirst({ where: { isDefault: true, isActive: true } });
       if (!bank || !bank.isActive) throw badRequest('NO_BANK_ACCOUNT', 'Choose an active bank or cash account to pay from');
+      if (bank.currencyCode !== run.currencyCode) throw unprocessable('CURRENCY_MISMATCH', `The run is in ${run.currencyCode} but the bank account is in ${bank.currencyCode}`);
       const agg = await tx.payslip.aggregate({ where: { runId: id }, _sum: { netPay: true } });
       const net = D(agg._sum.netPay ?? 0);
-      const date = toDate(b.date ?? todayStr());
+      const date = toDate(b.date ?? orgToday((await this.hr.config(ctx.orgId)).timezone));
       if (net.greaterThan(0)) {
         await this.ledger.post(asLedgerTx(tx), {
           organizationId: ctx.orgId,

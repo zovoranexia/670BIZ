@@ -14,7 +14,7 @@ import { allowed, dayOf, out, parseSort } from './shared.js';
 type Db = TenantDb | TenantTx;
 type ProductData = Prisma.ProductUncheckedCreateInput;
 
-const MONEY = /^\d+(\.\d{1,4})?$/;
+const MONEY = /^\d{1,15}(\.\d{1,4})?$/;
 const SORT_KEYS = ['name', 'sku', 'salePrice', 'costPrice', 'createdAt'] as const;
 
 export interface ImportRowError {
@@ -452,7 +452,7 @@ export class ProductsService {
         else data[field] = v;
       }
       const effectiveType = type ?? ex?.type ?? 'PRODUCT';
-      if (effectiveType === 'SERVICE' && data.trackInventory === true) errs.push('Services cannot track inventory');
+      if (effectiveType === 'SERVICE' && (data.trackInventory === true || (data.trackInventory === undefined && ex?.trackInventory))) errs.push('Services cannot track inventory');
       if (has('taxRate')) {
         const id = taxByKey.get(cell('taxRate').toLowerCase());
         if (id) data.taxRateId = id;

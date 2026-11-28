@@ -31,9 +31,11 @@ export const exchangeRateQuery = pageQuery.extend({ fromCode: currencyCode.optio
 
 // ------------------------------------------------------------------ numbering
 export const numberingParams = z.object({ key: z.string().trim().regex(/^[A-Z][A-Z0-9_]{1,39}$/, 'Use UPPER_SNAKE_CASE') });
+/** Becomes part of document numbers, which are used in file names and Content-Disposition headers: no control characters, quotes or backslashes. */
+const numberAffix = z.string().trim().max(20).regex(/^[^\u0000-\u001f\u007f"\\]*$/, 'Control characters, quotes and backslashes are not allowed');
 export const numberingPatch = z.object({
-  prefix: z.string().trim().max(20).optional(),
-  suffix: z.string().trim().max(20).optional(),
+  prefix: numberAffix.optional(),
+  suffix: numberAffix.optional(),
   padding: z.number().int().min(1).max(12).optional(),
   resetPeriod: z.enum(['NEVER', 'YEARLY', 'MONTHLY']).optional(),
   /** May only move forward: lowering it could re-issue a number that already exists. */

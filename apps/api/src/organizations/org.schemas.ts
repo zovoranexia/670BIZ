@@ -14,7 +14,8 @@ export const orgPatch = z.object({
   registrationNumber: nullableStr(60),
   email: z.string().trim().toLowerCase().email().max(200).nullable().optional(),
   phone: nullableStr(40),
-  website: z.string().trim().url().max(200).nullable().optional(),
+  // http(s) only: the value is rendered as a link (portal, PDFs, e-mails); z.url() alone accepts javascript: and data:.
+  website: z.string().trim().max(200).refine((u) => /^https?:\/\//i.test(u) && URL.canParse(u), 'Use an http(s) URL').nullable().optional(),
   addressLine1: nullableStr(200),
   addressLine2: nullableStr(200),
   city: nullableStr(100),

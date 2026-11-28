@@ -37,7 +37,9 @@ export function PortalStatementView() {
   const [applied, setApplied] = useState(form);
   const invalid = form.from > form.to;
 
-  const qs = new URLSearchParams({ from: applied.from, to: applied.to, ...(applied.contactId ? { contactId: applied.contactId } : {}) }).toString();
+  // The select shows the first contact (by name) when nothing was chosen, so ask for exactly that one: the API's own default is a different order.
+  const contactId = applied.contactId || contacts[0]?.id;
+  const qs = new URLSearchParams({ from: applied.from, to: applied.to, ...(contactId ? { contactId } : {}) }).toString();
   const stmt = useResource<StatementData>(PORTAL, me.data ? `/portal/statement?${qs}` : null);
   const s = stmt.data;
 

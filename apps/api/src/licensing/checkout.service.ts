@@ -162,19 +162,21 @@ export class CheckoutService {
     if (!idempotencyKey) return strip(await this.checkoutOnce(orgId, b));
 
     const hash = this.crypto.sha256(`checkout:${idempotencyKey}`);
+    // Everything that decides what is bought (and for whom): a retry must repeat it exactly, otherwise the key is being reused.
+    const fingerprint = this.crypto.sha256(JSON.stringify([b.email, b.planKey, b.interval ?? null, b.userCount ?? 0, Object.entries(b.addons ?? {}).filter(([, q]) => q > 0).sort(([x], [y]) => (x < y ? -1 : 1)), b.domain ?? null]));
     const result = await this.prisma.$transaction(
       async (lock) => {
         await lock.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${hash}))`;
         const prior = await lock.activityLog.findFirst({ where: { organizationId: orgId, action: 'checkout.idempotency', entityType: 'IdempotencyKey', entityId: hash } });
         if (prior) {
-          const changes = prior.changes as { orderId?: string; email?: string } | null;
-          if (changes?.email !== b.email) throw conflict('IDEMPOTENCY_KEY_REUSED', 'This Idempotency-Key was already used for a different request');
+          const changes = prior.changes as { orderId?: string; email?: string; fingerprint?: string } | null;
+          if (changes?.email !== b.email || (changes?.fingerprint !== undefined && changes.fingerprint !== fingerprint)) throw conflict('IDEMPOTENCY_KEY_REUSED', 'This Idempotency-Key was already used for a different request');
           const order = await lock.licenseOrder.findFirst({ where: { id: changes?.orderId ?? '', organizationId: orgId }, include: { invoice: { select: { number: true, payLinks: { where: { revokedAt: null }, take: 1, orderBy: { createdAt: 'desc' }, select: { token: true } } } } } });
           const token = order?.invoice?.payLinks[0]?.token;
           if (order && order.invoice && token) return { orderId: order.id, orderNumber: order.number, invoiceNumber: order.invoice.number, payToken: token };
         }
         const created = await this.checkoutOnce(orgId, b);
-        await lock.activityLog.create({ data: { organizationId: orgId, action: 'checkout.idempotency', entityType: 'IdempotencyKey', entityId: hash, changes: { orderId: created.orderId, email: b.email } } });
+        await lock.activityLog.create({ data: { organizationId: orgId, action: 'checkout.idempotency', entityType: 'IdempotencyKey', entityId: hash, changes: { orderId: created.orderId, email: b.email, fingerprint } } });
         return created;
       },
       { timeout: 60_000, maxWait: 15_000 },

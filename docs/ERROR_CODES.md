@@ -10,7 +10,7 @@ Every error response has the same envelope; branch on `code`, never on the messa
 
 Besides the business codes below, every endpoint can return these platform errors: `VALIDATION_ERROR` (400, `details` lists the invalid fields), `UNAUTHORIZED` (401), `MISSING_PERMISSION` (403), `MODULE_DISABLED` (403), `NOT_FOUND` (404), and HTTP 429 when a rate limit is hit (`RATE_LIMITED` for an API key's own limit; see [API.md](API.md#rate-limits)).
 
-386 business codes. "Area" is the part of the API that raises it.
+389 business codes. "Area" is the part of the API that raises it.
 
 | Code | HTTP | Example message | Area |
 |---|---|---|---|
@@ -34,6 +34,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `ALREADY_HIRED` | 409 | This candidate has already been hired | hr |
 | `ALREADY_REVERSED` | 409 | This entry has already been reversed | accounting |
 | `AMOUNT_MISMATCH` | 409 | Provider amount ... does not match expected ... | payments |
+| `AMOUNT_TOO_LARGE` | 400 / 422 | The quantity or value of this stock movement is too large | inventory, purchasing |
 | `ARTIFACT_DOWNLOADED` | 409 | This artifact has been downloaded and is kept for the audit trail | licensing |
 | `ASSET_COST_POSTED` | 409 | The purchase cost and date were posted to the ledger and cannot change | accounting |
 | `ASSET_DISPOSED` | 409 | A disposed asset cannot be changed | accounting |
@@ -74,7 +75,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `COMPENSATION_FORBIDDEN` | 403 | Changing ... requires the compensation permission | hr |
 | `COMPONENT_IN_USE` | 409 | This component is assigned to employees or appears on payslips. Deactivate it instead. | hr |
 | `CONTACT_MISMATCH` | 400 | Credit note and invoice belong to different customers | invoicing |
-| `CONTACT_NOT_FOUND` | 400 | Supplier not found | accounting, invoicing, pos, work |
+| `CONTACT_NOT_FOUND` | 400 | Contact not found | accounting, invoicing, pos, work |
 | `CONTENT_REQUIRED` | 400 | Write a message or choose a template before sending | marketing |
 | `CONTRACT_CLOSED` | 409 | A terminated contract cannot be edited | work |
 | `CONTRACT_NOT_DRAFT` | 409 | Only draft contracts can be deleted. Terminate the contract instead. | work |
@@ -84,7 +85,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `CREDIT_NOTE_NOT_APPLICABLE` | 409 | Credit note is not available to apply | invoicing |
 | `CREDIT_NOTE_NOT_DRAFT` | 409 | Credit note was already issued | invoicing |
 | `CREDIT_NOTE_NOT_REFUNDABLE` | 409 | Only an issued credit note with a remaining balance can be refunded | invoicing |
-| `CURRENCY_MISMATCH` | 422 | The bank account is in ... but the bills are in ... | purchasing |
+| `CURRENCY_MISMATCH` | 409 / 422 | The claim is in ... but the bank account is in ... | hr, payments, purchasing |
 | `CUSTOM_FIELD_EXISTS` | 409 | A ... field with key "..." already exists | crm |
 | `CUSTOM_FIELD_INVALID` | 400 | Custom field validation failed | crm |
 | `CUSTOM_FIELD_OPTIONS` | 400 | Only SELECT / MULTI_SELECT fields have options | crm |
@@ -119,7 +120,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `EVENT_DATES_REQUIRED` | 400 | All-day events need a start date | work |
 | `EVENT_TIMES_REQUIRED` | 400 | Timed events need a start and an end time | work |
 | `FIXED_PRICE_REQUIRED` | 400 | A fixed-price project needs a fixed price | work |
-| `FX_NOT_ENABLED` | 422 | Postings are made in the base currency (...) | accounting, invoicing, purchasing, work |
+| `FX_NOT_ENABLED` | 422 | Opening balances are posted in the base currency (...); multi-currency posting is not enabled yet | accounting, invoicing, purchasing, work |
 | `GATEWAY_ERROR` | 400 | The payment provider could not start this payment. Please try again or choose another method. | payments |
 | `GATEWAY_NOT_AVAILABLE` | 400 | That payment method is not available | payments |
 | `GATEWAY_UNSUPPORTED` | 400 | No adapter for ... | payments |
@@ -155,6 +156,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `INVALID_END_DATE` | 400 | The end date cannot be before the next run date | invoicing |
 | `INVALID_EVENT_TIME` | 400 | The event cannot end before it starts | work |
 | `INVALID_EXPECTED_DATE` | 400 | The expected date cannot be before the order date | purchasing |
+| `INVALID_EXPIRY_DATE` | 400 | The expiry date cannot be before the issue date | invoicing |
 | `INVALID_GATEWAY` | 400 | provider and displayName are required | payments |
 | `INVALID_GROUP` | 400 | Customer group not found | crm, marketing |
 | `INVALID_HEAD` | 400 | Department head not found | hr |
@@ -217,7 +219,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `MEMBER_IS_MANAGER` | 409 | Change the project manager before removing this member | work |
 | `MILESTONE_NEEDS_PROJECT` | 400 | A milestone can only be set on a task that belongs to a project | work |
 | `MILESTONE_NOT_FOUND` | 400 | Milestone not found in this project | work |
-| `MISSING_PERMISSION` | 403 | Missing permission: ... | common, crm, hr, invoicing, pos, purchasing, support |
+| `MISSING_PERMISSION` | 403 | Missing permission: ... | common, crm, hr, invoicing, marketing, pos, purchasing, support |
 | `MODULE_DISABLED` | 403 | The ... module is disabled for this organization | common |
 | `MODULE_NOT_TOGGLEABLE` | 400 | The core module is always on and cannot be toggled | organizations |
 | `NEGATIVE_NET_PAY` | 422 | Some employees would receive negative net pay. Adjust their deductions and recalculate. | hr |
@@ -344,6 +346,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `SMS_NOT_CONFIGURED` | 422 | - | marketing |
 | `STAGE_IN_USE` | 409 | Move the leads out of this stage before changing its type | crm |
 | `SUBJECT_REQUIRED` | 400 | An e-mail campaign needs a subject | marketing |
+| `SUBSCRIPTION_CANCELLED` | 409 | A cancelled subscription cannot be reactivated; create a new order instead | licensing |
 | `SUBTASK_DEPTH` | 400 | Subtasks cannot have their own subtasks | work |
 | `SUBTASK_LOCKED` | 400 | A subtask follows its parent task; move the parent instead | work |
 | `SUPPLIER_BLOCKED` | 409 | Supplier "..." is blocked | purchasing |

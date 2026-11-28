@@ -65,6 +65,9 @@ export class HostingService {
     const db = this.prisma.tenant(ctx.orgId);
     const sub = await db.hostingSubscription.findUnique({ where: { id } });
     if (!sub) throw notFound('Hosting subscription');
+    // Cancelling also cancels the recurring hosting invoice; bringing the subscription back would leave an ACTIVE
+    // subscription that is never billed again, so a cancelled subscription is final (like a revoked license).
+    if (sub.status === 'CANCELLED' && b.status && b.status !== 'CANCELLED') throw conflict('SUBSCRIPTION_CANCELLED', 'A cancelled subscription cannot be reactivated; create a new order instead');
     const data: Prisma.HostingSubscriptionUncheckedUpdateInput = { ...b };
     const changed = b.status && b.status !== sub.status;
     if (changed && b.status === 'CANCELLED') {

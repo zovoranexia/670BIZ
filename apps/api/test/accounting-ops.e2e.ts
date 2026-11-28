@@ -825,3 +825,128 @@ describe('reports reflect the operations and export CSV', () => {
     assert.equal(foreign.body.code, 'ACCOUNT_NOT_FOUND');
   });
 });
+
+// =============================================================================================================
+describe('review regressions', () => {
+  let C: Env;
+  before(async () => {
+    C = await makeEnv('accc');
+    await t.prisma.account.createMany({
+      data: [
+        { organizationId: C.orgId, code: '1100', name: 'Accounts Receivable', type: 'ASSET', subtype: 'ACCOUNTS_RECEIVABLE', systemKey: 'ACCOUNTS_RECEIVABLE', isSystem: true },
+        { organizationId: C.orgId, code: '2000', name: 'Accounts Payable', type: 'LIABILITY', subtype: 'ACCOUNTS_PAYABLE', systemKey: 'ACCOUNTS_PAYABLE', isSystem: true },
+      ],
+    });
+  });
+  const acct = async (code: string) => (await t.prisma.account.findFirstOrThrow({ where: { organizationId: C.orgId, code } })).id;
+  const journal = (body: Record<string, unknown>) => t.http.post('/api/accounting/journal').set(C.owner.auth).send(body);
+
+  it('manual journal lines refuse a contact of another organization', async () => {
+    const foreignContact = await t.prisma.contact.create({ data: { organizationId: B.orgId, name: `Foreign ${RUN}`, isSupplier: true } });
+    const own = await t.prisma.contact.create({ data: { organizationId: C.orgId, name: `Own ${RUN}`, isSupplier: true } });
+    const lines = (contactId: string) => [{ account: C.acc['6100'], debit: '5' }, { account: C.acc['3010'], credit: '5', contactId }];
+    const res = await journal({ date: today(), lines: lines(foreignContact.id) }).expect(400);
+    assert.equal(res.body.code, 'CONTACT_NOT_FOUND');
+    assert.equal(await t.prisma.journalLine.count({ where: { contactId: foreignContact.id } }), 0, 'nothing was linked to the foreign contact');
+    const ok = (await journal({ date: today(), lines: lines(own.id) }).expect(201)).body;
+    assert.equal(await t.prisma.journalLine.count({ where: { entryId: ok.id, contactId: own.id } }), 1);
+  });
+
+  it('a supplier statement keeps its sign when the range has no movements', async () => {
+    const supplier = await t.prisma.contact.create({ data: { organizationId: C.orgId, name: `Supplier ${RUN}`, isSupplier: true, isCustomer: false } });
+    await journal({ date: '2020-02-10', memo: `Bill ${RUN}`, lines: [{ account: C.acc['6100'], debit: '100' }, { account: 'ACCOUNTS_PAYABLE', credit: '100', contactId: supplier.id }] }).expect(201);
+    const inRange = (await t.http.get(`/api/accounting/reports/statement?contactId=${supplier.id}&from=2020-02-01&to=2020-02-28`).set(C.owner.auth).expect(200)).body;
+    assert.equal(inRange.lines.length, 1);
+    assert.equal(inRange.closingBalance, '100.0000', 'we owe the supplier: positive in its own direction');
+    const later = (await t.http.get(`/api/accounting/reports/statement?contactId=${supplier.id}&from=2020-03-01&to=2020-03-31`).set(C.owner.auth).expect(200)).body;
+    assert.equal(later.lines.length, 0);
+    assert.equal(later.openingBalance, '100.0000');
+    assert.equal(later.closingBalance, '100.0000');
+  });
+
+  it('report ranges reject "from" after "to" (cash flow, general ledger, statement, P&L)', async () => {
+    const bad = 'from=2026-02-01&to=2026-01-01';
+    for (const path of ['cash-flow', 'profit-and-loss', `general-ledger?accountId=${C.bankAccountId}&`, 'statement?contactId=x&']) {
+      const url = `/api/accounting/reports/${path}${path.endsWith('&') ? '' : '?'}${bad}`;
+      const r = await t.http.get(url).set(C.owner.auth).expect(400);
+      assert.equal(r.body.code, 'VALIDATION_ERROR', path);
+    }
+  });
+
+  it('gross profit counts accounts by COST_OF_GOODS_SOLD subtype, not by code prefix', async () => {
+    const mk = async (code: string, subtype: string) => (await t.http.post('/api/accounting/accounts').set(C.owner.auth).send({ code, name: `${code} ${RUN}`, type: 'EXPENSE', subtype }).expect(201)).body;
+    const cogs = await mk('7500', 'COST_OF_GOODS_SOLD');
+    const opex = await mk('5500', 'OPERATING_EXPENSE');
+    await journal({ date: today(), lines: [{ account: C.bankAccountId, debit: '100' }, { account: C.acc['4010'], credit: '100' }] }).expect(201);
+    await journal({ date: today(), lines: [{ account: cogs.id, debit: '30' }, { account: opex.id, debit: '20' }, { account: C.acc['3010'], credit: '50' }] }).expect(201);
+    const pnl = (await t.http.get(`/api/accounting/reports/profit-and-loss?from=${today()}&to=${today()}`).set(C.owner.auth).expect(200)).body;
+    assert.equal(pnl.revenue.total, '100.0000');
+    assert.equal(pnl.grossProfit, '70.0000', 'only the 7500 COGS account is cost of goods sold');
+    assert.equal(pnl.netIncome, '45.0000', '100 revenue - 30 COGS - 20 opex - 5 rent from the first test');
+  });
+
+  it('a purchase posted with an idempotency key still locks the asset cost and date', async () => {
+    const res = (await t.http.post('/api/accounting/fixed-assets').set(C.owner.auth).send({ name: `Press ${RUN}`, purchaseDate: today(), purchaseCost: '500', usefulLifeMonths: 24, assetAccountId: C.acc['1500'], payFromBankAccountId: C.bank, idempotencyKey: idem() }).expect(201)).body;
+    const cost = await t.http.patch(`/api/accounting/fixed-assets/${res.id}`).set(C.owner.auth).send({ purchaseCost: '900' }).expect(409);
+    assert.equal(cost.body.code, 'ASSET_COST_POSTED');
+    await t.http.patch(`/api/accounting/fixed-assets/${res.id}`).set(C.owner.auth).send({ purchaseDate: `${ym(-1)}-02` }).expect(409);
+    assert.equal(Dec((await t.prisma.fixedAsset.findUniqueOrThrow({ where: { id: res.id } })).purchaseCost).toFixed(4), '500.0000');
+    const ok = (await t.http.patch(`/api/accounting/fixed-assets/${res.id}`).set(C.owner.auth).send({ usefulLifeMonths: 12 }).expect(200)).body;
+    assert.equal(ok.schedule.length, 12);
+  });
+
+  it('opening balance of a foreign-currency bank account is refused; currency codes are upper-cased', async () => {
+    const r = await t.http.post('/api/accounting/bank-accounts').set(C.owner.auth).send({ name: `Euro ob ${RUN}`, currencyCode: 'EUR', openingBalance: '100' }).expect(422);
+    assert.equal(r.body.code, 'FX_NOT_ENABLED');
+    assert.equal(await t.prisma.bankAccount.count({ where: { organizationId: C.orgId, name: `Euro ob ${RUN}` } }), 0, 'rolled back');
+    const lower = (await t.http.post('/api/accounting/bank-accounts').set(C.owner.auth).send({ name: `Lower ${RUN}`, currencyCode: 'usd' }).expect(201)).body;
+    assert.equal(lower.currencyCode, 'USD');
+  });
+
+  it('a user account whose code equals a system key cannot capture automatic postings', async () => {
+    const look = (await t.http.post('/api/accounting/accounts').set(C.owner.auth).send({ code: 'TAX_PAYABLE', name: `Lookalike ${RUN}`, type: 'LIABILITY' }).expect(201)).body;
+    const tr = await t.prisma.taxRate.create({ data: { organizationId: C.orgId, name: `VAT ${RUN}`, ratePercent: '10' } });
+    await t.http.post('/api/accounting/transactions').set(C.owner.auth).send({ type: 'INCOME', bankAccountId: C.bank, accountId: C.acc['4010'], amount: '110', taxRateId: tr.id, idempotencyKey: idem() }).expect(201);
+    assert.equal((await net(C.orgId, look.id)).toFixed(4), '0.0000', 'lookalike untouched');
+    assert.equal((await net(C.orgId, C.acc['2100'])).toFixed(4), '-10.0000', 'tax went to the system Tax Payable account');
+  });
+
+  it('amounts beyond the Decimal(19,4) column are rejected with 400, never a 500', async () => {
+    const big = `1${'0'.repeat(15)}`; // 16 integer digits
+    assert.equal((await journal({ date: today(), lines: [{ account: C.bankAccountId, debit: big }, { account: C.acc['3010'], credit: big }] }).expect(400)).body.code, 'VALIDATION_ERROR');
+    const post = (path: string, body: Record<string, unknown>) => t.http.post(`/api/accounting/${path}`).set(C.owner.auth).send(body);
+    await post('transactions', { type: 'INCOME', bankAccountId: C.bank, accountId: C.acc['4010'], amount: big }).expect(400);
+    await post('transfers', { fromBankAccountId: C.bank, toBankAccountId: C.bank2, amount: '1', feeAmount: big }).expect(400);
+    await post('bank-accounts', { name: `Big ${RUN}`, currencyCode: 'USD', openingBalance: big }).expect(400);
+    await post('fixed-assets', { name: `Big ${RUN}`, purchaseDate: today(), purchaseCost: big, usefulLifeMonths: 12, assetAccountId: C.acc['1500'] }).expect(400);
+    const max = '999999999999999.9999';
+    await journal({ date: today(), lines: [{ account: C.bankAccountId, debit: max }, { account: C.acc['3010'], credit: max }] }).expect(201);
+  });
+
+  it('CSV exports survive account codes with quotes or line breaks and neutralise tab-prefixed formulas', async () => {
+    const odd = (await t.http.post('/api/accounting/accounts').set(C.owner.auth).send({ code: 'Q"1\n2', name: `Odd ${RUN}`, type: 'EXPENSE' }).expect(201)).body;
+    const gl = await t.http.get(`/api/accounting/reports/general-ledger?accountId=${odd.id}&from=${ym(-1)}-01&to=${today()}&format=csv`).set(C.owner.auth).expect(200);
+    assert.match(String(gl.headers['content-disposition']), /^attachment; filename="[A-Za-z0-9._-]+"$/);
+    const { toCsv } = await import('../src/accounting/reports.service.js');
+    const csv = toCsv(['a'], [['\t=1+1'], ['\r@x'], ['\n=cmd'], ['=HYPERLINK("x")'], ['-5'], ['plain']]);
+    assert.equal(csv, ['a', "'\t=1+1", '"\'\r@x"', '"\'\n=cmd"', '"\'=HYPERLINK(""x"")"', '-5', 'plain', ''].join('\r\n'));
+  });
+
+  it('a statement for a customer-and-supplier contact nets both ledgers with one sign; the portal view is receivables only and hides memos', async () => {
+    const both = await t.prisma.contact.create({ data: { organizationId: C.orgId, name: `Both ${RUN}`, isCustomer: true, isSupplier: true } });
+    // first line is a payable (a bill), then a receivable (an invoice): the old code took the sign from the first line only
+    await journal({ date: '2020-04-01', memo: `internal bill note ${RUN}`, lines: [{ account: C.acc['6100'], debit: '40' }, { account: 'ACCOUNTS_PAYABLE', credit: '40', contactId: both.id }] }).expect(201);
+    await journal({ date: '2020-04-02', memo: `internal invoice note ${RUN}`, lines: [{ account: 'ACCOUNTS_RECEIVABLE', debit: '100', contactId: both.id }, { account: C.acc['4010'], credit: '100' }] }).expect(201);
+    const staff = (await t.http.get(`/api/accounting/reports/statement?contactId=${both.id}&from=2020-04-01&to=2020-04-30`).set(C.owner.auth).expect(200)).body;
+    assert.deepEqual(staff.lines.map((l: { balance: string }) => l.balance), ['-40.0000', '60.0000'], 'they owe us 100 and we owe them 40: net 60');
+    assert.equal(staff.closingBalance, '60.0000');
+    assert.ok(staff.lines.some((l: { memo: string | null }) => l.memo?.includes('internal bill note')), 'staff keep the memos');
+
+    const { ReportsService } = await import('../src/accounting/reports.service.js');
+    const svc = new ReportsService(t.prisma as never);
+    const portal = await svc.contactStatement(C.orgId, both.id, '2020-04-01', '2020-04-30', { portal: true });
+    assert.equal(portal.lines.length, 1, 'only the receivable line');
+    assert.equal(portal.lines[0]!.balance, '100.0000');
+    assert.ok(portal.lines.every((l) => l.memo === null), 'internal memos never reach a customer');
+  });
+});

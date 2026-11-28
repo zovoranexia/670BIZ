@@ -179,7 +179,7 @@ export class AttendanceService {
       ...(q.q ? { employee: { OR: [{ firstName: { contains: q.q, mode: 'insensitive' } }, { lastName: { contains: q.q, mode: 'insensitive' } }, { employeeNo: { contains: q.q, mode: 'insensitive' } }] } } : {}),
     };
     const [rows, total] = await Promise.all([
-      db.attendance.findMany({ where, include: { employee: { select: { id: true, employeeNo: true, firstName: true, lastName: true } } }, orderBy: [{ date: 'desc' }, { checkInAt: 'desc' }], ...skipTake(q) }),
+      db.attendance.findMany({ where, include: { employee: { select: { id: true, employeeNo: true, firstName: true, lastName: true } } }, orderBy: [{ date: 'desc' }, { checkInAt: 'desc' }, { id: 'asc' }], ...skipTake(q) }),
       db.attendance.count({ where }),
     ]);
     return paged(rows.map(attendanceDto), total, q);

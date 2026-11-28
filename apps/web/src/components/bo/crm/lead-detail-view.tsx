@@ -17,7 +17,8 @@ import { ConvertSheet, LostSheet, useStages } from './lead-actions';
 import { LeadFormSheet } from './lead-form';
 import { InteractionTimeline } from './interactions';
 
-type Detail = Lead & { owner: { id: string; name: string; email: string } | null; convertedContact: { id: string; name: string; email: string | null } | null };
+/** `interactions` is null when the caller may not read interactions (the timeline list would answer 403). */
+type Detail = Lead & { owner: { id: string; name: string; email: string } | null; convertedContact: { id: string; name: string; email: string | null } | null; interactions?: unknown[] | null };
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   if (children === null || children === undefined || children === '') return null;
@@ -212,10 +213,12 @@ export function LeadDetailView({ id }: { id: string }) {
             </CardContent>
           </Card>
         </div>
-        <div className="lg:col-span-2">
-          <h2 className="mb-3 font-display text-base font-bold">{t('detail.timeline')}</h2>
-          <InteractionTimeline target={{ leadId: id }} />
-        </div>
+        {l.interactions !== null ? (
+          <div className="lg:col-span-2">
+            <h2 className="mb-3 font-display text-base font-bold">{t('detail.timeline')}</h2>
+            <InteractionTimeline target={{ leadId: id }} />
+          </div>
+        ) : null}
       </div>
 
       <LeadFormSheet open={editing} onOpenChange={setEditing} lead={l} stages={stages} />

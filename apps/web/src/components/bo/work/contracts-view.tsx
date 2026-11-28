@@ -13,7 +13,7 @@ import { Field, Input, Select, Textarea } from '@/components/ui/form';
 import { Link } from '@/i18n/navigation';
 import { api } from '@/lib/http';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
-import { fieldErrors, MONEY_RE, nz, ProjectSelect, useCustomerOptions, useStatusLabel } from './work-common';
+import { fieldErrors, MONEY_RE, nz, ProjectSelect, trimDecimal, useCustomerOptions, useStatusLabel } from './work-common';
 import { isDateString } from './work-dates';
 
 const STATUSES = ['DRAFT', 'SENT', 'SIGNED', 'ACTIVE', 'EXPIRED', 'TERMINATED'] as const;
@@ -86,7 +86,7 @@ function ContractForm({ open, onClose, contract }: { open: boolean; onClose: () 
     title: contract?.title ?? '',
     contactId: contract?.contactId ?? '',
     projectId: contract?.projectId ?? '',
-    value: contract?.value ? String(Number(contract.value)) : '',
+    value: contract?.value ? trimDecimal(contract.value) : '',
     currencyCode: contract?.currencyCode ?? '',
     startDate: contract?.startDate ?? '',
     endDate: contract?.endDate ?? '',

@@ -185,7 +185,9 @@ export class LedgerService {
     });
     const out = new Map<string, string>();
     for (const ref of unique) {
-      const acc = rows.find((a) => a.code === ref) ?? rows.find((a) => a.id === ref) ?? rows.find((a) => a.systemKey === ref);
+      // A system key always means the system account: a user-created account whose free-text code happens to equal
+      // a key (e.g. "TAX_PAYABLE") must not capture the engine's automatic postings.
+      const acc = (SYSTEM_KEYS.has(ref) ? rows.find((a) => a.systemKey === ref) : undefined) ?? rows.find((a) => a.code === ref) ?? rows.find((a) => a.id === ref) ?? rows.find((a) => a.systemKey === ref);
       if (!acc) throw badRequest('LEDGER_ACCOUNT_NOT_FOUND', `Account "${ref}" does not exist in this organization`);
       if (!acc.isActive) throw badRequest('LEDGER_ACCOUNT_INACTIVE', `Account ${acc.code} ${acc.name} is inactive`);
       if (!acc.isPostable) throw badRequest('LEDGER_ACCOUNT_NOT_POSTABLE', `Account ${acc.code} ${acc.name} is a header account and cannot be posted to`);

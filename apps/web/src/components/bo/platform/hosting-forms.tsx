@@ -98,6 +98,7 @@ export function SubscriptionFormSheet({ open, onOpenChange, sub }: { open: boole
   const save = useCodedMutation<SubValues>({
     resource: 'platform-hosting',
     quiet: true,
+    codes: { SUBSCRIPTION_CANCELLED: t('errors.SUBSCRIPTION_CANCELLED') },
     successMessage: t('toast.subscriptionUpdated'),
     mutationFn: (v) => api(`/licensing/hosting/${sub.id}`, { method: 'PATCH', body: { status: v.status, slaTier: v.slaTier.trim(), customDomain: emptyToNull(v.customDomain), cancelAtPeriodEnd: v.cancelAtPeriodEnd } }),
     onSuccess: () => onOpenChange(false),

@@ -640,7 +640,8 @@
       "backupRecorded": "Cadangan dicatat"
     },
     "errors": {
-      "INSTANCE_EXISTS": "Langganan ini sudah memiliki server."
+      "INSTANCE_EXISTS": "Langganan ini sudah memiliki server.",
+      "SUBSCRIPTION_CANCELLED": "Langganan yang dibatalkan tidak dapat diaktifkan kembali. Buat pesanan baru."
     }
   },
   "pricing": {

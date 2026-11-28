@@ -324,7 +324,8 @@
         "supportPerpetual": "12 months, then optional renewal",
         "supportManaged": "SLA support while subscribed"
       }
-    }
+    },
+    "saveAnnualUpTo": "Save up to {amount} a year"
   },
   "estimator": {
     "eyebrow": "B2B Estimator",
@@ -459,7 +460,8 @@
       "email": "Enter a valid email address",
       "terms": "You must accept the terms to continue",
       "generic": "Something went wrong. Please try again.",
-      "country": "Choose your country"
+      "country": "Choose your country",
+      "domain": "Enter a valid domain name, for example erp.yourcompany.com"
     }
   },
   "auth": {
@@ -494,9 +496,34 @@
       "rateLimited": "Too many requests. Please wait a moment.",
       "network": "Cannot reach the server. Check your connection.",
       "generic": "Something went wrong. Please try again.",
-      "validation": "Please check the highlighted fields."
+      "validation": "Please check the highlighted fields.",
+      "passwordMax": "Use at most 128 characters",
+      "passwordComplexity": "Use letters and at least one number",
+      "weakPassword": "That password is too common. Choose another one."
     },
-    "backofficeSoon": "Signed in as {name}. The backoffice for your role opens in the next release."
+    "backofficeSoon": "Signed in as {name}. The backoffice for your role opens in the next release.",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter your email and we will send you a link to choose a new password.",
+    "sendReset": "Send reset link",
+    "sending": "Sending",
+    "forgotSent": "If an account exists for that email, a reset link is on its way. It is valid for 1 hour.",
+    "backToSignIn": "Back to sign in",
+    "resetTitle": "Choose a new password",
+    "resetSubtitle": "Pick a password you do not use anywhere else.",
+    "newPassword": "New password",
+    "resetPassword": "Change password",
+    "resetting": "Saving",
+    "resetDone": "Your password was changed. Sign in with the new password.",
+    "resetInvalid": "This link is invalid, has expired or was already used. Request a new one.",
+    "requestNewLink": "Request a new link",
+    "passwordHint": "At least 10 characters, with letters and at least one number.",
+    "inviteTitle": "Join your team",
+    "inviteSubtitle": "You were invited to a 670Biz workspace. Set your name and password to get started.",
+    "acceptInvite": "Join the team",
+    "joining": "Joining",
+    "inviteInvalid": "This invitation is invalid, has expired or was already used. Ask your administrator for a new one.",
+    "inviteExisting": "Invitation accepted. You already have an account: sign in with it to open the workspace.",
+    "inviteExistingNote": "Already have a 670Biz account? Accept anyway, then sign in with your existing password."
   },
   "faq": {
     "eyebrow": "FAQ",

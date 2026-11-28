@@ -640,7 +640,8 @@
       "backupRecorded": "Backup rejista ona"
     },
     "errors": {
-      "INSTANCE_EXISTS": "Subskrisaun ida-ne'e iha servidór ona."
+      "INSTANCE_EXISTS": "Subskrisaun ida-ne'e iha servidór ona.",
+      "SUBSCRIPTION_CANCELLED": "Subskrisaun ne'ebé kansela la bele hatama fali. Halo orden foun."
     }
   },
   "pricing": {

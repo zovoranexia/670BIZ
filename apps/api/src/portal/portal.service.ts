@@ -231,7 +231,8 @@ export class PortalService {
     if (!(await this.prisma.tenant(ctx.orgId).account.count({ where: { systemKey: { in: ['ACCOUNTS_RECEIVABLE', 'ACCOUNTS_PAYABLE'] } } }))) {
       return { currency: org.baseCurrencyCode, contact, from, to, openingBalance: '0.0000', lines: [], closingBalance: '0.0000' };
     }
-    const report = await this.reports.contactStatement(ctx.orgId, contactId, from, to);
+    // portal: receivable lines only and no staff-written journal memos (void reasons, internal notes) for the customer.
+    const report = await this.reports.contactStatement(ctx.orgId, contactId, from, to, { portal: true });
     return { currency: org.baseCurrencyCode, contact: { id: report.contact.id, name: report.contact.name }, from, to, openingBalance: report.openingBalance, lines: report.lines, closingBalance: report.closingBalance };
   }
 

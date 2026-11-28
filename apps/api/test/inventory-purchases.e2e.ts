@@ -614,3 +614,53 @@ describe('bills, supplier payments and the ledger', () => {
     assert.equal((await t.http.get('/api/purchasing/bills/aging').set(accountant.auth).expect(200)).status, 200);
   });
 });
+
+describe('review regressions (inventory / purchasing)', () => {
+  const csvHead = 'sku,name,type,trackInventory';
+
+  it('CSV import refuses to turn a stock-tracked product into a service unless it also stops tracking', async () => {
+    const p = await newProduct();
+    const sku = p.sku;
+    const asService = await t.http.post('/api/inventory/products/import').set(owner.auth).send({ csv: `${csvHead}\n${sku},Renamed,SERVICE,`, updateExisting: true }).expect(200);
+    assert.equal(asService.body.validRows, 0, 'a service that keeps tracking inventory is an invalid row');
+    assert.ok(asService.body.errors[0].errors.some((m: string) => /Services cannot track inventory/.test(m)));
+    await t.http.post('/api/inventory/products/import').set(owner.auth).send({ csv: `${csvHead}\n${sku},Renamed,SERVICE,`, updateExisting: true, dryRun: false }).expect(422);
+    const unchanged = await t.prisma.product.findUniqueOrThrow({ where: { id: p.id } });
+    assert.equal(unchanged.type, 'PRODUCT');
+    // converting is fine when the row also switches tracking off, and the product stays editable afterwards
+    await t.http.post('/api/inventory/products/import').set(owner.auth).send({ csv: `${csvHead}\n${sku},Renamed,SERVICE,false`, updateExisting: true, dryRun: false }).expect(200);
+    const converted = await t.prisma.product.findUniqueOrThrow({ where: { id: p.id } });
+    assert.deepEqual([converted.type, converted.trackInventory], ['SERVICE', false]);
+    await t.http.patch(`/api/inventory/products/${p.id}`).set(owner.auth).send({ name: 'Still editable' }).expect(200);
+  });
+
+  it('two concurrent opening-stock documents for the same product and warehouse: only one wins', async () => {
+    const p = await newProduct();
+    const open = () => t.http.post('/api/inventory/stock/opening').set(owner.auth).send({ warehouseId: whB, idempotencyKey: randomUUID(), items: [{ productId: p.id, quantity: '5', unitCost: '2' }] });
+    const results = await Promise.all([open(), open(), open()]);
+    assert.deepEqual(results.map((r) => r.status).sort(), [201, 409, 409], JSON.stringify(results.map((r) => r.body)));
+    assert.deepEqual(await level(p.id, whB), { qty: 5, avg: 2 });
+    assert.equal(await t.prisma.stockMovement.count({ where: { organizationId: orgId, productId: p.id, type: 'OPENING' } }), 1);
+  });
+
+  it('absurdly large amounts are a 4xx, never a 500', async () => {
+    const big = '99999999999999999999';
+    await t.http.post('/api/inventory/products').set(owner.auth).send({ sku: `${RUN}-${uid()}`, name: 'Huge', salePrice: big }).expect(400);
+    const p = await newProduct();
+    const huge = '999999999999999';
+    const res = await adjust({ warehouseId: whA, direction: 'IN', reason: 'overflow', items: [{ productId: p.id, quantity: huge, unitCost: huge }] });
+    assert.ok(res.status >= 400 && res.status < 500, `adjustment: ${res.status} ${JSON.stringify(res.body)}`);
+    const po = await t.http.post('/api/purchasing/orders').set(owner.auth).send({ supplierId, lines: [{ description: 'x', quantity: '999999999999', unitCost: '999999999999' }] });
+    assert.ok(po.status >= 400 && po.status < 500, `purchase order: ${po.status} ${JSON.stringify(po.body)}`);
+    const bl = await t.http.post('/api/purchasing/bills').set(owner.auth).send({ supplierId, lines: [{ description: 'x', quantity: '999999999999', unitCost: '999999999999' }] });
+    assert.ok(bl.status >= 400 && bl.status < 500, `bill: ${bl.status} ${JSON.stringify(bl.body)}`);
+    assert.deepEqual(await level(p.id, whA), { qty: 0, avg: 0 }, 'nothing was booked');
+  });
+
+  it('voiding a draft bill keeps its notes and appends the void reason', async () => {
+    const b = await bill([{ description: 'Draft with notes', quantity: '1', unitCost: '3' }], { notes: 'keep me' });
+    const voided = await t.http.post(`/api/purchasing/bills/${b.id}/void`).set(owner.auth).send({ reason: 'typo' }).expect(200);
+    assert.equal(voided.body.status, 'VOID');
+    assert.match(voided.body.notes, /^keep me\n\[Voided .*: typo\]$/);
+  });
+});

@@ -29,8 +29,8 @@ export function out<T>(value: T): T {
 export const dayOf = (d: Date | null | undefined) => (d ? d.toISOString().slice(0, 10) : null);
 
 export const id = z.string().min(1).max(40);
-/** Non-negative decimal string with up to 4 decimals. */
-export const amount = z.coerce.string().regex(/^\d+(\.\d{1,4})?$/, 'Use a non-negative number with up to 4 decimals');
+/** Non-negative decimal string with up to 4 decimals and at most 15 integer digits (the columns are Decimal(19,4)). */
+export const amount = z.coerce.string().regex(/^\d{1,15}(\.\d{1,4})?$/, 'Use a non-negative number with up to 4 decimals');
 export const positiveAmount = amount.refine((v) => Number(v) > 0, 'Must be greater than zero');
 export const boolQuery = z.enum(['true', 'false']).transform((v) => v === 'true');
 

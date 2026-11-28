@@ -336,14 +336,21 @@ export class LeaveService {
     if (!mine && !privileged) throw forbidden('NOT_ALLOWED', 'You cannot cancel this request');
     if (mine && !privileged && r.status === 'APPROVED' && ymdReq(r.startDate) <= todayStr()) throw conflict('LEAVE_STARTED', 'Leave that has already started can only be cancelled by HR or your manager');
     await db.$transaction(async (tx) => {
-      const flipped = await tx.leaveRequest.updateMany({ where: { id, status: { in: ['PENDING', 'APPROVED'] } }, data: { status: 'CANCELLED', decidedAt: new Date(), decidedById: ctx.userId ?? null } });
-      if (flipped.count !== 1) throw conflict('LEAVE_NOT_CANCELLABLE', 'Only pending or approved requests can be cancelled');
-      if (r.status === 'APPROVED' && r.leaveType.isPaid) {
-        // The status flip above only succeeds for one caller, so the refund cannot run twice.
-        await (tx as unknown as Prisma.TransactionClient).$executeRaw`
-          UPDATE "LeaveBalance" SET "used" = GREATEST("used" - ${r.days}, 0)
-          WHERE "employeeId" = ${r.employeeId} AND "leaveTypeId" = ${r.leaveTypeId} AND "year" = ${r.startDate.getUTCFullYear()}`;
+      // The refund must follow the status the UPDATE actually flipped, not the one read above: an approval that commits
+      // between our read and this write would otherwise be cancelled while its days stay deducted.
+      const patch = { status: 'CANCELLED' as const, decidedAt: new Date(), decidedById: ctx.userId ?? null };
+      const wasApproved = await tx.leaveRequest.updateMany({ where: { id, status: 'APPROVED' }, data: patch });
+      if (wasApproved.count === 1) {
+        // Only one caller can flip APPROVED -> CANCELLED, so the refund cannot run twice.
+        if (r.leaveType.isPaid) {
+          await (tx as unknown as Prisma.TransactionClient).$executeRaw`
+            UPDATE "LeaveBalance" SET "used" = GREATEST("used" - ${r.days}, 0)
+            WHERE "employeeId" = ${r.employeeId} AND "leaveTypeId" = ${r.leaveTypeId} AND "year" = ${r.startDate.getUTCFullYear()}`;
+        }
+        return;
       }
+      const wasPending = await tx.leaveRequest.updateMany({ where: { id, status: 'PENDING' }, data: patch });
+      if (wasPending.count !== 1) throw conflict('LEAVE_NOT_CANCELLABLE', 'Only pending or approved requests can be cancelled');
     });
     return this.getOne(ctx, id);
   }

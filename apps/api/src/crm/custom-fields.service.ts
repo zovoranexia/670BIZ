@@ -78,17 +78,22 @@ export class CustomFieldsService {
    * unknown keys are rejected, values are type-checked and required fields must be present.
    * Returns the cleaned object (empty values dropped) to store.
    */
-  async validate(orgId: string, entityType: CustomFieldEntity, input: Record<string, unknown> | null | undefined): Promise<Record<string, unknown>> {
+  async validate(orgId: string, entityType: CustomFieldEntity, input: Record<string, unknown> | null | undefined, existing?: unknown): Promise<Record<string, unknown>> {
     const defs = await this.prisma.tenant(orgId).customFieldDefinition.findMany({ where: { entityType, isActive: true } });
     const byKey = new Map(defs.map((d) => [d.key, d]));
     const values = input ?? {};
     const errors: { path: string; message: string }[] = [];
     const out: Record<string, unknown> = {};
     const reported = new Set<string>();
+    // Values already stored under a key that has no ACTIVE definition (field deleted or switched off) are kept as they are:
+    // deleting a definition keeps the data, so editing the record afterwards must neither fail on them nor wipe them.
+    const stored = existing && typeof existing === 'object' && !Array.isArray(existing) ? (existing as Record<string, unknown>) : {};
+    const orphans = Object.entries(stored).filter(([k]) => !byKey.has(k));
 
     for (const [key, v] of Object.entries(values)) {
       const def = byKey.get(key);
       if (!def) {
+        if (Object.hasOwn(stored, key) && JSON.stringify(stored[key]) === JSON.stringify(v)) continue; // unchanged echo of a stored value
         errors.push({ path: `customFields.${key}`, message: 'is not a defined custom field' });
         continue;
       }
@@ -103,6 +108,7 @@ export class CustomFieldsService {
       if (def.isRequired && isEmpty(out[def.key]) && !reported.has(def.key)) errors.push({ path: `customFields.${def.key}`, message: `${def.label} is required` });
     }
     if (errors.length) throw badRequest('CUSTOM_FIELD_INVALID', 'Custom field validation failed', errors);
+    for (const [k, v] of orphans) out[k] = v;
     return out;
   }
 }

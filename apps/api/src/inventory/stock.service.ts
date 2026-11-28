@@ -4,6 +4,8 @@ import { Prisma, type StockMovementType } from '@prisma/client';
 import { notFound, unprocessable } from '../common/errors.js';
 import { D, r4, ZERO } from '../common/money.js';
 
+const MAX_AMOUNT = D('1000000000000000');
+
 /** Transaction client (plain or tenant-scoped). Only what the stock engine needs. */
 export type StockTx = Pick<Prisma.TransactionClient, 'product' | 'warehouse' | 'stockMovement' | '$queryRaw' | '$executeRaw'>;
 export const asStockTx = (tx: unknown): StockTx => tx as StockTx;
@@ -77,6 +79,8 @@ export class StockService {
       newAvg = oldQty.isPositive() ? r4(oldQty.times(oldAvg).plus(delta.times(unitCost)).dividedBy(newQty)) : unitCost;
     }
     const totalCost = r4(delta.abs().times(unitCost));
+    // Quantity and value columns are Decimal(19,4): 10^15 or more would overflow in the database (a 500).
+    if (totalCost.greaterThanOrEqualTo(MAX_AMOUNT) || newQty.abs().greaterThanOrEqualTo(MAX_AMOUNT)) throw unprocessable('AMOUNT_TOO_LARGE', 'The quantity or value of this stock movement is too large');
 
     await tx.$executeRaw(Prisma.sql`
       UPDATE "StockLevel" SET "quantity" = ${newQty.toFixed(4)}::numeric, "averageCost" = ${newAvg.toFixed(4)}::numeric, "updatedAt" = now()

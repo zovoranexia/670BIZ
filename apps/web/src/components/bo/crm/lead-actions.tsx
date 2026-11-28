@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
-import { FormSheet, useApiMutation, useConfirm, useResource } from '@/components/bo';
+import { FormSheet, useApiMutation, useCan, useConfirm, useResource } from '@/components/bo';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/components/ui/form';
 import { api } from '@/lib/http';
@@ -139,6 +139,7 @@ export function StageManagerSheet({ open, onOpenChange, stages }: { open: boolea
   const t = useTranslations('bo.crm.leads.stages');
   const tc = useTranslations('bo.common');
   const confirm = useConfirm();
+  const canDelete = useCan('lead:delete');
   const [name, setName] = useState('');
   const [type, setType] = useState<Stage['type']>('OPEN');
   const [probability, setProbability] = useState('20');
@@ -169,6 +170,7 @@ export function StageManagerSheet({ open, onOpenChange, stages }: { open: boolea
             stage={s}
             first={i === 0}
             last={i === stages.length - 1}
+            canDelete={canDelete}
             onUp={() => move(i, -1)}
             onDown={() => move(i, 1)}
             onDelete={async () => {
@@ -217,7 +219,7 @@ export function StageManagerSheet({ open, onOpenChange, stages }: { open: boolea
   );
 }
 
-function StageRow({ stage, first, last, onUp, onDown, onDelete }: { stage: Stage; first: boolean; last: boolean; onUp: () => void; onDown: () => void; onDelete: () => void }) {
+function StageRow({ stage, first, last, canDelete, onUp, onDown, onDelete }: { stage: Stage; first: boolean; last: boolean; canDelete: boolean; onUp: () => void; onDown: () => void; onDelete: () => void }) {
   const t = useTranslations('bo.crm.leads.stages');
   const tc = useTranslations('bo.common');
   const [name, setName] = useState(stage.name);
@@ -269,9 +271,11 @@ function StageRow({ stage, first, last, onUp, onDown, onDelete }: { stage: Stage
           <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={t('moveDown', { name: stage.name })} disabled={last} onClick={onDown}>
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-danger" aria-label={t('delete', { name: stage.name })} onClick={onDelete}>
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
-          </Button>
+          {canDelete ? (
+            <Button variant="ghost" size="icon" className="h-8 w-8 text-danger" aria-label={t('delete', { name: stage.name })} onClick={onDelete}>
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          ) : null}
           <Button size="sm" disabled={!dirty || !name.trim() || save.isPending} onClick={() => save.mutate({ name: name.trim(), type, probability: prob, color: color || null })}>
             {tc('actions.save')}
           </Button>

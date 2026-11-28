@@ -64,7 +64,12 @@ export function LicenseDetailView({ id }: { id: string }) {
     mutationFn: (v) =>
       api(`/licensing/licenses/${id}`, {
         method: 'PATCH',
-        body: { maxInstallations: Number(v.maxInstallations), maxUsers: v.maxUsers === '' ? null : Number(v.maxUsers), whiteLabel: v.whiteLabel, updatesUntil: v.updatesUntil, supportUntil: v.supportUntil, notes: v.notes.trim() ? v.notes.trim() : null },
+        // The stored dates carry a time of day; re-sending an untouched (day-truncated) date would silently shorten them.
+        body: {
+          maxInstallations: Number(v.maxInstallations), maxUsers: v.maxUsers === '' ? null : Number(v.maxUsers), whiteLabel: v.whiteLabel, notes: v.notes.trim() ? v.notes.trim() : null,
+          ...(l && v.updatesUntil === isoDay(l.updatesUntil) ? {} : { updatesUntil: v.updatesUntil }),
+          ...(l && v.supportUntil === isoDay(l.supportUntil) ? {} : { supportUntil: v.supportUntil }),
+        },
       }),
     successMessage: tc('toast.saved'),
     onSuccess: () => setEditing(false),

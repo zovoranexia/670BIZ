@@ -166,6 +166,7 @@ export function TaskBoard({ filters, onOpen, onCreate }: { filters: TaskFilters;
   const [announce, setAnnounce] = useState('');
   const today = todayIn();
   const refs = useRef<Record<string, HTMLUListElement | null>>({});
+  const refocus = useRef<string | null>(null);
 
   useEffect(() => {
     if (!board.data) return;
@@ -174,14 +175,26 @@ export function TaskBoard({ filters, onOpen, onCreate }: { filters: TaskFilters;
     setCols(filters.assigneeId === 'unassigned' ? (Object.fromEntries(TASK_STATUSES.map((s) => [s, c[s].filter((x) => !x.assigneeId)])) as Columns) : c);
   }, [board.data, filters.assigneeId]);
 
+  // A card moved to another column is a new element: give the keyboard focus back to it.
+  useEffect(() => {
+    const id = refocus.current;
+    if (!id || !cols) return;
+    const el = document.querySelector<HTMLElement>(`[data-task-id="${CSS.escape(id)}"] button`);
+    if (el) {
+      refocus.current = null;
+      el.focus();
+    }
+  }, [cols]);
+
   const move = useApiMutation<{ id: string; status: TaskStatus; afterId?: string; beforeId?: string }>({
     resource: ['tasks', 'projects', 'calendar'],
     mutationFn: ({ id, ...body }) => api(`/work/tasks/${id}/move`, { method: 'POST', body }),
   });
 
   /** Optimistically place `task` at `index` of column `to` (index is clamped), then persist with neighbour anchors. */
-  const moveTask = (task: TaskRow, to: TaskStatus, index: number) => {
+  const moveTask = (task: TaskRow, to: TaskStatus, index: number, keepFocus = false) => {
     if (!cols) return;
+    if (keepFocus) refocus.current = task.id;
     const source = cols[task.status].filter((x) => x.id !== task.id);
     const dest = to === task.status ? source : cols[to].filter((x) => x.id !== task.id);
     const at = Math.max(0, Math.min(index, dest.length));
@@ -264,7 +277,8 @@ export function TaskBoard({ filters, onOpen, onCreate }: { filters: TaskFilters;
               <ul ref={(el) => void (refs.current[s] = el)} className="flex flex-1 flex-col gap-2" aria-label={statusLabel(s)}>
                 {list.map((task, i) => (
                   <Fragment key={task.id}>
-                    {isOver && over!.index === i && dragging?.id !== task.id ? <li aria-hidden="true" className="h-1 rounded bg-brand-primary" /> : null}
+                    {/* `over.index` counts the cards WITHOUT the dragged one, so count the same way here */}
+                    {isOver && over!.index === list.slice(0, i).filter((x) => x.id !== dragId).length && dragging?.id !== task.id ? <li aria-hidden="true" className="h-1 rounded bg-brand-primary" /> : null}
                     <TaskCard
                       task={task}
                       today={today}
@@ -273,7 +287,7 @@ export function TaskBoard({ filters, onOpen, onCreate }: { filters: TaskFilters;
                       canMove={canMove}
                       dragging={dragId === task.id}
                       onOpen={() => onOpen(task.id)}
-                      onMove={(to, idx) => moveTask(task, to, idx)}
+                                onMove={(to, idx) => moveTask(task, to, idx, true)}
                       onDragStart={() => setDragId(task.id)}
                       onDragEnd={() => (setDragId(null), setOver(null))}
                     />

@@ -15,9 +15,9 @@ import { useAuthActions, useSession, type SessionUser } from '@/lib/session';
 import { cn } from '@/lib/utils';
 import { can, moduleDisabled, navItemForPath, useVisibleNav } from './access';
 import { CommandPalette } from './command-palette';
-import { ToastProvider } from './toast';
+import { ToastProvider, useToast } from './toast';
 import { ConfirmProvider } from './confirm';
-import { ErrorState } from './states';
+import { ErrorState, useErrorMessage } from './states';
 
 const COLLAPSE_KEY = 'bo.sidebar.collapsed';
 
@@ -83,6 +83,8 @@ function OrgSwitcher({ user }: { user: SessionUser }) {
   const t = useTranslations('bo.common.shell');
   const { switchOrganization } = useAuthActions();
   const router = useRouter();
+  const toast = useToast();
+  const errorMessage = useErrorMessage();
   const [busy, setBusy] = useState(false);
   const current = user.organizations.find((o) => o.id === user.organizationId);
   const multiple = user.organizations.length > 1;
@@ -93,6 +95,9 @@ function OrgSwitcher({ user }: { user: SessionUser }) {
     try {
       await switchOrganization(id);
       router.replace('/app');
+    } catch (e) {
+      // e.g. 403 NOT_A_MEMBER after the membership was removed: say so instead of failing silently.
+      toast.error(errorMessage(e));
     } finally {
       setBusy(false);
     }

@@ -4,7 +4,17 @@ const esc = (v: unknown): string =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 const money = (v: string | number, currency: string) => `${Number(v).toFixed(2)} ${esc(currency)}`;
-const dt = (d: Date | string) => new Date(d).toISOString().replace('T', ' ').slice(0, 16);
+/** Local wall-clock time of the organization (a till in Dili at 08:00 must not print 23:00 of the previous day). */
+const dt = (d: Date | string, timeZone?: string | null) => {
+  const date = new Date(d);
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: timeZone || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date);
+    const g = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+    return `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
+  } catch {
+    return date.toISOString().replace('T', ' ').slice(0, 16);
+  }
+};
 
 const METHOD_LABEL: Record<string, string> = { CASH: 'Cash', CARD: 'Card', LOCAL_QR: 'QR payment', E_WALLET: 'E-wallet', BANK_TRANSFER: 'Bank transfer', OTHER: 'Other' };
 
@@ -28,7 +38,7 @@ export interface ReceiptSale {
   issueDate: string | Date;
   createdAt: string | Date;
   currencyCode: string;
-  org: { name: string; legalName?: string | null; taxId?: string | null; addressLine1?: string | null; city?: string | null; phone?: string | null };
+  org: { name: string; legalName?: string | null; taxId?: string | null; addressLine1?: string | null; city?: string | null; phone?: string | null; timezone?: string | null };
   register: { name: string; code: string; receiptHeader: string | null; receiptFooter: string | null } | null;
   cashierName: string | null;
   customerName: string | null;
@@ -65,7 +75,7 @@ export function renderSaleReceipt(s: ReceiptSale): string {
 ${head(s)}
 <hr>
 <table><tr><td>Receipt</td><td class="n">${esc(s.number)}</td></tr>
-<tr><td>Date</td><td class="n">${esc(dt(s.createdAt))}</td></tr>
+<tr><td>Date</td><td class="n">${esc(dt(s.createdAt, s.org.timezone))}</td></tr>
 ${s.register ? `<tr><td>Register</td><td class="n">${esc(s.register.name)}</td></tr>` : ''}
 ${s.cashierName ? `<tr><td>Cashier</td><td class="n">${esc(s.cashierName)}</td></tr>` : ''}
 ${s.customerName && !s.isWalkIn ? `<tr><td>Customer</td><td class="n">${esc(s.customerName)}</td></tr>` : ''}</table>
@@ -111,7 +121,7 @@ ${head(r)}
 <hr><div class="c"><strong>RETURN / CREDIT NOTE</strong></div>
 <table><tr><td>Credit note</td><td class="n">${esc(r.number)}</td></tr>
 <tr><td>Original sale</td><td class="n">${esc(r.originalNumber)}</td></tr>
-<tr><td>Date</td><td class="n">${esc(dt(r.createdAt))}</td></tr>
+<tr><td>Date</td><td class="n">${esc(dt(r.createdAt, r.org.timezone))}</td></tr>
 ${r.cashierName ? `<tr><td>Cashier</td><td class="n">${esc(r.cashierName)}</td></tr>` : ''}</table>
 ${r.reason ? `<div class="muted">Reason: ${esc(r.reason)}</div>` : ''}
 <hr><table>${lines}</table><hr>

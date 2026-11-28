@@ -55,17 +55,20 @@ function useTaskOptions(projectId: string) {
   });
 }
 
-function TaskSelect({ projectId, value, onChange, id, ...aria }: { projectId: string; value: string; onChange: (v: string) => void; id?: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string }) {
+function TaskSelect({ projectId, value, onChange, id, current, ...aria }: { projectId: string; value: string; onChange: (v: string) => void; id?: string; current?: { id: string; title: string } | null; 'aria-invalid'?: boolean; 'aria-describedby'?: string }) {
   const t = useTranslations('bo.work');
   const tasks = useTaskOptions(projectId);
+  const items = tasks.data?.items ?? [];
   return (
     <Select id={id} value={value} onChange={(e) => onChange(e.target.value)} disabled={!projectId} {...aria}>
       <option value="">{t('time.noTask')}</option>
-      {(tasks.data?.items ?? []).map((x) => (
+      {items.map((x) => (
         <option key={x.id} value={x.id}>
           {x.title}
         </option>
       ))}
+      {/* the entry's own task may be done (or beyond the first page): keep it selectable so the picker does not show "no task" */}
+      {current && !items.some((x) => x.id === current.id) ? <option value={current.id}>{current.title}</option> : null}
     </Select>
   );
 }
@@ -178,7 +181,7 @@ function EntrySheet({ open, onClose, entry, defaults }: { open: boolean; onClose
           )}
         </Field>
         <Field id="ef-task" label={t('time.form.task')} error={err('taskId')}>
-          {(a) => <TaskSelect {...a} projectId={projectId} value={watch('taskId')} onChange={(v) => setValue('taskId', v, { shouldDirty: true })} />}
+          {(a) => <TaskSelect {...a} projectId={projectId} value={watch('taskId')} current={entry && entry.projectId === projectId ? entry.task : null} onChange={(v) => setValue('taskId', v, { shouldDirty: true })} />}
         </Field>
         <Field id="ef-duration" label={t('time.form.duration')} hint={t('time.form.durationHint')} required error={err('duration')}>
           {(a) => <Input {...a} {...register('duration')} placeholder="1:30" autoComplete="off" />}
@@ -353,7 +356,10 @@ function WeekGrid() {
   const [addTask, setAddTask] = useState('');
   const [sheet, setSheet] = useState<{ entry?: TimeEntryRow | null; defaults?: { workDate?: string; projectId?: string; taskId?: string } } | null>(null);
   const projects = useProjectOptions();
-  const week = useQuery({ queryKey: boKey('time', 'week', weekStart), queryFn: () => api<WeekData>(`/work/timesheets/week?weekStart=${weekStart}`), placeholderData: (p) => p });
+  // No placeholderData: while another week loads, the previous week's entries must not sit under the new week's header.
+  const week = useQuery({ queryKey: boKey('time', 'week', weekStart), queryFn: () => api<WeekData>(`/work/timesheets/week?weekStart=${weekStart}`) });
+  // Bumped when a cell save fails so every cell drops what was typed and shows the stored value again.
+  const [rev, setRev] = useState(0);
 
   const save = useApiMutation<{ id?: string; body?: Record<string, unknown>; del?: boolean }>({
     resource: RES,
@@ -388,9 +394,10 @@ function WeekGrid() {
   const dayTotal = (d: string) => (data?.entries ?? []).filter((e) => e.workDate === d).reduce((s, e) => s + e.durationMinutes, 0);
 
   const commit = (r: Row, d: string, existing: TimeEntryRow | undefined, minutes: number | null) => {
-    if (existing && minutes === null) return save.mutate({ id: existing.id, del: true });
-    if (existing && minutes !== null) return save.mutate({ id: existing.id, body: { durationMinutes: minutes } });
-    if (minutes !== null) save.mutate({ body: { workDate: d, durationMinutes: minutes, projectId: r.projectId, taskId: r.taskId } });
+    const failed = { onError: () => setRev((n) => n + 1) };
+    if (existing && minutes === null) return save.mutate({ id: existing.id, del: true }, failed);
+    if (existing && minutes !== null) return save.mutate({ id: existing.id, body: { durationMinutes: minutes } }, failed);
+    if (minutes !== null) save.mutate({ body: { workDate: d, durationMinutes: minutes, projectId: r.projectId, taskId: r.taskId } }, failed);
   };
 
   return (
@@ -473,7 +480,7 @@ function WeekGrid() {
                       const e = es[0];
                       const locked = (e ? !EDITABLE.includes(e.status) : false) || e?.running === true || (e ? !canUpdate : !canCreate);
                       return (
-                        <td key={d} className={cn('px-1 py-1', d === today ? 'bg-brand-tint/30' : '')}>
+                        <td key={`${d}:${rev}`} className={cn('px-1 py-1', d === today ? 'bg-brand-tint/30' : '')}>
                           <CellInput entry={e} date={d} row={r} locked={locked} label={`${label} - ${formatDate(d, locale, { weekday: 'long', day: 'numeric', month: 'long' })}`} onCommit={(m) => commit(r, d, e, m)} />
                           {e && e.status === 'REJECTED' ? <span className="block text-center text-[10px] font-semibold text-danger">{statusLabel('REJECTED')}</span> : null}
                         </td>

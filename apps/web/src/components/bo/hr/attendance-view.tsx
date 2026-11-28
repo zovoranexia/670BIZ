@@ -81,7 +81,7 @@ interface DailyRes {
 const STATUSES = ['PRESENT', 'LATE', 'HALF_DAY', 'REMOTE', 'ABSENT', 'ON_LEAVE', 'HOLIDAY'] as const;
 const timeOnly = (iso: string | null, locale: string) => (iso ? formatDate(iso, locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '-');
 const hhmm = (iso: string | null) => (iso ? formatDate(iso, 'en', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '');
-const monthNow = () => new Date().toISOString().slice(0, 7);
+const monthNow = () => todayIso().slice(0, 7);
 
 export function AttendanceView() {
   const t = useTranslations('bo.hr');

@@ -42,7 +42,7 @@ function NewTicketSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (
     [t],
   );
   const form = useForm<TicketForm>({ resolver: zodResolver(schema), defaultValues: { subject: '', message: '', priority: 'MEDIUM', contactId: '' } });
-  const { register, handleSubmit, reset, formState } = form;
+  const { register, handleSubmit, reset, getValues, setValue, formState } = form;
 
   useEffect(() => {
     if (open) {
@@ -51,10 +51,16 @@ function NewTicketSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (
     }
   }, [open, reset]);
 
+  // With several linked customer profiles the select must really hold the profile it shows (it would otherwise render blank).
+  const firstContact = contacts[0]?.id;
+  useEffect(() => {
+    if (open && firstContact && !getValues('contactId')) setValue('contactId', firstContact);
+  }, [open, firstContact, getValues, setValue]);
+
   const create = useApiMutation<TicketForm, TicketRow>({
     resource: PORTAL,
     silentError: true,
-    mutationFn: (v) => api<TicketRow>('/portal/tickets', { method: 'POST', body: { subject: v.subject, message: v.message, priority: v.priority, ...(v.contactId ? { contactId: v.contactId } : {}) } }),
+    mutationFn: (v) => api<TicketRow>('/portal/tickets', { method: 'POST', body: { subject: v.subject, message: v.message, priority: v.priority, ...(v.contactId || contacts[0]?.id ? { contactId: v.contactId || contacts[0]?.id } : {}) } }),
     successMessage: (r) => t('form.created', { number: r.number }),
     onSuccess: (r) => {
       onOpenChange(false);

@@ -9,6 +9,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/form';
+import { DEFAULT_TIMEZONE } from '@670biz/shared';
 import { api } from '@/lib/http';
 import { formatDate } from '@/lib/format';
 import { DataTable, FormSheet, StatusBadge, useApiMutation, useCan, useConfirm, useList, useListState, useResource, type Column } from '@/components/bo';
@@ -31,7 +32,8 @@ interface Rate {
   source: string;
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
+/** Today as `YYYY-MM-DD` in the organization timezone (business dates are not UTC dates: 00:00-09:00 in Dili is still "yesterday" in UTC). */
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: DEFAULT_TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 const schema = (m: (k: 'currencyRequired' | 'fxRateInvalid' | 'dateInvalid') => string) =>
   z.object({

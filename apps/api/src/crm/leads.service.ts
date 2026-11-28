@@ -104,11 +104,12 @@ export class LeadsService {
 
   async update(ctx: AuthContext, id: string, b: LeadUpdate) {
     const db = this.prisma.tenant(ctx.orgId);
-    if (!(await db.lead.findUnique({ where: { id }, select: { id: true } }))) throw notFound('Lead');
+    const current = await db.lead.findUnique({ where: { id }, select: { id: true, customFields: true } });
+    if (!current) throw notFound('Lead');
     await this.activeOwner(ctx, b.ownerId);
     const { customFields, expectedCloseDate, ...rest } = b;
     const data: Record<string, unknown> = Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined));
-    if (customFields !== undefined) data.customFields = (await this.customFields.validate(ctx.orgId, 'LEAD', customFields)) as Prisma.InputJsonValue;
+    if (customFields !== undefined) data.customFields = (await this.customFields.validate(ctx.orgId, 'LEAD', customFields, current.customFields)) as Prisma.InputJsonValue;
     if (expectedCloseDate !== undefined) data.expectedCloseDate = expectedCloseDate ? toDate(expectedCloseDate) : null;
     return db.lead.update({ where: { id }, data: data as never, include: { stage: { select: { id: true, name: true, type: true } } } });
   }
@@ -194,11 +195,13 @@ export class LeadsService {
             createdById: ctx.userId,
           } as never,
         }));
-      const converted = await tx.lead.update({
-        where: { id },
+      // Claim the lead in the WHERE: of two simultaneous conversions only one matches; the other rolls back its new contact.
+      const claimed = await tx.lead.updateMany({
+        where: { id, convertedContactId: null, status: { not: 'LOST' } },
         data: { status: 'CONVERTED', convertedAt: new Date(), convertedContactId: contact.id, lostReason: null, ...(wonStage ? { stageId: wonStage.id } : {}) },
-        include: { stage: { select: { id: true, name: true, type: true } } },
       });
+      if (claimed.count !== 1) throw conflict('ALREADY_CONVERTED', 'This lead has already been converted or was changed meanwhile');
+      const converted = await tx.lead.findUniqueOrThrow({ where: { id }, include: { stage: { select: { id: true, name: true, type: true } } } });
       await tx.interaction.create({
         data: {
           contactId: contact.id,

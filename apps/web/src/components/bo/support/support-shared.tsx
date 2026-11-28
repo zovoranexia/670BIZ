@@ -119,11 +119,17 @@ export function useLookups(enabled = true) {
   return { departments: q.data?.departments ?? [], agents: q.data?.agents ?? [], isLoading: q.isLoading };
 }
 
-/** Maps `ApiError.details` of a validation failure to { field: message }. */
+/**
+ * Maps `ApiError.details` of a validation failure to { field: message }. A nested path such as `tags.3`
+ * (one bad entry of a list) is reported on its top-level field: the forms only render `errors.<field>.message`.
+ */
 export function fieldErrors(e: unknown): Record<string, string> {
   if (!(e instanceof ApiError) || e.code !== 'VALIDATION_ERROR' || !Array.isArray(e.details)) return {};
   const out: Record<string, string> = {};
-  for (const d of e.details as { path?: string; message?: string }[]) if (d.path && d.message && !out[d.path]) out[d.path] = d.message;
+  for (const d of e.details as { path?: string; message?: string }[]) {
+    const field = d.path?.split('.')[0];
+    if (field && d.message && !out[field]) out[field] = d.message;
+  }
   return out;
 }
 

@@ -71,7 +71,8 @@ export function PricingSection() {
 
 function IntervalToggle({ value, onChange }: { value: BillingInterval; onChange: (v: BillingInterval) => void }) {
   const t = useTranslations('pricing');
-  const saving = annualSavingCents(PLANS.find((p) => p.key === 'managed-business')!);
+  // The saving differs per plan (it grows with the plan), so the badge names the best one instead of misquoting a single plan.
+  const saving = Math.max(0, ...PLANS.filter((p) => p.model === 'MANAGED_HYBRID').map(annualSavingCents));
   const opts: { v: BillingInterval; label: string }[] = [
     { v: 'MONTHLY', label: t('intervalMonthly') },
     { v: 'ANNUAL', label: t('intervalAnnual') },
@@ -95,7 +96,7 @@ function IntervalToggle({ value, onChange }: { value: BillingInterval; onChange:
           </button>
         ))}
       </div>
-      <Badge tone="success">{t('saveAnnual', { amount: formatCents(saving, { whole: true }) })}</Badge>
+      <Badge tone="success">{t('saveAnnualUpTo', { amount: formatCents(saving, { whole: true }) })}</Badge>
     </div>
   );
 }

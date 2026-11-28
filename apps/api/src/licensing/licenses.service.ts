@@ -192,7 +192,9 @@ export class LicensesService {
     const status = action === 'revoke' ? 'REVOKED' : 'SUSPENDED';
     if (lic.status === status) return lic;
     const updated = await db.license.update({ where: { id }, data: { status, ...(status === 'REVOKED' ? { revokedAt: new Date(), revokedReason: reason } : { revokedReason: reason }) } });
-    await this.webhooks.emit(ctx.orgId, 'license.revoked', { licenseId: id, key: lic.key, status, reason: reason ?? null }, `license.revoked:${id}:${status}`);
+    // A license can be suspended, reactivated and suspended again: the timestamp keeps each transition a distinct event
+    // (the delivery table is unique per endpoint + eventId, so a repeated id would be silently dropped).
+    await this.webhooks.emit(ctx.orgId, 'license.revoked', { licenseId: id, key: lic.key, status, reason: reason ?? null }, `license.revoked:${id}:${status}:${updated.updatedAt.getTime()}`);
     return updated;
   }
 

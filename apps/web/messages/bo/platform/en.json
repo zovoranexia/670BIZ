@@ -283,7 +283,8 @@
       "backupRecorded": "Backup recorded"
     },
     "errors": {
-      "INSTANCE_EXISTS": "This subscription already has a server."
+      "INSTANCE_EXISTS": "This subscription already has a server.",
+      "SUBSCRIPTION_CANCELLED": "A cancelled subscription cannot be reactivated. Create a new order instead."
     }
   },
   "pricing": {

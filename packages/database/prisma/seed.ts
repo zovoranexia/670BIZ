@@ -41,6 +41,10 @@ async function main() {
       throw new Error('Refusing to create the production administrator with the default password. Set SEED_DEFAULT_PASSWORD.');
     }
   }
+  // Demo accounts (owner@demo.670biz.test ...) share this password: with the public default they would be an open door.
+  if (production && withDemo && password === DEFAULT_PASSWORD) {
+    throw new Error('Refusing to seed demo accounts in production with the default password. Set SEED_DEMO_DATA=false (recommended) or SEED_DEFAULT_PASSWORD.');
+  }
   const passwordHash = await bcrypt.hash(password, 10);
 
   console.log('-> currencies');

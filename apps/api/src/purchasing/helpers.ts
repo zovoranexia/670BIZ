@@ -109,10 +109,17 @@ export async function prepareBillLines(db: Db, orgId: string, lines: BillLineInp
   });
 }
 
+/** Amount columns are Decimal(19,4): anything at or above 10^15 would be a database overflow (a 500), so refuse it up front. */
+const MAX_AMOUNT = D('1000000000000000');
+
 export const sumLines = (lines: { lineSubtotal: Dec; lineTax: Dec; lineTotal: Dec }[]) => {
   const subtotal = lines.reduce<Dec>((s, l) => s.plus(l.lineSubtotal), ZERO);
   const taxTotal = lines.reduce<Dec>((s, l) => s.plus(l.lineTax), ZERO);
-  return { subtotal, taxTotal, total: subtotal.plus(taxTotal) };
+  const total = subtotal.plus(taxTotal);
+  if (total.greaterThanOrEqualTo(MAX_AMOUNT) || lines.some((l) => l.lineSubtotal.greaterThanOrEqualTo(MAX_AMOUNT) || l.lineTotal.greaterThanOrEqualTo(MAX_AMOUNT))) {
+    throw badRequest('AMOUNT_TOO_LARGE', 'The document total is too large');
+  }
+  return { subtotal, taxTotal, total };
 };
 
 // ------------------------------------------------------------------ PO billing coverage

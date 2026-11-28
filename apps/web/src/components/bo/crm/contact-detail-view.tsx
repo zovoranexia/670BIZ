@@ -118,7 +118,7 @@ export function ContactDetailView({ id }: { id: string }) {
 
   const tabs = [
     { v: 'overview', show: true },
-    { v: 'timeline', show: true },
+    { v: 'timeline', show: q.data.interactions !== null }, // null = the caller may not read interactions (the list would answer 403)
     { v: 'invoices', show: invoices !== null },
     { v: 'tickets', show: openTickets !== null },
     { v: 'addresses', show: true },
@@ -231,9 +231,11 @@ export function ContactDetailView({ id }: { id: string }) {
           </div>
         </TabsContent>
 
-        <TabsContent value="timeline">
-          <InteractionTimeline target={{ contactId: id }} />
-        </TabsContent>
+        {q.data.interactions !== null ? (
+          <TabsContent value="timeline">
+            <InteractionTimeline target={{ contactId: id }} />
+          </TabsContent>
+        ) : null}
 
         {invoices !== null ? (
           <TabsContent value="invoices">

@@ -34,7 +34,7 @@ export class PoliciesService {
       ...(q.category ? { category: q.category } : {}),
       ...(q.q ? { OR: [{ title: { contains: q.q, mode: 'insensitive' } }, { category: { contains: q.q, mode: 'insensitive' } }] } : {}),
     };
-    const [rows, total] = await Promise.all([db.hrPolicy.findMany({ where, orderBy: [{ category: 'asc' }, { title: 'asc' }], ...skipTake(q) }), db.hrPolicy.count({ where })]);
+    const [rows, total] = await Promise.all([db.hrPolicy.findMany({ where, orderBy: [{ category: 'asc' }, { title: 'asc' }, { id: 'asc' }], ...skipTake(q) }), db.hrPolicy.count({ where })]);
     const me = await this.hr.me(ctx, db);
     const acks = me && rows.length ? await db.policyAcknowledgement.findMany({ where: { employeeId: me.id, policyId: { in: rows.map((r) => r.id) } } }).catch(() => []) : [];
     const ackKey = new Set(acks.map((a) => `${a.policyId}:${a.version}`));

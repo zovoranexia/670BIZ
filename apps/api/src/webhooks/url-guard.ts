@@ -1,4 +1,6 @@
 import { lookup } from 'node:dns/promises';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { BlockList, isIP } from 'node:net';
 import { badRequest } from '../common/errors.js';
 
@@ -51,6 +53,73 @@ export interface SafeWebhookTarget {
   url: URL;
   /** Every address the hostname resolved to; all of them passed the check. */
   addresses: string[];
+}
+
+export interface PinnedResponse {
+  status: number;
+  /** First 500 characters of the response body. */
+  body: string;
+}
+
+const RETRY_NEXT_ADDRESS = new Set(['ECONNREFUSED', 'ENETUNREACH', 'EHOSTUNREACH', 'EADDRNOTAVAIL']);
+
+function postOnce(url: URL, address: string, headers: Record<string, string>, body: string, signal: AbortSignal): Promise<PinnedResponse> {
+  return new Promise((resolve, reject) => {
+    const secure = url.protocol === 'https:';
+    const family = isIP(address);
+    const req = (secure ? httpsRequest : httpRequest)(
+      {
+        method: 'POST',
+        hostname: url.hostname.replace(/^\[|\]$/g, ''), // Host header and TLS SNI keep the original name...
+        port: url.port || (secure ? 443 : 80),
+        path: `${url.pathname}${url.search}`,
+        headers: { ...headers, 'Content-Length': Buffer.byteLength(body) },
+        // ...but the socket is opened to the address that passed the check: no second DNS lookup to rebind.
+        lookup: ((_host: string, opts: { all?: boolean }, cb: (err: Error | null, address: unknown, family?: number) => void) =>
+          opts?.all ? cb(null, [{ address, family }]) : cb(null, address, family)) as never,
+        signal,
+      },
+      (res) => {
+        res.setEncoding('utf8');
+        let text = '';
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          resolve({ status: res.statusCode ?? 0, body: text.slice(0, 500) });
+          res.destroy();
+        };
+        res.on('data', (chunk: string) => {
+          text += chunk;
+          if (text.length >= 500) finish();
+        });
+        res.on('end', finish);
+        res.on('close', finish);
+        res.on('error', finish);
+      },
+    );
+    req.on('error', reject);
+    req.end(body);
+  });
+}
+
+/**
+ * POSTs `body` to a target that passed `assertSafeWebhookUrl`, connecting ONLY to the addresses that were vetted.
+ * Redirects are never followed. `fetch(url)` would resolve the name again, letting a DNS-rebinding host answer with a
+ * public address for the check and an internal one (cloud metadata, localhost) for the request.
+ */
+export async function postToVettedTarget(target: SafeWebhookTarget, headers: Record<string, string>, body: string, timeoutMs = 10_000): Promise<PinnedResponse> {
+  const signal = AbortSignal.timeout(timeoutMs); // one deadline for all attempts
+  let lastError: unknown = new Error('no address to connect to');
+  for (const address of target.addresses) {
+    try {
+      return await postOnce(target.url, address, headers, body, signal);
+    } catch (e) {
+      lastError = e;
+      if (signal.aborted || !RETRY_NEXT_ADDRESS.has((e as NodeJS.ErrnoException).code ?? '')) throw e;
+    }
+  }
+  throw lastError;
 }
 
 export async function assertSafeWebhookUrl(rawUrl: string, allowPrivate: boolean, opts: { requireHttps?: boolean } = {}): Promise<SafeWebhookTarget> {

@@ -324,7 +324,8 @@
         "supportPerpetual": "12 bulan, lalu perpanjangan opsional",
         "supportManaged": "Dukungan SLA selama berlangganan"
       }
-    }
+    },
+    "saveAnnualUpTo": "Hemat hingga {amount} per tahun"
   },
   "estimator": {
     "eyebrow": "Estimator B2B",
@@ -459,7 +460,8 @@
       "email": "Masukkan alamat email yang valid",
       "terms": "Anda harus menyetujui ketentuan untuk melanjutkan",
       "generic": "Terjadi kesalahan. Silakan coba lagi.",
-      "country": "Pilih negara Anda"
+      "country": "Pilih negara Anda",
+      "domain": "Masukkan nama domain yang valid, misalnya erp.perusahaananda.com"
     }
   },
   "auth": {
@@ -494,9 +496,34 @@
       "rateLimited": "Terlalu banyak permintaan. Mohon tunggu sebentar.",
       "network": "Tidak dapat menjangkau server. Periksa koneksi Anda.",
       "generic": "Terjadi kesalahan. Silakan coba lagi.",
-      "validation": "Periksa kolom yang ditandai."
+      "validation": "Periksa kolom yang ditandai.",
+      "passwordMax": "Gunakan maksimal 128 karakter",
+      "passwordComplexity": "Gunakan huruf dan setidaknya satu angka",
+      "weakPassword": "Kata sandi itu terlalu umum. Pilih yang lain."
     },
-    "backofficeSoon": "Masuk sebagai {name}. Backoffice untuk peran Anda dibuka pada rilis berikutnya."
+    "backofficeSoon": "Masuk sebagai {name}. Backoffice untuk peran Anda dibuka pada rilis berikutnya.",
+    "forgotTitle": "Atur ulang kata sandi",
+    "forgotSubtitle": "Masukkan email Anda dan kami akan mengirim tautan untuk memilih kata sandi baru.",
+    "sendReset": "Kirim tautan",
+    "sending": "Mengirim",
+    "forgotSent": "Jika ada akun dengan email tersebut, tautan atur ulang sedang dikirim. Tautan berlaku selama 1 jam.",
+    "backToSignIn": "Kembali ke halaman masuk",
+    "resetTitle": "Pilih kata sandi baru",
+    "resetSubtitle": "Pilih kata sandi yang tidak Anda gunakan di tempat lain.",
+    "newPassword": "Kata sandi baru",
+    "resetPassword": "Ubah kata sandi",
+    "resetting": "Menyimpan",
+    "resetDone": "Kata sandi Anda telah diubah. Masuk dengan kata sandi baru.",
+    "resetInvalid": "Tautan ini tidak valid, sudah kedaluwarsa atau sudah digunakan. Minta tautan baru.",
+    "requestNewLink": "Minta tautan baru",
+    "passwordHint": "Minimal 10 karakter, berisi huruf dan setidaknya satu angka.",
+    "inviteTitle": "Bergabung dengan tim Anda",
+    "inviteSubtitle": "Anda diundang ke ruang kerja 670Biz. Atur nama dan kata sandi Anda untuk memulai.",
+    "acceptInvite": "Bergabung dengan tim",
+    "joining": "Bergabung",
+    "inviteInvalid": "Undangan ini tidak valid, sudah kedaluwarsa atau sudah digunakan. Minta undangan baru kepada administrator Anda.",
+    "inviteExisting": "Undangan diterima. Anda sudah memiliki akun: masuk dengan akun tersebut untuk membuka ruang kerja.",
+    "inviteExistingNote": "Sudah punya akun 670Biz? Terima saja, lalu masuk dengan kata sandi Anda yang ada."
   },
   "faq": {
     "eyebrow": "FAQ",

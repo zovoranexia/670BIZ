@@ -204,6 +204,8 @@ export class StockOpsService {
       if (again) return again;
       await this.activeWarehouse(tx, b.warehouseId);
       const products = await this.trackedProducts(tx, b.items.map((i) => i.productId));
+      // Serialise concurrent openings of the same product/warehouse (different idempotency keys): lock the level rows, in product order, before the "no prior movement" check.
+      for (const item of [...b.items].sort((a, c) => a.productId.localeCompare(c.productId))) await lockStockLevels(tx as never, ctx.orgId, item.productId, [b.warehouseId]);
       const prior = await tx.stockMovement.findFirst({ where: { warehouseId: b.warehouseId, productId: { in: b.items.map((i) => i.productId) } }, select: { productId: true } });
       if (prior) throw conflict('OPENING_NOT_ALLOWED', `"${products.get(prior.productId)?.name}" already has stock movements in this warehouse. Use an adjustment instead.`, { productId: prior.productId });
       const movements = [];
