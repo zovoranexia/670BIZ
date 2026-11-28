@@ -4,14 +4,22 @@ All-in-one Business Management Suite and commercial licensing platform
 (accounting, sales/POS, inventory, CRM, projects, support, HRM/payroll), sold as a
 **self-hosted perpetual license** or **setup fee + managed hosting**.
 
-Status: **Phases 1-4 complete** (design system, RBAC, database + seed, infrastructure,
+Status: **Phases 1-5 complete** (design system, RBAC, database + seed, infrastructure,
 marketing site, checkout and Client Hub UI, NestJS API with ledger, invoicing, payments,
 CRM, licensing and BullMQ workers, and the backoffice: executive dashboard, accounting,
 sales and POS, inventory and purchasing, CRM and marketing, projects, support and
 knowledge base, HR and payroll, settings, logs, platform admin and the `/portal/[org]`
-client portal). The deployment guide and final verification checklist are Phase 5.
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) and
-[docs/RBAC.md](docs/RBAC.md).
+client portal; API documentation, the Ubuntu deployment guide and the verification checklist).
+
+| Read this | For |
+|---|---|
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Blank Ubuntu VPS to HTTPS production: Docker, Nginx, Let's Encrypt, backups, updates, rollback |
+| [docs/VERIFICATION.md](docs/VERIFICATION.md) | End-to-end go-live checklist (automated gates, smoke test, functional, payments, security, drills) |
+| [docs/API.md](docs/API.md) | API guide: authentication, API keys, errors, rate limits, webhooks. Generated: [API_REFERENCE.md](docs/API_REFERENCE.md), [openapi.json](docs/openapi.json), [ERROR_CODES.md](docs/ERROR_CODES.md) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), [docs/RBAC.md](docs/RBAC.md) | How it is built, the design tokens, the permission matrix |
+
+`pnpm verify` runs typecheck, translation parity, the full API test suite and the web build. `pnpm docs:api`
+regenerates the API reference from the code.
 
 ## Open the backoffice (Phase 4)
 

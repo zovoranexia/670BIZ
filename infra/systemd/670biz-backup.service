@@ -1,0 +1,16 @@
+[Unit]
+Description=670Biz database and files backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+# Edit the path if the repository is not in /opt/670biz.
+WorkingDirectory=/opt/670biz
+Environment=BACKUP_DIR=/var/backups/670biz
+Environment=KEEP_DAYS=14
+# Off-server copy: a script of yours that receives the new backup files' paths as arguments (see docs/DEPLOYMENT.md 10.1):
+# Environment=BACKUP_HOOK=/opt/670biz-offsite.sh
+ExecStart=/bin/sh /opt/670biz/infra/scripts/backup.sh
+Nice=10
+IOSchedulingClass=idle

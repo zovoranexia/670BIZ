@@ -163,3 +163,22 @@
 **Vault.** Secrets are AES-GCM encrypted at rest; list/detail never carry the secret; `POST /work/vault/:id/reveal` is audited fail-closed. There is no dedicated `vault:reveal` permission yet (reveal needs `vault:read` plus ownership, a share, or `vault:manage`).
 
 **Known limitations (Phase 4).** SMS campaigns are blocked (no SMS provider; `SMS_NOT_CONFIGURED`) and drip sequences are not built. Support SLA breach is computed on read plus a lazy sweep, not by a scheduled job. Transactions and transfers have no detail page. Calendar events have no colour column or recurrence. Payroll posts at the period end; a closed fiscal period returns the ledger integrity error. CSV product import is limited by the 100 KB JSON body (about 600-1000 rows). Non-base-currency documents remain rejected everywhere (`FX_NOT_ENABLED`). The web UI was exercised in the browser for navigation, rendering, one POS sale and portal sign-in; most create/edit forms are covered by API tests but have not all been clicked through.
+
+## 8. Phase 5 implementation notes (operations)
+
+**Documentation is generated where it can drift.** `pnpm docs:api` boots the app and writes `docs/openapi.json`, `docs/API_REFERENCE.md` (every route with its permission, read from the same decorator metadata the guards enforce) and `docs/ERROR_CODES.md` (scanned from the error helpers). Swagger UI is off in production (`API_DOCS_ENABLED`), so the committed spec is what integrators use.
+
+**Per-key rate limit (new in Phase 5).** `ApiKey.rateLimitPerMin` existed in the schema and UI but nothing enforced it. `JwtAuthGuard` now counts requests per key in Redis (fixed one-minute window, shared across API replicas), answers `429 RATE_LIMITED` with `Retry-After`, and falls back to an in-memory counter if Redis is down rather than letting a key bypass its limit.
+
+**Production bootstrap.** The seed no longer creates the administrator as `superadmin@670biz.test`: in production it requires `SEED_ADMIN_EMAIL` (a deliverable address) and refuses the default password, but only when the administrator has to be created, so `update.sh` can re-run it to sync roles/permissions/currencies. Compose treats the SEED variables as optional so the first-run password can be deleted from `.env` afterwards.
+
+**Inert configuration removed.** `STRIPE_*`, `PAYPAL_*`, `S3_*`, `STORAGE_DRIVER`, `SMS_*` and `SENTRY_DSN` were listed in `.env.example` and compose but never read by any code. Payment-gateway credentials are per organization, entered in the app, encrypted with `ENCRYPTION_KEY`. File storage is a local volume only.
+
+**nginx.** Added the portal sign-in to the credential rate-limit zone, a limit on the public pay API, 429 status for limited requests, an https `www` redirect, dotfile blocking, `Permissions-Policy`, and `ssl_session_tickets off`. Exercised with a real nginx container: redirects, headers and the `auth` zone (200 parallel requests produced 56 rejections).
+
+**Dockerfile bug fixed.** `apps/web/Dockerfile` ran the repository's root `postinstall` (which builds `@670biz/shared`) before the shared sources were copied, so the image could not build. It now installs with `--ignore-scripts` and builds shared explicitly, as the API image does.
+
+**Backups.** `infra/scripts/backup.sh` (custom-format dump verified with `pg_restore --list`, files archive, checksums, retention, optional off-server hook) and `restore.sh` (scratch-database drills or a full restore). A restore drill reproduced the database exactly (same row counts, ledger still balanced).
+
+**Known gaps.** The Ubuntu-specific steps in the deployment guide and Let's Encrypt issuance against real DNS were not run on a fresh VPS. No two-factor authentication, no Content-Security-Policy on the web app, single-server topology.
+

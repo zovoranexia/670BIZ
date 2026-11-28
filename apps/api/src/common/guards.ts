@@ -7,7 +7,9 @@ import { AccessService } from './access.service.js';
 import { clientIp, type AppRequest, type AuthContext } from './auth-context.js';
 import { CryptoService } from './crypto.service.js';
 import { IS_PUBLIC, MODULE_KEY, NO_TENANT, PERMISSIONS_KEY } from './decorators.js';
-import { forbidden, unauthorized } from './errors.js';
+import { DomainError, forbidden, unauthorized } from './errors.js';
+import { QueueService } from '../queues/queue.service.js';
+import type { Response } from 'express';
 
 /**
  * Guard 1 of 3 (global): WHO is calling.
@@ -20,7 +22,40 @@ export class JwtAuthGuard implements CanActivate {
     private readonly jwt: JwtService,
     private readonly prisma: PrismaService,
     private readonly crypto: CryptoService,
+    private readonly queues: QueueService,
   ) {}
+
+  /** Fallback counters when Redis is unavailable (single-process, resets each minute). */
+  private readonly localWindows = new Map<string, { window: number; count: number }>();
+
+  /**
+   * Per-key requests-per-minute limit (fixed one-minute window, counted in Redis so it holds across
+   * API replicas). Keys without `rateLimitPerMin` are only subject to the global per-IP throttle.
+   * If Redis is down the limit is enforced in memory instead: failing open would let a key bypass
+   * its limit whenever Redis hiccups; failing closed would turn a cache outage into an API outage.
+   */
+  private async enforceKeyRateLimit(keyId: string, limit: number | null | undefined, res: Response): Promise<void> {
+    if (!limit) return;
+    const window = Math.floor(Date.now() / 60_000);
+    let count: number;
+    try {
+      const redis = this.queues.getConnection();
+      const key = `rl:apikey:${keyId}:${window}`;
+      count = await redis.incr(key);
+      if (count === 1) await redis.expire(key, 90);
+    } catch {
+      const w = this.localWindows.get(keyId);
+      count = w && w.window === window ? w.count + 1 : 1;
+      this.localWindows.set(keyId, { window, count });
+    }
+    res.setHeader('X-RateLimit-Limit', String(limit));
+    res.setHeader('X-RateLimit-Remaining', String(Math.max(0, limit - count)));
+    if (count > limit) {
+      const retryAfter = 60 - Math.floor((Date.now() % 60_000) / 1000);
+      res.setHeader('Retry-After', String(retryAfter));
+      throw new DomainError(429, 'RATE_LIMITED', `API key rate limit of ${limit} requests per minute exceeded`);
+    }
+  }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, [context.getHandler(), context.getClass()])) return true;
@@ -30,6 +65,7 @@ export class JwtAuthGuard implements CanActivate {
     if (typeof apiKey === 'string' && apiKey) {
       const row = await this.prisma.apiKey.findUnique({ where: { keyHash: this.crypto.sha256(apiKey) } });
       if (!row || row.revokedAt || (row.expiresAt && row.expiresAt < new Date())) throw unauthorized('INVALID_API_KEY', 'Invalid or revoked API key');
+      await this.enforceKeyRateLimit(row.id, row.rateLimitPerMin, context.switchToHttp().getResponse<Response>());
       // Fire-and-forget usage stamp; never block the request on it.
       void this.prisma.apiKey.update({ where: { id: row.id }, data: { lastUsedAt: new Date() } }).catch(() => undefined);
       req.identity = { apiKeyId: row.id, orgId: row.organizationId, scopes: row.scopes };

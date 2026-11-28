@@ -30,7 +30,9 @@
     "api:start": "pnpm --filter @670biz/api start",
     "api:worker": "pnpm --filter @670biz/api start:worker",
     "test:api": "pnpm --filter @670biz/api test",
-    "web:dev": "pnpm --filter @670biz/web dev"
+    "web:dev": "pnpm --filter @670biz/web dev",
+    "docs:api": "pnpm --filter @670biz/api build && pnpm --filter @670biz/api docs:api",
+    "verify": "pnpm typecheck && pnpm --filter @670biz/web i18n:check && pnpm test:api && pnpm --filter @670biz/web build"
   },
   "devDependencies": {
     "prettier": "^3.6.2",

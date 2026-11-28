@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew the 670Biz TLS certificate and reload nginx
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/670biz
+ExecStart=/bin/sh /opt/670biz/infra/scripts/renew-ssl.sh

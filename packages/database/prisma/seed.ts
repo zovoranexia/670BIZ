@@ -4,7 +4,8 @@
  *
  *   pnpm db:seed
  *
- * Env: SEED_DEFAULT_PASSWORD (all demo users), SEED_DEMO_DATA=false to skip demo org.
+ * Env: SEED_DEFAULT_PASSWORD (all seeded users), SEED_DEMO_DATA=false to skip demo org,
+ *      SEED_ADMIN_EMAIL / SEED_ADMIN_NAME (the platform super admin; required in production).
  */
 import { resolve } from 'node:path';
 import { config } from 'dotenv';
@@ -21,11 +22,24 @@ const DEFAULT_PASSWORD = 'ChangeMe!670Biz';
 const db = new PrismaClient();
 
 async function main() {
-  const password = process.env.SEED_DEFAULT_PASSWORD ?? DEFAULT_PASSWORD;
+  // `||` not `??`: an empty value (compose passes "" when unset) must count as unset.
+  const password = process.env.SEED_DEFAULT_PASSWORD || DEFAULT_PASSWORD;
   const withDemo = process.env.SEED_DEMO_DATA !== 'false';
 
-  if (process.env.NODE_ENV === 'production' && password === DEFAULT_PASSWORD) {
-    throw new Error('Refusing to seed production with the default password. Set SEED_DEFAULT_PASSWORD.');
+  const production = process.env.NODE_ENV === 'production';
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL?.trim() || 'superadmin@670biz.test').toLowerCase();
+  const adminName = process.env.SEED_ADMIN_NAME?.trim() || '670Biz Super Admin';
+  if (production) {
+    if (!process.env.SEED_ADMIN_EMAIL?.trim()) throw new Error('Set SEED_ADMIN_EMAIL to the real e-mail of the platform administrator (it receives password resets).');
+    if (adminEmail.endsWith('.test') || adminEmail.endsWith('.example') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(adminEmail)) {
+      throw new Error(`SEED_ADMIN_EMAIL "${adminEmail}" is not a deliverable address.`);
+    }
+    // The password only matters when the administrator account is created. Re-running the seed after an
+    // update (to sync roles, permissions and currencies) does not need it once the admin exists.
+    const adminExists = !!(await db.user.findUnique({ where: { email: adminEmail }, select: { id: true } }));
+    if (!adminExists && password === DEFAULT_PASSWORD) {
+      throw new Error('Refusing to create the production administrator with the default password. Set SEED_DEFAULT_PASSWORD.');
+    }
   }
   const passwordHash = await bcrypt.hash(password, 10);
 
@@ -39,9 +53,9 @@ async function main() {
   const platform = await seedPlatformOrg(db);
 
   const superAdmin = await db.user.upsert({
-    where: { email: 'superadmin@670biz.test' },
+    where: { email: adminEmail },
     update: {},
-    create: { email: 'superadmin@670biz.test', name: '670Biz Super Admin', passwordHash, emailVerifiedAt: new Date() },
+    create: { email: adminEmail, name: adminName, passwordHash, emailVerifiedAt: new Date() },
   });
   await db.membership.upsert({
     where: { userId_organizationId: { userId: superAdmin.id, organizationId: platform.id } },
@@ -59,7 +73,7 @@ async function main() {
   }
 
   console.log('\nSeed complete.\n');
-  console.log('Platform:  superadmin@670biz.test (SUPER_ADMIN)');
+  console.log(`Platform:  ${adminEmail} (SUPER_ADMIN)`);
   if (withDemo) {
     console.log('Hub:       hubclient@670biz.test (perpetual), hybridclient@670biz.test (managed)');
     console.log('Demo org (/portal/demo):');

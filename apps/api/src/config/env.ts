@@ -51,6 +51,12 @@ const schema = z.object({
   EMBED_WORKERS: bool.default(false),
   DISABLE_QUEUES: bool.default(false),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
+  /**
+   * Serve Swagger UI (/api/docs) and the OpenAPI JSON (/api/openapi.json). On by default in
+   * development and test; OFF by default in production (the spec lists every internal route).
+   * The same spec is committed as docs/openapi.json for integrators.
+   */
+  API_DOCS_ENABLED: bool.optional(),
 });
 
 export type Env = z.infer<typeof schema>;
