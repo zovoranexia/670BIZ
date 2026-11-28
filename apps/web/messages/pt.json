@@ -37,7 +37,8 @@
     "skipToContent": "Saltar para o conteúdo",
     "estimateDisclaimer": "As estimativas são indicativas. O orçamento final é confirmado após uma breve chamada de apresentação.",
     "decrease": "Diminuir",
-    "increase": "Aumentar"
+    "increase": "Aumentar",
+    "backToTop": "Voltar ao topo"
   },
   "nav": {
     "modules": "Módulos",

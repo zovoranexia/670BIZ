@@ -37,7 +37,8 @@
     "skipToContent": "Skip to content",
     "estimateDisclaimer": "Estimates are indicative. A final quote is confirmed after a short discovery call.",
     "decrease": "Decrease",
-    "increase": "Increase"
+    "increase": "Increase",
+    "backToTop": "Back to top"
   },
   "nav": {
     "modules": "Modules",
