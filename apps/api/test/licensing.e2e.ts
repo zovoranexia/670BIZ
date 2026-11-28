@@ -443,6 +443,68 @@ describe('managed hybrid provisioning', () => {
 
 // ================================================================== client hub rules
 
+describe('guest checkout, then registration with the same e-mail', () => {
+  const sha = (raw: string) => createHash('sha256').update(raw).digest('hex');
+  /** The raw token is only in the e-mail, so the test stores one it knows (same shape the service stores). */
+  async function confirmationToken(userId: string) {
+    const raw = `link-${uid()}-${uid()}-${uid()}`;
+    await t.prisma.authToken.create({ data: { userId, purpose: 'EMAIL_VERIFY', tokenHash: sha(raw), expiresAt: new Date(Date.now() + 3_600_000) } });
+    return raw;
+  }
+
+  it('does not expose the guest order until the mailbox owner confirms, then links it', async () => {
+    const email = `guest-${uid()}@example.test`;
+    const order = await t.http.post('/api/public/orders').send(checkoutBody(email)).expect(201);
+    await payAndConfirm(order.body.payToken);
+    const license = await t.prisma.license.findFirstOrThrow({ where: { originOrder: { number: order.body.orderNumber } } });
+
+    const password = `Zq7!${uid()}Lm4x`;
+    await t.http.post('/api/auth/register').send({ name: 'Late Registrant', company: `Late ${uid()} Lda`, email, password, locale: 'en' }).expect(201);
+    const session = await login(t, email, password);
+
+    // Registering with the address is not enough: the license stays hidden, and a confirmation e-mail was queued.
+    const before = await t.http.get('/api/client-hub/licenses').set(session.auth).expect(200);
+    assert.equal(before.body.meta.total, 0, 'an unverified registration must not see the license of the buyer');
+    assert.equal(await t.prisma.authToken.count({ where: { userId: session.userId, purpose: 'EMAIL_VERIFY', usedAt: null } }), 1);
+    const mail = await t.prisma.emailLog.findFirstOrThrow({ where: { toEmail: email, subject: { contains: 'Confirm your e-mail' } } });
+    assert.equal(mail.entityId, session.userId);
+
+    // Another customer, even with a valid confirmation of their own, links nothing of this buyer.
+    const other = await registerBuyer();
+    const otherToken = await confirmationToken(other.session.userId);
+    assert.equal((await t.http.post('/api/auth/link-contacts').send({ token: otherToken }).expect(200)).body.linked, 0);
+    assert.equal((await t.http.get('/api/client-hub/licenses').set(other.session.auth).expect(200)).body.meta.total, 0);
+
+    await t.http.post('/api/auth/link-contacts').send({ token: 'not-a-real-token-not-a-real-token' }).expect(400);
+
+    // "Send it again" invalidates the earlier link and queues a new one.
+    await t.http.post('/api/auth/link-contacts/request').set(session.auth).expect(202);
+    assert.equal(await t.prisma.authToken.count({ where: { userId: session.userId, purpose: 'EMAIL_VERIFY', usedAt: null, expiresAt: { gt: new Date() } } }), 1);
+    await t.http.post('/api/auth/link-contacts/request').expect(401); // needs a signed-in customer
+
+    const raw = await confirmationToken(session.userId);
+    const linked = await t.http.post('/api/auth/link-contacts').send({ token: raw }).expect(200);
+    assert.equal(linked.body.linked, 1);
+    const after = await t.http.get('/api/client-hub/licenses').set(session.auth).expect(200);
+    assert.equal(after.body.meta.total, 1);
+    assert.equal(after.body.items[0].key, license.key);
+    assert.equal((await t.prisma.user.findUniqueOrThrow({ where: { id: session.userId } })).emailVerifiedAt !== null, true);
+
+    // single use, and nothing is left to link
+    assert.equal((await t.http.post('/api/auth/link-contacts').send({ token: raw }).expect(400)).body.code, 'INVALID_TOKEN');
+    const queued = await t.prisma.authToken.count({ where: { userId: session.userId, purpose: 'EMAIL_VERIFY' } });
+    await t.http.post('/api/auth/link-contacts/request').set(session.auth).expect(202);
+    assert.equal(await t.prisma.authToken.count({ where: { userId: session.userId, purpose: 'EMAIL_VERIFY' } }), queued, 'no new e-mail when nothing is unlinked');
+  });
+
+  it('registering first and buying afterwards needs no confirmation', async () => {
+    const bought = await buyPerpetual();
+    const list = await t.http.get('/api/client-hub/licenses').set(bought.buyer.session.auth).expect(200);
+    assert.equal(list.body.meta.total, 1);
+    assert.equal(await t.prisma.authToken.count({ where: { userId: bought.buyer.session.userId, purpose: 'EMAIL_VERIFY' } }), 0);
+  });
+});
+
 describe('client hub: domain binding', () => {
   let b: Bought; // plan max 1 + 1 extra = 2 installations
 

@@ -56,7 +56,7 @@ server {
   location ~ /\.(?!well-known) { return 404; }
 
   # Everything that needs a login lives on the application host.
-  location ~ ^/(?:(?:pt|tet|id)/)?(?:login|register|forgot-password|reset-password|accept-invite|app|client-hub|portal|quote)(?:/|$) {
+  location ~ ^/(?:(?:pt|tet|id)/)?(?:login|register|forgot-password|reset-password|accept-invite|link-account|app|client-hub|portal|quote)(?:/|$) {
     return 301 https://app.${DOMAIN}$request_uri;
   }
 

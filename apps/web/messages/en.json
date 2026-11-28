@@ -468,6 +468,14 @@
     }
   },
   "auth": {
+    "linkTitle": "Connect your orders",
+    "linkSubtitle": "Confirm that this e-mail address is yours to see the licenses and invoices from your purchases in the Client Hub.",
+    "linkConfirm": "Confirm and connect",
+    "linkWorking": "Connecting",
+    "linkDone": "Done. Your purchases are now connected to your account.",
+    "linkNothing": "There was nothing to connect: your account is already up to date.",
+    "linkInvalid": "This link is invalid, has expired or was already used. Sign in and ask for a new one in the Client Hub.",
+    "openHub": "Open Client Hub",
     "loginTitle": "Welcome back",
     "loginSubtitle": "Sign in to your Client Hub or backoffice.",
     "registerTitle": "Create your account",
@@ -602,6 +610,10 @@
       "noRelease": "No release has been published yet."
     },
     "licenses": {
+      "linkHint": "Bought before creating your account?",
+      "linkRequest": "E-mail me a confirmation link",
+      "linkSending": "Sending",
+      "linkSent": "If orders were placed with your e-mail address, a confirmation link is on its way.",
       "title": "Your licenses",
       "key": "License key",
       "plan": "Plan",

@@ -24,7 +24,7 @@ estimator, checkout, halaman bayar). Untuk **aplikasi** (backoffice, API, worker
 |---|---|---|
 | Untuk siapa | Calon pembeli, pembayar faktur | Staf, pelanggan yang sudah punya akun |
 | Alamat contoh | `https://670biz.com` | `https://app.670biz.com` |
-| Halaman | `/` (beranda: modul, harga, FAQ), `/estimator`, `/checkout`, `/pay/<token>`, serta `/pt`, `/tet`, `/id` | `/login`, `/register`, `/forgot-password`, `/reset-password`, `/accept-invite`, `/app/*` (backoffice), `/client-hub/*`, `/portal/<organisasi>/*` |
+| Halaman | `/` (beranda: modul, harga, FAQ), `/estimator`, `/checkout`, `/pay/<token>`, serta `/pt`, `/tet`, `/id` | `/login`, `/register`, `/forgot-password`, `/reset-password`, `/accept-invite`, `/link-account`, `/app/*` (backoffice), `/client-hub/*`, `/portal/<organisasi>/*` |
 | Perlu login | Tidak | Ya |
 | Dipakai mesin pencari | Ya, harus terindeks | Tidak (`noindex`) |
 | Panggilan ke API | Hanya 4 kelompok endpoint publik (lihat bagian 1.2) | Seluruh API |
@@ -235,7 +235,7 @@ Aturan yang dipasang Nginx:
 | Permintaan | Di `670biz.com` | Di `app.670biz.com` |
 |---|---|---|
 | `/`, `/pt`, `/tet`, `/id`, `/estimator`, `/checkout` | Dilayani | Beranda dialihkan ke `/login` (bahasa dipertahankan); estimator dan checkout dialihkan ke website |
-| `/login`, `/register`, `/forgot-password`, `/reset-password`, `/accept-invite`, `/app/*`, `/client-hub/*`, `/portal/*`, `/quote/*` | **Dialihkan 301 ke `app.`** (path dan query dipertahankan) | Dilayani |
+| `/login`, `/register`, `/forgot-password`, `/reset-password`, `/accept-invite`, `/link-account`, `/app/*`, `/client-hub/*`, `/portal/*`, `/quote/*` | **Dialihkan 301 ke `app.`** (path dan query dipertahankan) | Dilayani |
 | `/pay/<token>` | Dilayani | Dilayani |
 | `/api/public/plans`, `/api/public/quote-requests`, `/api/public/orders`, `/api/public/pay/*` | Diteruskan ke API | Diteruskan ke API |
 | API lainnya (`/api/auth/*`, `/api/...`) | **404** | Diteruskan ke API |
@@ -283,7 +283,7 @@ Penjelasan, karena nama `APP_URL` bisa menyesatkan:
 
 | Variabel | Nilai di Mode B | Alasan |
 |---|---|---|
-| `APP_URL` | Alamat **website** | Dipakai untuk metadata situs (URL kanonis dan tautan hreflang antar bahasa dibangun darinya, dan nilainya tertanam saat build) serta tautan di email: tautan bayar `/pay/...`, `/reset-password`, `/accept-invite`, `/client-hub`. Tautan yang butuh login otomatis dialihkan Nginx ke `app.`; tautan bayar langsung dilayani |
+| `APP_URL` | Alamat **website** | Dipakai untuk metadata situs (URL kanonis dan tautan hreflang antar bahasa dibangun darinya, dan nilainya tertanam saat build) serta tautan di email: tautan bayar `/pay/...`, `/reset-password`, `/accept-invite`, `/link-account`, `/client-hub`. Tautan yang butuh login otomatis dialihkan Nginx ke `app.`; tautan bayar langsung dilayani |
 | `API_URL` | Alamat **aplikasi** | Dipakai untuk tautan berhenti berlangganan di email kampanye, yang harus sampai ke API |
 | `CORS_ORIGINS` | Keduanya | Panggilan dari browser memang same-origin per domain, jadi ini hanya jaring pengaman |
 | `COOKIE_DOMAIN` | **Kosong** | Cookie hanya berlaku untuk host yang menerbitkannya (`app.`). Jangan isi `.670biz.com`: website akan ikut menerima cookie sesi |

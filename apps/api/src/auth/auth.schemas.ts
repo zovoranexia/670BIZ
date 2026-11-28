@@ -28,4 +28,5 @@ export const forgotSchema = z.object({ email: z.string().trim().toLowerCase().em
 export const resetSchema = z.object({ token: z.string().min(20).max(200), password: passwordSchema });
 export const changePasswordSchema = z.object({ currentPassword: z.string().min(1).max(128), newPassword: passwordSchema });
 export const switchOrgSchema = z.object({ organizationId: z.string().min(1) });
+export const linkContactsSchema = z.object({ token: z.string().min(20).max(200) });
 export const acceptInviteSchema = z.object({ token: z.string().min(20).max(200), name: z.string().trim().min(2).max(120), password: passwordSchema });

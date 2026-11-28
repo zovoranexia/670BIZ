@@ -468,6 +468,14 @@
     }
   },
   "auth": {
+    "linkTitle": "Hubungkan pesanan Anda",
+    "linkSubtitle": "Konfirmasi bahwa alamat email ini milik Anda untuk melihat lisensi dan faktur pembelian Anda di Client Hub.",
+    "linkConfirm": "Konfirmasi dan hubungkan",
+    "linkWorking": "Menghubungkan",
+    "linkDone": "Selesai. Pembelian Anda kini terhubung ke akun Anda.",
+    "linkNothing": "Tidak ada yang perlu dihubungkan: akun Anda sudah mutakhir.",
+    "linkInvalid": "Tautan ini tidak valid, sudah kedaluwarsa, atau sudah dipakai. Masuk lalu minta tautan baru di Client Hub.",
+    "openHub": "Buka Client Hub",
     "loginTitle": "Selamat datang kembali",
     "loginSubtitle": "Masuk ke Client Hub atau backoffice Anda.",
     "registerTitle": "Buat akun Anda",
@@ -602,6 +610,10 @@
       "noRelease": "Belum ada rilis yang diterbitkan."
     },
     "licenses": {
+      "linkHint": "Membeli sebelum membuat akun?",
+      "linkRequest": "Kirim tautan konfirmasi ke email saya",
+      "linkSending": "Mengirim",
+      "linkSent": "Jika ada pesanan dengan alamat email Anda, tautan konfirmasi sedang dikirim.",
       "title": "Lisensi Anda",
       "key": "Kunci lisensi",
       "plan": "Paket",

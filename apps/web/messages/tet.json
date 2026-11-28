@@ -468,6 +468,14 @@
     }
   },
   "auth": {
+    "linkTitle": "Hatama ita-nia pedidu sira",
+    "linkSubtitle": "Konfirma katak e-mail ne'e ita-nia atu hare lisensa no fatura husi ita-nia sosa iha Client Hub.",
+    "linkConfirm": "Konfirma no hatama",
+    "linkWorking": "Hatama hela",
+    "linkDone": "Remata ona. Ita-nia sosa sira hatama ona ba ita-nia konta.",
+    "linkNothing": "La iha buat ruma atu hatama: ita-nia konta atualiza ona.",
+    "linkInvalid": "Liga ida-ne'e la válidu, ona hotu tempu ka uza ona. Tama no husu ida foun iha Client Hub.",
+    "openHub": "Loke Client Hub",
     "loginTitle": "Bem-vindu fila mai",
     "loginSubtitle": "Tama ba ita boot nia Client Hub ka backoffice.",
     "registerTitle": "Kria ita boot nia konta",
@@ -602,6 +610,10 @@
       "noRelease": "Seidauk iha versaun ida publika."
     },
     "licenses": {
+      "linkHint": "Sosa molok halo konta?",
+      "linkRequest": "Haruka mai liga konfirmasaun ba e-mail",
+      "linkSending": "Haruka hela",
+      "linkSent": "Se iha pedidu ne'ebé halo ho ita-nia e-mail, liga konfirmasaun atu mai.",
       "title": "Ita boot nia lisensa",
       "key": "Xave lisensa",
       "plan": "Planu",
