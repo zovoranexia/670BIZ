@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 120" width="412" height="120" role="img" aria-label="670Biz">
+  <title>670Biz</title>
+  <rect width="120" height="120" rx="28" fill="#0B4F5C"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+    <path d="M36 100 V80 M60 100 V64 M84 100 V48" stroke="#F8FAFC"/>
+    <path d="M24 54 L46 36 L62 48 L96 18 M82 18 H96 V32" stroke="#E6511A"/>
+  </g>
+  <g transform="translate(155 10)">
+    <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#0B4F5C"><path d="M27.16 14.21 A14 14 0 0 0 0 19 V45"/><circle cx="14" cy="45" r="14"/></g>
+      <g stroke="#0B4F5C"><path d="M46 5 H74 L55 59"/></g>
+      <g stroke="#0B4F5C"><rect x="91" y="5" width="28" height="54" rx="14"/></g>
+      <g stroke="#E6511A">
+        <path transform="translate(145 0)" d="M0 5 V59 M0 5 H13 A12.5 12.5 0 0 1 13 30 H0 M0 30 H15 A14.5 14.5 0 0 1 15 59 H0"/>
+        <g transform="translate(196.5 0)"><path d="M0 27 V59"/><circle cx="0" cy="6" r="6" fill="#E6511A" stroke="none"/></g>
+        <path transform="translate(218.5 0)" d="M0 27 H26 L0 59 H26"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(151.33 88) scale(0.7)" fill="none" stroke="#2E5058" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path transform="translate(0.00 0)" d="M0 0 L7 11 L14 0 M7 11 V20"/>
+      <circle transform="translate(19.89 0)" cx="7" cy="13" r="7"/>
+      <path transform="translate(39.79 0)" d="M0 6 V13 A7 7 0 0 0 14 13 M14 6 V20"/>
+      <path transform="translate(59.68 0)" d="M0 6 V20 M0 14 A7 7 0 0 1 8 6.2"/>
+      <path transform="translate(83.58 0)" d="M0 0 V20 M0 0 H6.5 A5 5 0 0 1 6.5 10 H0 M0 10 H7.5 A5 5 0 0 1 7.5 20 H0"/>
+      <path transform="translate(101.97 0)" d="M0 6 V13 A7 7 0 0 0 14 13 M14 6 V20"/>
+      <path transform="translate(120.60 0)" d="M9.73 8.3 A4.5 3.5 0 1 0 5.5 13 A4.5 3.5 0 1 1 1.27 17.7"/>
+      <path transform="translate(136.22 0)" d="M0 7 V20"/>
+      <circle transform="translate(136.22 0)" cx="0" cy="0.6" r="1.90" fill="#2E5058" stroke="none"/>
+      <path transform="translate(142.12 0)" d="M0 6 V20 M0 13 A7 7 0 0 1 14 13 V20"/>
+      <path transform="translate(162.01 0)" d="M0 13 H14 A7 7 0 1 0 11.95 17.95"/>
+      <path transform="translate(180.64 0)" d="M9.73 8.3 A4.5 3.5 0 1 0 5.5 13 A4.5 3.5 0 1 1 1.27 17.7"/>
+      <path transform="translate(194.99 0)" d="M9.73 8.3 A4.5 3.5 0 1 0 5.5 13 A4.5 3.5 0 1 1 1.27 17.7"/>
+      <path transform="translate(210.61 0)" d="M0 19 L-1.4 24"/>
+      <path transform="translate(226.51 0)" d="M0 20 L7 0 L14 20 M3 13 H11"/>
+      <path transform="translate(246.40 0)" d="M0 0 V20"/>
+      <path transform="translate(252.30 0)" d="M0 0 V20"/>
+      <path transform="translate(268.19 0)" d="M0 7 V20"/>
+      <circle transform="translate(268.19 0)" cx="0" cy="0.6" r="1.90" fill="#2E5058" stroke="none"/>
+      <path transform="translate(274.09 0)" d="M0 6 V20 M0 13 A7 7 0 0 1 14 13 V20"/>
+      <path transform="translate(303.98 0)" d="M8 0 A8 10 0 1 1 8 20 A8 10 0 1 1 8 0 Z"/>
+      <path transform="translate(325.88 0)" d="M0 6 V20 M0 13 A7 7 0 0 1 14 13 V20"/>
+      <path transform="translate(345.77 0)" d="M0 13 H14 A7 7 0 1 0 11.95 17.95"/>
+  </g>
+</svg>

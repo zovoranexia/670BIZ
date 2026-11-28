@@ -1,0 +1,779 @@
+{
+  "meta": {
+    "title": "670Biz | O seu negócio, tudo num só lugar",
+    "description": "Contabilidade, faturação, POS, inventário, CRM, projetos, suporte e RH numa só plataforma. Seja o proprietário com uma licença perpétua ou deixe-nos alojá-la por si.",
+    "clientHubTitle": "Hub do Cliente | 670Biz",
+    "loginTitle": "Iniciar sessão | 670Biz",
+    "registerTitle": "Criar conta | 670Biz",
+    "checkoutTitle": "Finalizar compra | 670Biz",
+    "estimatorTitle": "Estimador B2B | 670Biz"
+  },
+  "common": {
+    "appName": "670Biz",
+    "tagline": "O seu negócio, tudo num só lugar",
+    "loading": "A carregar",
+    "loadingLabel": "A carregar o 670Biz",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "continue": "Continuar",
+    "cancel": "Cancelar",
+    "submit": "Enviar",
+    "save": "Guardar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "close": "Fechar",
+    "learnMore": "Saber mais",
+    "getStarted": "Começar",
+    "required": "Obrigatório",
+    "optional": "Opcional",
+    "perMonth": "/mês",
+    "perYear": "/ano",
+    "oneTime": "pagamento único",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "free": "Grátis",
+    "yes": "Sim",
+    "no": "Não",
+    "skipToContent": "Saltar para o conteúdo",
+    "estimateDisclaimer": "As estimativas são indicativas. O orçamento final é confirmado após uma breve chamada de apresentação.",
+    "decrease": "Diminuir",
+    "increase": "Aumentar"
+  },
+  "nav": {
+    "modules": "Módulos",
+    "pricing": "Preços",
+    "estimator": "Estimador",
+    "faq": "Perguntas frequentes",
+    "login": "Iniciar sessão",
+    "register": "Criar conta",
+    "clientHub": "Hub do Cliente",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "home": "Página inicial do 670Biz",
+    "main": "Navegação principal"
+  },
+  "hero": {
+    "eyebrow": "Plataforma de gestão e licenciamento",
+    "title": "Gira todo o seu negócio",
+    "titleAccent": "a partir de um só lugar",
+    "subtitle": "Contabilidade, faturação, POS, inventário, CRM, projetos, suporte e RH numa plataforma rápida. Compre uma vez e seja o proprietário, ou deixe-nos configurá-la e alojá-la por si.",
+    "ctaPrimary": "Ver preços",
+    "ctaSecondary": "Pedir orçamento",
+    "point1": "Código-fonte completo e direitos de marca branca",
+    "point2": "Inglês, português, tétum e indonésio",
+    "point3": "Contabilidade por partidas dobradas integrada",
+    "previewAlt": "Pré-visualização do painel executivo do 670Biz",
+    "floatPaid": "Fatura INV-00042 paga",
+    "floatPaidAmount": "+$1,240.00",
+    "floatLead": "Novo lead: Suai Fisheries",
+    "floatStock": "Stock baixo: Arabica 1kg",
+    "floatTicket": "Ticket resolvido em 14 min"
+  },
+  "dashboardPreview": {
+    "revenue": "Receitas",
+    "expenses": "Despesas",
+    "profit": "Lucro líquido",
+    "receivables": "Contas a receber",
+    "thisMonth": "Este mês",
+    "cashflow": "Fluxo de caixa",
+    "recentInvoices": "Faturas recentes",
+    "paid": "Paga",
+    "sent": "Enviada",
+    "overdue": "Vencida",
+    "partial": "Parcial"
+  },
+  "trust": {
+    "item1Value": "12",
+    "item1Label": "módulos ativáveis",
+    "item2Value": "4",
+    "item2Label": "idiomas",
+    "item3Value": "100%",
+    "item3Label": "marca branca",
+    "item4Value": "UTC+9",
+    "item4Label": "hora de Díli por predefinição"
+  },
+  "modules": {
+    "eyebrow": "Tudo numa só suite",
+    "title": "Todos os módulos de que o seu negócio precisa",
+    "subtitle": "Ative ou desative módulos por organização. Todos partilham a mesma base de dados, por isso uma venda atualiza de uma só vez o stock, o razão e o histórico do cliente.",
+    "groups": {
+      "accounting": {
+        "name": "Contabilidade",
+        "tagline": "Contabilidade real por partidas dobradas",
+        "description": "Um plano de contas completo, contas bancárias e de caixa, e um diário só de acréscimo. Os erros corrigem-se com lançamentos de estorno, nunca com edições.",
+        "bullets": [
+          "Demonstração de resultados, balanço, fluxo de caixa e balancete",
+          "Razão geral e extratos de conta (PDF e CSV)",
+          "Faturas de fornecedores, ativos fixos e transferências entre contas",
+          "Multimoeda com aritmética decimal exata"
+        ]
+      },
+      "sales": {
+        "name": "Vendas e POS",
+        "tagline": "Do orçamento ao recebimento",
+        "description": "Os orçamentos convertem-se em faturas com um clique. Os clientes abrem uma ligação de pagamento segura, descarregam o PDF e pagam sem iniciar sessão.",
+        "bullets": [
+          "Faturas recorrentes, notas de crédito e pagamentos parciais",
+          "Lembretes de pagamento automáticos",
+          "Stripe, PayPal, transferência bancária, QR local, carteira eletrónica e numerário",
+          "POS rápido por teclado e toque, sincronizado com o stock e a contabilidade"
+        ]
+      },
+      "inventory": {
+        "name": "Inventário e compras",
+        "tagline": "Saiba o que tem",
+        "description": "Controle o stock apenas onde é importante. As empresas de serviços limitam-se a desativá-lo.",
+        "bullets": [
+          "Produtos, serviços e categorias",
+          "Vários armazéns com custo médio ponderado",
+          "Encomendas de compra e faturas de fornecedores",
+          "Alertas de stock baixo e histórico completo de stock"
+        ]
+      },
+      "crm": {
+        "name": "CRM e portal do cliente",
+        "tagline": "Conheça cada cliente",
+        "description": "Uma visão de 360 graus de cada empresa e pessoa, um funil de leads e um portal de marca branca onde os seus clientes iniciam sessão.",
+        "bullets": [
+          "Grupos de clientes, campos personalizados e cronologia de interações",
+          "Funil de leads da captação à conversão",
+          "Campanhas e sequências de email e SMS",
+          "Portal de faturas, encomendas, projetos e tickets"
+        ]
+      },
+      "work": {
+        "name": "Projetos e trabalho",
+        "tagline": "Entregue a tempo",
+        "description": "Planeie o trabalho, registe o tempo e fature-o, tudo ligado ao cliente e à fatura.",
+        "bullets": [
+          "Tarefas em lista ou Kanban, com marcos",
+          "Folhas de horas e faturação por projeto",
+          "Calendário, contratos e ficheiros partilhados",
+          "Cofre da equipa encriptado para credenciais"
+        ]
+      },
+      "support": {
+        "name": "Suporte e base de conhecimento",
+        "tagline": "Responda mais depressa",
+        "description": "Os agentes veem o contexto de faturação e de encomendas do cliente junto a cada ticket.",
+        "bullets": [
+          "Tickets multidepartamento com prioridades de SLA",
+          "Respostas predefinidas e notas internas",
+          "Base de conhecimento pública e privada",
+          "Os clientes abrem tickets a partir do seu portal"
+        ]
+      },
+      "hrm": {
+        "name": "RH e processamento salarial",
+        "tagline": "Cuide das suas pessoas",
+        "description": "Do diretório de colaboradores aos recibos de vencimento, passando por férias, assiduidade e pedidos de despesas.",
+        "bullets": [
+          "Diretório de colaboradores e funil de recrutamento",
+          "Gestão de assiduidade e de ausências",
+          "Processamento salarial com recibos de vencimento descarregáveis",
+          "Descontos configuráveis para as regras locais"
+        ]
+      }
+    }
+  },
+  "why": {
+    "eyebrow": "Feito para negócios reais",
+    "title": "Engenharia séria, simples de usar",
+    "items": {
+      "ledger": {
+        "title": "Contabilidade em que pode confiar",
+        "body": "Cada venda, fatura de fornecedor e processamento salarial gera um lançamento equilibrado por partidas dobradas. O diário é só de acréscimo, garantido pela própria base de dados."
+      },
+      "whitelabel": {
+        "title": "A sua marca, não a nossa",
+        "body": "Altere o logótipo, as cores e o domínio da área de administração e do portal do cliente. Revenda-o como seu."
+      },
+      "languages": {
+        "title": "Fala a sua língua",
+        "body": "Inglês, português, tétum e indonésio em todo o produto, com hora de Díli e dólares americanos por predefinição."
+      },
+      "payments": {
+        "title": "Receba localmente",
+        "body": "Cartões internacionais, além de transferência bancária, QR e carteira eletrónica. Os webhooks são idempotentes, pelo que uma nova tentativa nunca cobra duas vezes."
+      },
+      "security": {
+        "title": "Permissões granulares",
+        "body": "Nove perfis com controlo ao nível das permissões em cada rota da API e em cada ecrã, além de registos de auditoria de todas as alterações."
+      },
+      "api": {
+        "title": "Aberto por conceção",
+        "body": "API REST com chaves e âmbitos, além de webhooks de saída, para ligar as ferramentas que já utiliza."
+      }
+    }
+  },
+  "showcase": {
+    "eyebrow": "Uma plataforma, várias vistas",
+    "title": "Do balcão à sala de administração",
+    "subtitle": "Os mesmos dados alimentam o ecrã do POS, o razão do contabilista e o painel do proprietário.",
+    "layerPos": "Caixa do POS",
+    "layerLedger": "Razão geral",
+    "layerPipeline": "Funil de leads"
+  },
+  "pricing": {
+    "eyebrow": "Preços",
+    "title": "Duas formas de ter o 670Biz",
+    "subtitle": "Escolha o modelo que melhor se adapta à forma como a sua empresa adquire software. Preços de exemplo apresentados em dólares americanos.",
+    "modelPerpetual": "Licença perpétua com alojamento próprio",
+    "modelManaged": "Taxa de configuração + alojamento gerido",
+    "perpetualSummary": "Pague uma vez. Descarregue o código-fonte completo, aloje-o você mesmo e personalize a marca. Atualizações e suporte incluídos durante 12 meses, renováveis anualmente.",
+    "managedSummary": "Implementamos para si e depois gerimos. Uma taxa de configuração única mais uma taxa recorrente de alojamento e suporte prioritário. Pensado para empresas que querem que funcione, sem gerir servidores.",
+    "intervalMonthly": "Mensal",
+    "intervalAnnual": "Anual",
+    "saveAnnual": "Poupe {amount} por ano",
+    "mostPopular": "Mais popular",
+    "oneTimePayment": "Pagamento único",
+    "setupFee": "Configuração e implementação únicas",
+    "hostingFee": "Alojamento gerido e suporte prioritário",
+    "billedMonthly": "faturado mensalmente",
+    "billedAnnually": "faturado anualmente",
+    "renewal": "Renovação opcional de atualizações e suporte: {amount} por ano",
+    "includesUsers": "Inclui até {count} utilizadores",
+    "unlimitedUsers": "Utilizadores ilimitados",
+    "installations": "{count, plural, one {# instalação de produção} other {# instalações de produção}}",
+    "buyNow": "Comprar agora",
+    "chooseManaged": "Escolher este plano",
+    "requestQuote": "Pedir orçamento",
+    "plans": {
+      "perpetual-standard": {
+        "name": "Standard",
+        "tagline": "Seu para sempre. Pague uma vez.",
+        "features": [
+          "Download do código-fonte completo",
+          "100% marca branca (administração e portal do cliente)",
+          "12 meses de atualizações e suporte",
+          "Chave de licença automática e associação ao domínio",
+          "Todos os módulos principais"
+        ]
+      },
+      "perpetual-enterprise": {
+        "name": "Enterprise",
+        "tagline": "Tudo incluído, com API e suporte prioritário.",
+        "features": [
+          "Tudo o que está no Standard",
+          "REST API v2 e gestão de chaves de API",
+          "Webhooks de saída",
+          "Suporte prioritário no primeiro ano",
+          "12 meses de atualizações"
+        ]
+      },
+      "managed-business": {
+        "name": "Business",
+        "tagline": "Configuramos e gerimos por si.",
+        "features": [
+          "Personalização da marca",
+          "Migração de dados do seu sistema atual",
+          "Integração com gateway de pagamento local",
+          "Integração e formação da equipa",
+          "VPS gerido, SSL, monitorização e cópias de segurança diárias",
+          "Atualizações e suporte com SLA"
+        ]
+      },
+      "managed-enterprise": {
+        "name": "Enterprise",
+        "tagline": "Recursos dedicados e SLA prioritário.",
+        "features": [
+          "Tudo o que está no Business",
+          "Recursos de servidor dedicados",
+          "Suporte prioritário com SLA",
+          "Programa de integração alargado",
+          "API REST e webhooks"
+        ]
+      }
+    },
+    "compare": {
+      "title": "Que modelo é o certo para si?",
+      "feature": "Funcionalidade",
+      "perpetual": "Licença perpétua",
+      "managed": "Configuração + alojamento",
+      "rows": {
+        "payment": "Como paga",
+        "source": "Código-fonte completo",
+        "whitelabel": "Direitos de marca branca",
+        "users": "Utilizadores",
+        "hosting": "Alojamento e servidores",
+        "backups": "Cópias de segurança, SSL e monitorização",
+        "setup": "Configuração e migração de dados",
+        "updates": "Atualizações",
+        "support": "Suporte"
+      },
+      "values": {
+        "paymentPerpetual": "Uma vez, adiantado",
+        "paymentManaged": "Taxa de configuração + mensal ou anual",
+        "yes": "Incluído",
+        "no": "Não incluído",
+        "unlimited": "Ilimitados",
+        "usersManaged": "Conforme o plano de alojamento",
+        "hostingPerpetual": "Aloja você",
+        "hostingManaged": "Alojamos nós",
+        "backupsPerpetual": "Da sua responsabilidade",
+        "backupsManaged": "Incluído",
+        "setupPerpetual": "Extra opcional",
+        "setupManaged": "Incluído",
+        "updatesPerpetual": "12 meses, depois renovação opcional",
+        "updatesManaged": "Contínuas enquanto subscrito",
+        "supportPerpetual": "12 meses, depois renovação opcional",
+        "supportManaged": "Suporte com SLA enquanto subscrito"
+      }
+    }
+  },
+  "estimator": {
+    "eyebrow": "Estimador B2B",
+    "title": "Estime o seu investimento",
+    "subtitle": "Fale-nos da sua empresa e veja uma estimativa instantânea. Envie-a-nos e confirmaremos um orçamento final.",
+    "stepPlan": "Plano",
+    "stepScope": "Âmbito",
+    "stepContact": "Contacto",
+    "model": "Modelo de compra",
+    "plan": "Plano",
+    "billingInterval": "Faturação do alojamento",
+    "userCount": "Número de utilizadores",
+    "userCountHelp": "Os utilizadores acima do número incluído são faturados em blocos de {size}.",
+    "modules": "Módulos de que precisa",
+    "modulesHelp": "Pode alterá-los mais tarde em Definições.",
+    "addons": "Serviços e extras",
+    "quantity": "Quantidade",
+    "perUnit": {
+      "flat": "taxa fixa",
+      "perInstallation": "por instalação",
+      "perDay": "por dia",
+      "perGateway": "por gateway",
+      "perYear": "por ano"
+    },
+    "addonNames": {
+      "extra-installation": "Instalação de produção adicional",
+      "data-migration": "Migração de dados",
+      "gateway-integration": "Integração com gateway de pagamento local",
+      "staff-training": "Integração e formação da equipa",
+      "brand-customization": "Pacote de personalização da marca",
+      "priority-support": "Upgrade para suporte prioritário"
+    },
+    "summary": "A sua estimativa",
+    "lineLicense": "Licença {plan}",
+    "lineSetup": "Configuração e implementação {plan}",
+    "lineHosting": "Alojamento gerido {plan}",
+    "lineUsers": "Capacidade extra de utilizadores ({count, plural, one {# bloco} other {# blocos}})",
+    "dueUpFront": "A pagar adiantado",
+    "recurringMonthly": "Recorrente, mensal",
+    "recurringAnnual": "Recorrente, anual",
+    "firstYear": "Total do primeiro ano",
+    "companyName": "Nome da empresa",
+    "contactName": "O seu nome",
+    "email": "Email profissional",
+    "phone": "Telefone ou WhatsApp",
+    "country": "País",
+    "industry": "Setor",
+    "message": "Há algo que devamos saber?",
+    "messagePlaceholder": "Sistema atual, data de arranque, requisitos especiais...",
+    "consent": "Concordo que a 670Biz me contacte acerca deste orçamento.",
+    "send": "Enviar pedido de orçamento",
+    "sending": "A enviar",
+    "or": "ou",
+    "checkoutDirect": "Dispensar o orçamento e comprar agora",
+    "successTitle": "Pedido recebido",
+    "successBody": "Obrigado, {name}. A sua referência é {reference}. Responderemos para {email} no prazo de um dia útil.",
+    "newEstimate": "Iniciar nova estimativa",
+    "errors": {
+      "companyName": "Introduza o nome da empresa",
+      "contactName": "Introduza o seu nome",
+      "email": "Introduza um endereço de email válido",
+      "consent": "Confirme para podermos contactá-lo",
+      "userCount": "Introduza um número entre 1 e 5000",
+      "generic": "Ocorreu um erro. Tente novamente."
+    },
+    "progress": "Progresso",
+    "moduleNames": {
+      "ACCOUNTING": "Contabilidade",
+      "SALES": "Vendas",
+      "POS": "POS",
+      "INVENTORY": "Inventário",
+      "PURCHASES": "Compras",
+      "CRM": "CRM",
+      "MARKETING": "Marketing",
+      "WORK": "Projetos",
+      "SUPPORT": "Suporte",
+      "KNOWLEDGE_BASE": "Base de conhecimento",
+      "HRM": "RH",
+      "PAYROLL": "Processamento salarial"
+    }
+  },
+  "checkout": {
+    "title": "Finalizar compra",
+    "subtitle": "Crie a sua encomenda. Receberá uma fatura com uma ligação de pagamento segura.",
+    "stepDetails": "Os seus dados",
+    "stepPayment": "Pagamento",
+    "stepDone": "Confirmação",
+    "orderSummary": "Resumo da encomenda",
+    "plan": "Plano",
+    "changePlan": "Alterar plano",
+    "billingInterval": "Faturação do alojamento",
+    "companyName": "Nome da empresa",
+    "contactName": "Nome completo",
+    "email": "Email",
+    "phone": "Telefone",
+    "country": "País",
+    "taxId": "Número de contribuinte (opcional)",
+    "domain": "Domínio de produção (opcional)",
+    "domainHelp": "Pode associar a sua licença a um domínio mais tarde, no Hub do Cliente.",
+    "paymentMethod": "Método de pagamento",
+    "methods": {
+      "card": "Cartão (Stripe)",
+      "paypal": "PayPal",
+      "bank": "Transferência bancária",
+      "qr": "Pagamento por QR local",
+      "wallet": "Carteira eletrónica"
+    },
+    "methodHints": {
+      "card": "Visa, Mastercard e outros. Entrega imediata da licença.",
+      "paypal": "Pague com o saldo ou o cartão associado ao PayPal.",
+      "bank": "Enviamos os dados bancários por email. A licença é emitida quando o pagamento for confirmado.",
+      "qr": "Leia com a aplicação do seu banco. Entrega após confirmação.",
+      "wallet": "Pague a partir da sua carteira móvel."
+    },
+    "terms": "Aceito os termos da licença e a política de privacidade.",
+    "placeOrder": "Fazer encomenda",
+    "placing": "A fazer a encomenda",
+    "secureNote": "Os pagamentos são feitos através das nossas ligações de pagamento encriptadas. Nunca vemos os dados do seu cartão.",
+    "whatHappensNext": "O que acontece a seguir",
+    "next1": "Recebe por email uma fatura com uma ligação de pagamento segura.",
+    "next2": "Após o pagamento, a chave de licença é emitida automaticamente e aparece no Hub do Cliente.",
+    "next3": "Planos geridos: contactamo-lo para agendar a configuração e a integração.",
+    "successTitle": "Encomenda feita",
+    "successBody": "Obrigado, {name}. A sua encomenda {order} foi criada. Pague a fatura {invoice} para a ativar.",
+    "payInvoice": "Abrir ligação de pagamento",
+    "goToHub": "Ir para o Hub do Cliente",
+    "demoNotice": "Compra de demonstração: nenhuma encomenda é criada até a API entrar em funcionamento.",
+    "empty": "Escolha um plano para continuar.",
+    "errors": {
+      "companyName": "Introduza o nome da empresa",
+      "contactName": "Introduza o seu nome",
+      "email": "Introduza um endereço de email válido",
+      "terms": "Tem de aceitar os termos para continuar",
+      "generic": "Ocorreu um erro. Tente novamente.",
+      "country": "Escolha o seu país"
+    }
+  },
+  "auth": {
+    "loginTitle": "Bem-vindo de volta",
+    "loginSubtitle": "Inicie sessão no seu Hub do Cliente ou backoffice.",
+    "registerTitle": "Crie a sua conta",
+    "registerSubtitle": "Gira as suas licenças, downloads e alojamento num só lugar.",
+    "email": "Email",
+    "password": "Palavra-passe",
+    "fullName": "Nome completo",
+    "company": "Empresa",
+    "confirmPassword": "Confirmar palavra-passe",
+    "forgotPassword": "Esqueceu-se da palavra-passe?",
+    "signIn": "Iniciar sessão",
+    "signingIn": "A iniciar sessão",
+    "createAccount": "Criar conta",
+    "creating": "A criar conta",
+    "noAccount": "É novo no 670Biz?",
+    "haveAccount": "Já tem uma conta?",
+    "showPassword": "Mostrar palavra-passe",
+    "hidePassword": "Ocultar palavra-passe",
+    "demoNotice": "A autenticação será ligada à API na próxima versão. Este formulário apenas valida os dados.",
+    "errors": {
+      "email": "Introduza um endereço de email válido",
+      "passwordMin": "Use pelo menos 10 caracteres",
+      "passwordRequired": "Introduza a sua palavra-passe",
+      "nameRequired": "Introduza o seu nome",
+      "mismatch": "As palavras-passe não coincidem",
+      "invalidCredentials": "O email ou a palavra-passe estão incorretos",
+      "locked": "Demasiadas tentativas. Tente novamente dentro de 15 minutos.",
+      "emailTaken": "Já existe uma conta com este email",
+      "rateLimited": "Demasiados pedidos. Aguarde um momento.",
+      "network": "Não foi possível contactar o servidor. Verifique a ligação.",
+      "generic": "Algo correu mal. Tente novamente.",
+      "validation": "Verifique os campos destacados."
+    },
+    "backofficeSoon": "Sessão iniciada como {name}. O backoffice para o seu perfil abre na próxima versão."
+  },
+  "faq": {
+    "eyebrow": "Perguntas frequentes",
+    "title": "Perguntas e respostas",
+    "items": [
+      {
+        "q": "O que recebo com a licença perpétua?",
+        "a": "O código-fonte completo, direitos de marca branca para a área de administração e o portal do cliente, utilizadores ilimitados, uma instalação de produção e 12 meses de atualizações e suporte. A renovação posterior é opcional."
+      },
+      {
+        "q": "O que acontece se não renovar?",
+        "a": "O seu software continua a funcionar para sempre. Apenas deixa de receber novas versões e suporte até renovar."
+      },
+      {
+        "q": "Como funciona o plano de alojamento gerido?",
+        "a": "Paga uma taxa de configuração única pela personalização da marca, migração de dados, integração do gateway de pagamento e formação, e depois uma taxa mensal ou anual pelo alojamento gerido, cópias de segurança, SSL, monitorização, atualizações e suporte com SLA."
+      },
+      {
+        "q": "Posso passar do alojamento gerido para uma licença mais tarde?",
+        "a": "Sim. Fale connosco e creditaremos parte do seu investimento de configuração para uma licença perpétua."
+      },
+      {
+        "q": "Que métodos de pagamento posso aceitar dos meus clientes?",
+        "a": "Stripe e PayPal para pagamentos internacionais, além de transferência bancária, QR local, carteira eletrónica e numerário. Os clientes pagam através de uma ligação segura, sem necessidade de conta."
+      },
+      {
+        "q": "A contabilidade é mesmo por partidas dobradas?",
+        "a": "Sim. Cada documento lança débitos e créditos equilibrados num plano de contas. O diário não pode ser editado nem eliminado, apenas corrigido com lançamentos de estorno."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Pronto para gerir o seu negócio numa só plataforma?",
+    "body": "Comece hoje com uma licença ou fale-nos da sua empresa e prepararemos um orçamento.",
+    "primary": "Escolher um plano",
+    "secondary": "Fale connosco"
+  },
+  "footer": {
+    "description": "A suite de gestão completa para empresas em crescimento em Timor-Leste e não só.",
+    "product": "Produto",
+    "company": "Empresa",
+    "account": "Conta",
+    "terms": "Termos da licença",
+    "privacy": "Privacidade",
+    "contact": "Contacto",
+    "rights": "Todos os direitos reservados.",
+    "madeIn": "Feito para Díli e para o mundo."
+  },
+  "hub": {
+    "title": "Hub do Cliente",
+    "welcome": "Bem-vindo de volta, {name}",
+    "subtitle": "As suas licenças, downloads, alojamento e faturas.",
+    "signOut": "Terminar sessão",
+    "nav": {
+      "overview": "Visão geral",
+      "licenses": "Licenças",
+      "downloads": "Downloads",
+      "hosting": "Alojamento gerido",
+      "invoices": "Faturas",
+      "tickets": "Suporte"
+    },
+    "overview": {
+      "activeLicenses": "Licenças ativas",
+      "domainsBound": "Domínios associados",
+      "hostingStatus": "Estado do alojamento",
+      "openInvoices": "Faturas em aberto",
+      "latestRelease": "Última versão",
+      "quickActions": "Ações rápidas",
+      "bindDomain": "Associar um domínio",
+      "downloadLatest": "Descarregar a última versão",
+      "newTicket": "Abrir um ticket de suporte",
+      "noRelease": "Ainda não foi publicada nenhuma versão."
+    },
+    "licenses": {
+      "title": "As suas licenças",
+      "key": "Chave de licença",
+      "plan": "Plano",
+      "status": "Estado",
+      "issued": "Emitida",
+      "updatesUntil": "Atualizações até",
+      "supportUntil": "Suporte até",
+      "installations": "Instalações",
+      "usedOf": "{used} de {max} utilizadas",
+      "domains": "Domínios associados",
+      "addDomain": "Associar domínio",
+      "domainPlaceholder": "erp.yourcompany.com",
+      "domainHelp": "Introduza apenas o host, sem https:// nem caminhos.",
+      "deactivate": "Desativar",
+      "lastCheckIn": "Última verificação",
+      "renew": "Renovar atualizações e suporte",
+      "noDomains": "Ainda não há nenhum domínio associado.",
+      "limitReached": "Limite de instalações atingido. Desative um domínio ou compre uma instalação extra.",
+      "invalidDomain": "Introduza um domínio válido, como erp.company.com",
+      "duplicateDomain": "Este domínio já está associado",
+      "copyKey": "Copiar chave de licença",
+      "statusValues": {
+        "ACTIVE": "Ativa",
+        "SUSPENDED": "Suspensa",
+        "EXPIRED": "Expirada",
+        "REVOKED": "Revogada",
+        "PENDING": "Pendente"
+      },
+      "empty": "Ainda não tem licenças.",
+      "environments": {
+        "PRODUCTION": "Produção",
+        "STAGING": "Pré-produção",
+        "DEVELOPMENT": "Desenvolvimento"
+      },
+      "notActive": "Só as licenças ativas podem associar domínios."
+    },
+    "downloads": {
+      "title": "Downloads de versões",
+      "subtitle": "Estão disponíveis as versões publicadas até à data das suas atualizações.",
+      "version": "Versão",
+      "channel": "Canal",
+      "published": "Publicada",
+      "files": "Ficheiros",
+      "download": "Descarregar",
+      "locked": "Após o período de atualizações",
+      "lockedHint": "Renove as atualizações e o suporte para desbloquear esta versão.",
+      "checksum": "SHA-256",
+      "notes": "Notas da versão",
+      "stable": "Estável",
+      "beta": "Beta",
+      "empty": "Ainda não foram publicadas versões.",
+      "preparing": "A preparar o seu download",
+      "errors": {
+        "expired": "Esta versão foi publicada depois de terminar o seu período de atualizações. Renove as atualizações e o suporte para a descarregar.",
+        "noLicense": "É necessária uma licença ativa para descarregar versões.",
+        "notFound": "Este ficheiro não está disponível neste momento. Contacte o suporte.",
+        "generic": "O download falhou. Tente novamente."
+      }
+    },
+    "hosting": {
+      "title": "Alojamento gerido",
+      "subscription": "Subscrição",
+      "status": "Estado",
+      "nextInvoice": "Próxima fatura",
+      "amount": "Taxa",
+      "interval": "Faturação",
+      "monthly": "Mensal",
+      "annual": "Anual",
+      "server": "Servidor",
+      "domain": "Domínio",
+      "region": "Região",
+      "version": "Versão da aplicação",
+      "uptime": "Disponibilidade (30 dias)",
+      "lastBackup": "Última cópia de segurança",
+      "sslExpires": "O SSL expira em",
+      "disk": "Disco",
+      "cpu": "CPU",
+      "memory": "Memória",
+      "backups": "Cópias de segurança recentes",
+      "backupOk": "Com êxito",
+      "backupFailed": "Falhou",
+      "instanceStatus": {
+        "ONLINE": "Online",
+        "DEGRADED": "Degradado",
+        "OFFLINE": "Offline",
+        "MAINTENANCE": "Em manutenção",
+        "PROVISIONING": "A provisionar",
+        "DECOMMISSIONED": "Desativado"
+      },
+      "subscriptionStatus": {
+        "ACTIVE": "Ativa",
+        "PAST_DUE": "Em atraso",
+        "SUSPENDED": "Suspensa",
+        "CANCELLED": "Cancelada",
+        "PROVISIONING": "A provisionar"
+      },
+      "empty": "Não tem nenhuma subscrição de alojamento gerido.",
+      "noBackups": "Ainda não há cópias de segurança.",
+      "noInstance": "O seu servidor está a ser preparado. Os detalhes aparecerão aqui quando estiver online."
+    },
+    "invoices": {
+      "title": "Faturas",
+      "number": "Fatura",
+      "date": "Emitida",
+      "due": "Vencimento",
+      "amount": "Montante",
+      "balance": "Saldo",
+      "status": "Estado",
+      "pay": "Pagar agora",
+      "pdf": "Descarregar PDF",
+      "statusValues": {
+        "PAID": "Paga",
+        "SENT": "Enviada",
+        "PARTIALLY_PAID": "Parcialmente paga",
+        "OVERDUE": "Vencida",
+        "DRAFT": "Rascunho",
+        "VOID": "Anulada",
+        "VIEWED": "Vista"
+      },
+      "empty": "Ainda não há faturas.",
+      "actions": "Ações",
+      "generatingPdf": "A gerar PDF",
+      "linkUnavailable": "Não existe ligação de pagamento para esta fatura. Contacte o suporte.",
+      "openingPayment": "A abrir a página de pagamento"
+    },
+    "tickets": {
+      "title": "Tickets de suporte",
+      "newTicket": "Novo ticket",
+      "subject": "Assunto",
+      "type": "Tipo",
+      "types": {
+        "support": "Suporte técnico",
+        "implementation": "Pedido de implementação",
+        "billing": "Questão de faturação"
+      },
+      "relatedTo": "Relacionado com",
+      "relatedNone": "Nada em específico",
+      "message": "Descreva o problema",
+      "priority": "Prioridade",
+      "priorities": {
+        "LOW": "Baixa",
+        "MEDIUM": "Média",
+        "HIGH": "Alta",
+        "URGENT": "Urgente"
+      },
+      "statusLabel": "Estado",
+      "statuses": {
+        "OPEN": "Aberto",
+        "IN_PROGRESS": "Em curso",
+        "RESOLVED": "Resolvido",
+        "PENDING": "Pendente",
+        "ON_HOLD": "Em espera",
+        "CLOSED": "Fechado"
+      },
+      "updated": "Atualizado",
+      "create": "Enviar ticket",
+      "created": "Ticket {number} criado",
+      "empty": "Ainda não há tickets.",
+      "errors": {
+        "subject": "Introduza um assunto",
+        "message": "Descreva o problema em poucas palavras"
+      },
+      "relatedLicense": "Licença",
+      "relatedHosting": "Alojamento"
+    },
+    "clientOnly": {
+      "title": "Apenas contas de cliente",
+      "body": "O Client Hub destina-se a contas de cliente. Iniciou sessão com uma conta da equipa, por isso não são apresentados dados de clientes."
+    },
+    "errors": {
+      "generic": "Ocorreu um erro. Tente novamente.",
+      "network": "Não foi possível contactar o servidor. Verifique a sua ligação.",
+      "forbidden": "Não tem acesso a esta secção.",
+      "retry": "Tentar novamente"
+    }
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "body": "A página que procura não existe ou foi movida.",
+    "home": "Voltar à página inicial"
+  },
+  "errorPage": {
+    "title": "Ocorreu um erro",
+    "body": "Ocorreu um erro inesperado. Tente novamente.",
+    "retry": "Tentar novamente"
+  },
+  "pay": {
+    "notFound": "Esta ligação de pagamento não é válida ou expirou.",
+    "error": "Algo correu mal. Tente novamente.",
+    "confirming": "A confirmar o seu pagamento. Esta página atualiza automaticamente.",
+    "cancelled": "O pagamento foi cancelado. Pode escolher um método e tentar novamente.",
+    "paidThanks": "Pagamento recebido. Obrigado!",
+    "billedTo": "Faturado a",
+    "description": "Descrição",
+    "qty": "Qtd.",
+    "subtotal": "Subtotal",
+    "tax": "Imposto",
+    "paid": "Pago",
+    "chooseMethod": "Escolha um método de pagamento",
+    "noMethods": "Não há métodos de pagamento disponíveis. Contacte o emitente.",
+    "instructions": "Instruções de pagamento",
+    "afterTransfer": "O pagamento é confirmado quando o emitente o receber. Use a referência abaixo.",
+    "redirecting": "A abrir pagamento seguro",
+    "secure": "Os pagamentos são processados em segurança. Nunca vemos os dados do seu cartão."
+  }
+}

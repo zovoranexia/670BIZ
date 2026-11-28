@@ -1,0 +1,779 @@
+{
+  "meta": {
+    "title": "670Biz | Bisnis Anda, Semua dalam Satu",
+    "description": "Akuntansi, faktur, POS, inventaris, CRM, proyek, dukungan, dan SDM dalam satu platform. Miliki dengan lisensi permanen atau serahkan hosting kepada kami.",
+    "clientHubTitle": "Client Hub | 670Biz",
+    "loginTitle": "Masuk | 670Biz",
+    "registerTitle": "Buat akun | 670Biz",
+    "checkoutTitle": "Checkout | 670Biz",
+    "estimatorTitle": "Estimator B2B | 670Biz"
+  },
+  "common": {
+    "appName": "670Biz",
+    "tagline": "Bisnis Anda, Semua dalam Satu",
+    "loading": "Memuat",
+    "loadingLabel": "Memuat 670Biz",
+    "back": "Kembali",
+    "next": "Berikutnya",
+    "continue": "Lanjutkan",
+    "cancel": "Batal",
+    "submit": "Kirim",
+    "save": "Simpan",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "close": "Tutup",
+    "learnMore": "Pelajari selengkapnya",
+    "getStarted": "Mulai sekarang",
+    "required": "Wajib diisi",
+    "optional": "Opsional",
+    "perMonth": "/bulan",
+    "perYear": "/tahun",
+    "oneTime": "sekali bayar",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "free": "Gratis",
+    "yes": "Ya",
+    "no": "Tidak",
+    "skipToContent": "Langsung ke konten",
+    "estimateDisclaimer": "Estimasi bersifat indikatif. Penawaran final dikonfirmasi setelah sesi konsultasi singkat.",
+    "decrease": "Kurangi",
+    "increase": "Tambah"
+  },
+  "nav": {
+    "modules": "Modul",
+    "pricing": "Harga",
+    "estimator": "Estimator",
+    "faq": "FAQ",
+    "login": "Masuk",
+    "register": "Buat akun",
+    "clientHub": "Client Hub",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeSystem": "Sistem",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "home": "Beranda 670Biz",
+    "main": "Navigasi utama"
+  },
+  "hero": {
+    "eyebrow": "Suite bisnis dan platform lisensi",
+    "title": "Jalankan seluruh bisnis Anda",
+    "titleAccent": "dari satu tempat",
+    "subtitle": "Akuntansi, faktur, POS, inventaris, CRM, proyek, dukungan, dan SDM dalam satu platform yang cepat. Beli sekali dan miliki selamanya, atau serahkan penyiapan dan hosting kepada kami.",
+    "ctaPrimary": "Lihat harga",
+    "ctaSecondary": "Minta penawaran",
+    "point1": "Kode sumber lengkap dan hak white-label",
+    "point2": "Inggris, Portugis, Tetun, dan Indonesia",
+    "point3": "Akuntansi double-entry bawaan",
+    "previewAlt": "Pratinjau dasbor eksekutif 670Biz",
+    "floatPaid": "Faktur INV-00042 dibayar",
+    "floatPaidAmount": "+$1,240.00",
+    "floatLead": "Prospek baru: Suai Fisheries",
+    "floatStock": "Stok menipis: Arabica 1kg",
+    "floatTicket": "Tiket selesai dalam 14 menit"
+  },
+  "dashboardPreview": {
+    "revenue": "Pendapatan",
+    "expenses": "Pengeluaran",
+    "profit": "Laba bersih",
+    "receivables": "Piutang",
+    "thisMonth": "Bulan ini",
+    "cashflow": "Arus kas",
+    "recentInvoices": "Faktur terbaru",
+    "paid": "Lunas",
+    "sent": "Terkirim",
+    "overdue": "Jatuh tempo",
+    "partial": "Sebagian"
+  },
+  "trust": {
+    "item1Value": "12",
+    "item1Label": "modul yang dapat diaktifkan",
+    "item2Value": "4",
+    "item2Label": "bahasa",
+    "item3Value": "100%",
+    "item3Label": "white-label",
+    "item4Value": "UTC+9",
+    "item4Label": "waktu Dili secara default"
+  },
+  "modules": {
+    "eyebrow": "Semua dalam satu suite",
+    "title": "Setiap modul yang dibutuhkan bisnis Anda",
+    "subtitle": "Aktifkan atau nonaktifkan modul untuk setiap organisasi. Semuanya berbagi satu basis data, sehingga satu penjualan langsung memperbarui stok, buku besar, dan riwayat pelanggan.",
+    "groups": {
+      "accounting": {
+        "name": "Akuntansi",
+        "tagline": "Pembukuan double-entry sejati",
+        "description": "Bagan akun lengkap, rekening bank dan kas, serta jurnal append-only. Kesalahan dikoreksi dengan jurnal pembalik, tidak pernah dengan pengeditan.",
+        "bullets": [
+          "Laba rugi, neraca, arus kas, neraca saldo",
+          "Buku besar dan rekening koran akun (PDF dan CSV)",
+          "Tagihan, aset tetap, dan transfer antarakun",
+          "Multimata uang dengan aritmetika desimal yang presisi"
+        ]
+      },
+      "sales": {
+        "name": "Penjualan dan POS",
+        "tagline": "Dari penawaran hingga pembayaran",
+        "description": "Penawaran berubah menjadi faktur dalam satu klik. Klien membuka tautan bayar yang aman, mengunduh PDF, dan membayar tanpa perlu masuk.",
+        "bullets": [
+          "Faktur berulang, nota kredit, dan pembayaran sebagian",
+          "Pengingat pembayaran otomatis",
+          "Stripe, PayPal, transfer bank, QR lokal, e-wallet, dan tunai",
+          "POS cepat dengan papan ketik dan layar sentuh, tersinkron dengan stok dan pembukuan"
+        ]
+      },
+      "inventory": {
+        "name": "Inventaris dan pembelian",
+        "tagline": "Ketahui apa yang Anda miliki",
+        "description": "Lacak stok hanya di tempat yang penting. Perusahaan jasa cukup menonaktifkannya.",
+        "bullets": [
+          "Produk, jasa, dan kategori",
+          "Banyak gudang dengan biaya rata-rata tertimbang",
+          "Pesanan pembelian dan tagihan pemasok",
+          "Peringatan stok menipis dan riwayat stok lengkap"
+        ]
+      },
+      "crm": {
+        "name": "CRM dan portal klien",
+        "tagline": "Kenali setiap pelanggan",
+        "description": "Tampilan 360 derajat untuk setiap perusahaan dan individu, pipeline prospek, dan portal white-label tempat klien Anda masuk.",
+        "bullets": [
+          "Grup pelanggan, kolom kustom, dan lini masa interaksi",
+          "Pipeline prospek dari penjaringan hingga konversi",
+          "Kampanye dan rangkaian email serta SMS",
+          "Portal untuk faktur, pesanan, proyek, dan tiket"
+        ]
+      },
+      "work": {
+        "name": "Proyek dan pekerjaan",
+        "tagline": "Selesai tepat waktu",
+        "description": "Rencanakan pekerjaan, catat waktu, dan tagihkan, semuanya terhubung dengan pelanggan dan faktur.",
+        "bullets": [
+          "Tugas dalam bentuk daftar atau Kanban, dengan milestone",
+          "Lembar waktu dan penagihan berbasis proyek",
+          "Kalender, kontrak, dan berkas bersama",
+          "Brankas tim terenkripsi untuk kredensial"
+        ]
+      },
+      "support": {
+        "name": "Dukungan dan basis pengetahuan",
+        "tagline": "Jawab lebih cepat",
+        "description": "Agen melihat konteks penagihan dan pesanan pelanggan tepat di samping setiap tiket.",
+        "bullets": [
+          "Tiket multi-departemen dengan prioritas SLA",
+          "Balasan siap pakai dan catatan internal",
+          "Basis pengetahuan publik dan privat",
+          "Pelanggan membuat tiket dari portal mereka"
+        ]
+      },
+      "hrm": {
+        "name": "SDM dan penggajian",
+        "tagline": "Pedulikan tim Anda",
+        "description": "Dari direktori karyawan hingga slip gaji, dengan cuti, kehadiran, dan klaim biaya di antaranya.",
+        "bullets": [
+          "Direktori karyawan dan pipeline rekrutmen",
+          "Manajemen kehadiran dan cuti",
+          "Proses penggajian dengan slip gaji yang dapat diunduh",
+          "Potongan yang dapat dikonfigurasi sesuai aturan setempat"
+        ]
+      }
+    }
+  },
+  "why": {
+    "eyebrow": "Dibangun untuk bisnis nyata",
+    "title": "Rekayasa yang serius, mudah digunakan",
+    "items": {
+      "ledger": {
+        "title": "Pembukuan yang dapat diandalkan",
+        "body": "Setiap penjualan, tagihan, dan penggajian dicatat sebagai jurnal double-entry yang seimbang. Jurnal bersifat append-only, ditegakkan oleh basis data itu sendiri."
+      },
+      "whitelabel": {
+        "title": "Merek Anda, bukan kami",
+        "body": "Ubah logo, warna, dan domain area admin serta portal klien. Jual kembali sebagai produk Anda sendiri."
+      },
+      "languages": {
+        "title": "Berbicara dalam bahasa Anda",
+        "body": "Bahasa Inggris, Portugis, Tetun, dan Indonesia di seluruh produk, dengan waktu Dili dan dolar AS sebagai default."
+      },
+      "payments": {
+        "title": "Terima pembayaran secara lokal",
+        "body": "Kartu internasional ditambah transfer bank, QR, dan e-wallet. Webhook bersifat idempoten, sehingga percobaan ulang tidak pernah menagih dua kali."
+      },
+      "security": {
+        "title": "Izin yang terperinci",
+        "body": "Sembilan peran dengan pengaman tingkat izin pada setiap rute API dan layar, serta log audit untuk setiap perubahan."
+      },
+      "api": {
+        "title": "Terbuka sejak awal",
+        "body": "REST API dengan kunci dan cakupan, serta webhook keluar, untuk menghubungkan alat yang sudah Anda gunakan."
+      }
+    }
+  },
+  "showcase": {
+    "eyebrow": "Satu platform, banyak tampilan",
+    "title": "Dari kasir hingga ruang rapat",
+    "subtitle": "Data yang sama menggerakkan layar POS, buku besar akuntan, dan dasbor pemilik.",
+    "layerPos": "Checkout POS",
+    "layerLedger": "Buku besar",
+    "layerPipeline": "Pipeline prospek"
+  },
+  "pricing": {
+    "eyebrow": "Harga",
+    "title": "Dua cara memiliki 670Biz",
+    "subtitle": "Pilih model yang sesuai dengan cara perusahaan Anda membeli perangkat lunak. Contoh harga ditampilkan dalam dolar AS.",
+    "modelPerpetual": "Lisensi permanen self-hosted",
+    "modelManaged": "Biaya penyiapan + hosting terkelola",
+    "perpetualSummary": "Bayar sekali. Unduh kode sumber lengkap, host sendiri, dan ganti mereknya. Pembaruan dan dukungan termasuk selama 12 bulan, dapat diperpanjang setiap tahun.",
+    "managedSummary": "Kami mengimplementasikannya untuk Anda, lalu menjalankannya. Biaya penyiapan sekali bayar ditambah biaya hosting dan dukungan prioritas berulang. Dibuat untuk perusahaan yang ingin sistemnya langsung berjalan, tanpa mengurus server.",
+    "intervalMonthly": "Bulanan",
+    "intervalAnnual": "Tahunan",
+    "saveAnnual": "Hemat {amount} per tahun",
+    "mostPopular": "Paling populer",
+    "oneTimePayment": "Pembayaran sekali",
+    "setupFee": "Penyiapan dan implementasi sekali bayar",
+    "hostingFee": "Hosting terkelola dan dukungan prioritas",
+    "billedMonthly": "ditagih bulanan",
+    "billedAnnually": "ditagih tahunan",
+    "renewal": "Perpanjangan opsional pembaruan dan dukungan: {amount} per tahun",
+    "includesUsers": "Termasuk hingga {count} pengguna",
+    "unlimitedUsers": "Pengguna tanpa batas",
+    "installations": "{count, plural, other {# instalasi produksi}}",
+    "buyNow": "Beli sekarang",
+    "chooseManaged": "Pilih paket ini",
+    "requestQuote": "Minta penawaran",
+    "plans": {
+      "perpetual-standard": {
+        "name": "Standard",
+        "tagline": "Miliki selamanya. Bayar sekali.",
+        "features": [
+          "Unduh kode sumber lengkap",
+          "100% white-label (admin dan portal klien)",
+          "Pembaruan dan dukungan selama 12 bulan",
+          "Kunci lisensi otomatis dan pengikatan domain",
+          "Semua modul inti"
+        ]
+      },
+      "perpetual-enterprise": {
+        "name": "Enterprise",
+        "tagline": "Semuanya, termasuk API dan dukungan prioritas.",
+        "features": [
+          "Semua yang ada di Standard",
+          "REST API v2 dan manajemen kunci API",
+          "Webhook keluar",
+          "Dukungan prioritas pada tahun pertama",
+          "Pembaruan selama 12 bulan"
+        ]
+      },
+      "managed-business": {
+        "name": "Business",
+        "tagline": "Kami menyiapkan dan menjalankannya untuk Anda.",
+        "features": [
+          "Kustomisasi merek",
+          "Migrasi data dari sistem Anda saat ini",
+          "Integrasi gateway pembayaran lokal",
+          "Orientasi dan pelatihan staf",
+          "VPS terkelola, SSL, pemantauan, dan pencadangan harian",
+          "Pembaruan dan dukungan SLA"
+        ]
+      },
+      "managed-enterprise": {
+        "name": "Enterprise",
+        "tagline": "Sumber daya khusus dan SLA prioritas.",
+        "features": [
+          "Semua yang ada di Business",
+          "Sumber daya server khusus",
+          "Dukungan SLA prioritas",
+          "Program orientasi lanjutan",
+          "REST API dan webhook"
+        ]
+      }
+    },
+    "compare": {
+      "title": "Model mana yang tepat untuk Anda?",
+      "feature": "Fitur",
+      "perpetual": "Lisensi permanen",
+      "managed": "Penyiapan + hosting",
+      "rows": {
+        "payment": "Cara pembayaran",
+        "source": "Kode sumber lengkap",
+        "whitelabel": "Hak white-label",
+        "users": "Pengguna",
+        "hosting": "Hosting dan server",
+        "backups": "Pencadangan, SSL, dan pemantauan",
+        "setup": "Penyiapan dan migrasi data",
+        "updates": "Pembaruan",
+        "support": "Dukungan"
+      },
+      "values": {
+        "paymentPerpetual": "Sekali, di muka",
+        "paymentManaged": "Biaya penyiapan + bulanan atau tahunan",
+        "yes": "Termasuk",
+        "no": "Tidak termasuk",
+        "unlimited": "Tanpa batas",
+        "usersManaged": "Menyesuaikan paket hosting",
+        "hostingPerpetual": "Anda yang host",
+        "hostingManaged": "Kami yang host",
+        "backupsPerpetual": "Tanggung jawab Anda",
+        "backupsManaged": "Termasuk",
+        "setupPerpetual": "Add-on opsional",
+        "setupManaged": "Termasuk",
+        "updatesPerpetual": "12 bulan, lalu perpanjangan opsional",
+        "updatesManaged": "Berkelanjutan selama berlangganan",
+        "supportPerpetual": "12 bulan, lalu perpanjangan opsional",
+        "supportManaged": "Dukungan SLA selama berlangganan"
+      }
+    }
+  },
+  "estimator": {
+    "eyebrow": "Estimator B2B",
+    "title": "Perkirakan investasi Anda",
+    "subtitle": "Ceritakan tentang perusahaan Anda dan lihat estimasi instan. Kirimkan kepada kami dan kami akan mengonfirmasi penawaran final.",
+    "stepPlan": "Paket",
+    "stepScope": "Cakupan",
+    "stepContact": "Kontak",
+    "model": "Model pembelian",
+    "plan": "Paket",
+    "billingInterval": "Penagihan hosting",
+    "userCount": "Jumlah pengguna",
+    "userCountHelp": "Pengguna di atas jumlah yang termasuk ditagih dalam blok berisi {size}.",
+    "modules": "Modul yang Anda butuhkan",
+    "modulesHelp": "Anda dapat mengubahnya nanti di Pengaturan.",
+    "addons": "Layanan dan add-on",
+    "quantity": "Jumlah",
+    "perUnit": {
+      "flat": "biaya tetap",
+      "perInstallation": "per instalasi",
+      "perDay": "per hari",
+      "perGateway": "per gateway",
+      "perYear": "per tahun"
+    },
+    "addonNames": {
+      "extra-installation": "Instalasi produksi tambahan",
+      "data-migration": "Migrasi data",
+      "gateway-integration": "Integrasi gateway pembayaran lokal",
+      "staff-training": "Orientasi dan pelatihan staf",
+      "brand-customization": "Paket kustomisasi merek",
+      "priority-support": "Peningkatan ke dukungan prioritas"
+    },
+    "summary": "Estimasi Anda",
+    "lineLicense": "Lisensi {plan}",
+    "lineSetup": "Penyiapan dan implementasi {plan}",
+    "lineHosting": "Hosting terkelola {plan}",
+    "lineUsers": "Kapasitas pengguna tambahan ({count, plural, other {# blok}})",
+    "dueUpFront": "Dibayar di muka",
+    "recurringMonthly": "Berulang, bulanan",
+    "recurringAnnual": "Berulang, tahunan",
+    "firstYear": "Total tahun pertama",
+    "companyName": "Nama perusahaan",
+    "contactName": "Nama Anda",
+    "email": "Email kerja",
+    "phone": "Telepon atau WhatsApp",
+    "country": "Negara",
+    "industry": "Industri",
+    "message": "Ada hal yang perlu kami ketahui?",
+    "messagePlaceholder": "Sistem saat ini, tanggal go-live, kebutuhan khusus...",
+    "consent": "Saya setuju 670Biz dapat menghubungi saya terkait penawaran ini.",
+    "send": "Kirim permintaan penawaran",
+    "sending": "Mengirim",
+    "or": "atau",
+    "checkoutDirect": "Lewati penawaran dan checkout sekarang",
+    "successTitle": "Permintaan diterima",
+    "successBody": "Terima kasih, {name}. Nomor referensi Anda adalah {reference}. Kami akan membalas ke {email} dalam satu hari kerja.",
+    "newEstimate": "Mulai estimasi baru",
+    "errors": {
+      "companyName": "Masukkan nama perusahaan Anda",
+      "contactName": "Masukkan nama Anda",
+      "email": "Masukkan alamat email yang valid",
+      "consent": "Harap konfirmasi agar kami dapat menghubungi Anda",
+      "userCount": "Masukkan angka antara 1 dan 5000",
+      "generic": "Terjadi kesalahan. Silakan coba lagi."
+    },
+    "progress": "Kemajuan",
+    "moduleNames": {
+      "ACCOUNTING": "Akuntansi",
+      "SALES": "Penjualan",
+      "POS": "POS",
+      "INVENTORY": "Inventaris",
+      "PURCHASES": "Pembelian",
+      "CRM": "CRM",
+      "MARKETING": "Pemasaran",
+      "WORK": "Proyek",
+      "SUPPORT": "Dukungan",
+      "KNOWLEDGE_BASE": "Basis pengetahuan",
+      "HRM": "SDM",
+      "PAYROLL": "Penggajian"
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Buat pesanan Anda. Anda akan menerima faktur dengan tautan pembayaran yang aman.",
+    "stepDetails": "Detail Anda",
+    "stepPayment": "Pembayaran",
+    "stepDone": "Konfirmasi",
+    "orderSummary": "Ringkasan pesanan",
+    "plan": "Paket",
+    "changePlan": "Ubah paket",
+    "billingInterval": "Penagihan hosting",
+    "companyName": "Nama perusahaan",
+    "contactName": "Nama lengkap",
+    "email": "Email",
+    "phone": "Telepon",
+    "country": "Negara",
+    "taxId": "ID pajak (opsional)",
+    "domain": "Domain produksi (opsional)",
+    "domainHelp": "Anda dapat mengikat lisensi ke domain nanti di Client Hub.",
+    "paymentMethod": "Metode pembayaran",
+    "methods": {
+      "card": "Kartu (Stripe)",
+      "paypal": "PayPal",
+      "bank": "Transfer bank",
+      "qr": "Pembayaran QR lokal",
+      "wallet": "E-wallet"
+    },
+    "methodHints": {
+      "card": "Visa, Mastercard, dan lainnya. Lisensi dikirim seketika.",
+      "paypal": "Bayar dengan saldo atau kartu PayPal Anda.",
+      "bank": "Kami mengirim detail bank melalui email. Lisensi diterbitkan setelah pembayaran diterima.",
+      "qr": "Pindai dengan aplikasi perbankan Anda. Dikirim setelah konfirmasi.",
+      "wallet": "Bayar dari dompet seluler Anda."
+    },
+    "terms": "Saya menyetujui ketentuan lisensi dan kebijakan privasi.",
+    "placeOrder": "Buat pesanan",
+    "placing": "Membuat pesanan",
+    "secureNote": "Pembayaran melalui tautan pembayaran terenkripsi kami. Kami tidak pernah melihat detail kartu Anda.",
+    "whatHappensNext": "Langkah selanjutnya",
+    "next1": "Anda menerima faktur dengan tautan bayar yang aman melalui email.",
+    "next2": "Setelah pembayaran, kunci lisensi Anda diterbitkan otomatis dan muncul di Client Hub.",
+    "next3": "Paket terkelola: kami menghubungi Anda untuk menjadwalkan penyiapan dan orientasi.",
+    "successTitle": "Pesanan dibuat",
+    "successBody": "Terima kasih, {name}. Pesanan {order} telah dibuat. Bayar faktur {invoice} untuk mengaktifkannya.",
+    "payInvoice": "Buka tautan pembayaran",
+    "goToHub": "Ke Client Hub",
+    "demoNotice": "Checkout demo: tidak ada pesanan yang dibuat hingga API aktif.",
+    "empty": "Pilih paket untuk melanjutkan.",
+    "errors": {
+      "companyName": "Masukkan nama perusahaan Anda",
+      "contactName": "Masukkan nama Anda",
+      "email": "Masukkan alamat email yang valid",
+      "terms": "Anda harus menyetujui ketentuan untuk melanjutkan",
+      "generic": "Terjadi kesalahan. Silakan coba lagi.",
+      "country": "Pilih negara Anda"
+    }
+  },
+  "auth": {
+    "loginTitle": "Selamat datang kembali",
+    "loginSubtitle": "Masuk ke Client Hub atau backoffice Anda.",
+    "registerTitle": "Buat akun Anda",
+    "registerSubtitle": "Kelola lisensi, unduhan, dan hosting Anda di satu tempat.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "fullName": "Nama lengkap",
+    "company": "Perusahaan",
+    "confirmPassword": "Konfirmasi kata sandi",
+    "forgotPassword": "Lupa kata sandi?",
+    "signIn": "Masuk",
+    "signingIn": "Sedang masuk",
+    "createAccount": "Buat akun",
+    "creating": "Membuat akun",
+    "noAccount": "Baru di 670Biz?",
+    "haveAccount": "Sudah punya akun?",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi",
+    "demoNotice": "Autentikasi akan terhubung ke API pada rilis berikutnya. Formulir ini hanya melakukan validasi.",
+    "errors": {
+      "email": "Masukkan alamat email yang valid",
+      "passwordMin": "Gunakan minimal 10 karakter",
+      "passwordRequired": "Masukkan kata sandi Anda",
+      "nameRequired": "Masukkan nama Anda",
+      "mismatch": "Kata sandi tidak cocok",
+      "invalidCredentials": "Email atau kata sandi salah",
+      "locked": "Terlalu banyak percobaan. Coba lagi dalam 15 menit.",
+      "emailTaken": "Akun dengan email ini sudah ada",
+      "rateLimited": "Terlalu banyak permintaan. Mohon tunggu sebentar.",
+      "network": "Tidak dapat menjangkau server. Periksa koneksi Anda.",
+      "generic": "Terjadi kesalahan. Silakan coba lagi.",
+      "validation": "Periksa kolom yang ditandai."
+    },
+    "backofficeSoon": "Masuk sebagai {name}. Backoffice untuk peran Anda dibuka pada rilis berikutnya."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Pertanyaan, terjawab",
+    "items": [
+      {
+        "q": "Apa yang saya dapatkan dengan lisensi permanen?",
+        "a": "Kode sumber lengkap, hak white-label untuk area admin dan portal klien, pengguna tanpa batas, satu instalasi produksi, serta pembaruan dan dukungan selama 12 bulan. Perpanjangan setelahnya bersifat opsional."
+      },
+      {
+        "q": "Apa yang terjadi jika saya tidak memperpanjang?",
+        "a": "Perangkat lunak Anda tetap berfungsi selamanya. Anda hanya berhenti menerima rilis baru dan dukungan hingga Anda memperpanjang."
+      },
+      {
+        "q": "Bagaimana cara kerja paket hosting terkelola?",
+        "a": "Anda membayar biaya penyiapan sekali untuk branding, migrasi data, integrasi gateway pembayaran, dan pelatihan, lalu biaya bulanan atau tahunan untuk hosting terkelola, pencadangan, SSL, pemantauan, pembaruan, dan dukungan SLA."
+      },
+      {
+        "q": "Bisakah saya beralih dari hosting terkelola ke lisensi di kemudian hari?",
+        "a": "Bisa. Hubungi kami dan kami akan mengkreditkan sebagian investasi penyiapan Anda untuk lisensi permanen."
+      },
+      {
+        "q": "Metode pembayaran apa yang dapat saya terima dari klien?",
+        "a": "Stripe dan PayPal untuk pembayaran internasional, ditambah transfer bank, QR lokal, e-wallet, dan tunai. Klien membayar dari tautan yang aman tanpa perlu akun."
+      },
+      {
+        "q": "Apakah akuntansinya benar-benar double-entry?",
+        "a": "Ya. Setiap dokumen mencatat debit dan kredit yang seimbang ke bagan akun. Jurnal tidak dapat diedit atau dihapus, hanya dikoreksi dengan jurnal pembalik."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Siap menjalankan bisnis Anda dalam satu platform?",
+    "body": "Mulai dengan lisensi hari ini, atau ceritakan tentang perusahaan Anda dan kami akan menyiapkan penawaran.",
+    "primary": "Pilih paket",
+    "secondary": "Hubungi kami"
+  },
+  "footer": {
+    "description": "Suite bisnis serbaguna untuk perusahaan yang berkembang di Timor-Leste dan sekitarnya.",
+    "product": "Produk",
+    "company": "Perusahaan",
+    "account": "Akun",
+    "terms": "Ketentuan lisensi",
+    "privacy": "Privasi",
+    "contact": "Kontak",
+    "rights": "Hak cipta dilindungi.",
+    "madeIn": "Dibuat untuk Dili dan dunia."
+  },
+  "hub": {
+    "title": "Client Hub",
+    "welcome": "Selamat datang kembali, {name}",
+    "subtitle": "Lisensi, unduhan, hosting, dan faktur Anda.",
+    "signOut": "Keluar",
+    "nav": {
+      "overview": "Ringkasan",
+      "licenses": "Lisensi",
+      "downloads": "Unduhan",
+      "hosting": "Hosting terkelola",
+      "invoices": "Faktur",
+      "tickets": "Dukungan"
+    },
+    "overview": {
+      "activeLicenses": "Lisensi aktif",
+      "domainsBound": "Domain terikat",
+      "hostingStatus": "Status hosting",
+      "openInvoices": "Faktur terbuka",
+      "latestRelease": "Rilis terbaru",
+      "quickActions": "Aksi cepat",
+      "bindDomain": "Ikat domain",
+      "downloadLatest": "Unduh rilis terbaru",
+      "newTicket": "Buka tiket dukungan",
+      "noRelease": "Belum ada rilis yang diterbitkan."
+    },
+    "licenses": {
+      "title": "Lisensi Anda",
+      "key": "Kunci lisensi",
+      "plan": "Paket",
+      "status": "Status",
+      "issued": "Diterbitkan",
+      "updatesUntil": "Pembaruan hingga",
+      "supportUntil": "Dukungan hingga",
+      "installations": "Instalasi",
+      "usedOf": "{used} dari {max} terpakai",
+      "domains": "Domain terikat",
+      "addDomain": "Ikat domain",
+      "domainPlaceholder": "erp.yourcompany.com",
+      "domainHelp": "Masukkan host saja, tanpa https:// atau path.",
+      "deactivate": "Nonaktifkan",
+      "lastCheckIn": "Check-in terakhir",
+      "renew": "Perpanjang pembaruan dan dukungan",
+      "noDomains": "Belum ada domain yang terikat.",
+      "limitReached": "Batas instalasi tercapai. Nonaktifkan domain atau beli instalasi tambahan.",
+      "invalidDomain": "Masukkan domain yang valid, misalnya erp.company.com",
+      "duplicateDomain": "Domain ini sudah terikat",
+      "copyKey": "Salin kunci lisensi",
+      "statusValues": {
+        "ACTIVE": "Aktif",
+        "SUSPENDED": "Ditangguhkan",
+        "EXPIRED": "Kedaluwarsa",
+        "REVOKED": "Dicabut",
+        "PENDING": "Menunggu"
+      },
+      "empty": "Anda belum memiliki lisensi.",
+      "environments": {
+        "PRODUCTION": "Produksi",
+        "STAGING": "Staging",
+        "DEVELOPMENT": "Pengembangan"
+      },
+      "notActive": "Hanya lisensi aktif yang dapat mengikat domain."
+    },
+    "downloads": {
+      "title": "Unduhan rilis",
+      "subtitle": "Rilis yang diterbitkan hingga tanggal pembaruan Anda tersedia.",
+      "version": "Versi",
+      "channel": "Kanal",
+      "published": "Diterbitkan",
+      "files": "Berkas",
+      "download": "Unduh",
+      "locked": "Setelah masa pembaruan Anda",
+      "lockedHint": "Perpanjang pembaruan dan dukungan untuk membuka rilis ini.",
+      "checksum": "SHA-256",
+      "notes": "Catatan rilis",
+      "stable": "Stabil",
+      "beta": "Beta",
+      "empty": "Belum ada rilis yang diterbitkan.",
+      "preparing": "Menyiapkan unduhan Anda",
+      "errors": {
+        "expired": "Rilis ini diterbitkan setelah masa pembaruan Anda berakhir. Perpanjang pembaruan dan dukungan untuk mengunduhnya.",
+        "noLicense": "Lisensi aktif diperlukan untuk mengunduh rilis.",
+        "notFound": "Berkas ini sedang tidak tersedia. Silakan hubungi dukungan.",
+        "generic": "Unduhan gagal. Silakan coba lagi."
+      }
+    },
+    "hosting": {
+      "title": "Hosting terkelola",
+      "subscription": "Langganan",
+      "status": "Status",
+      "nextInvoice": "Faktur berikutnya",
+      "amount": "Biaya",
+      "interval": "Penagihan",
+      "monthly": "Bulanan",
+      "annual": "Tahunan",
+      "server": "Server",
+      "domain": "Domain",
+      "region": "Wilayah",
+      "version": "Versi aplikasi",
+      "uptime": "Uptime (30 hari)",
+      "lastBackup": "Pencadangan terakhir",
+      "sslExpires": "SSL kedaluwarsa",
+      "disk": "Disk",
+      "cpu": "CPU",
+      "memory": "Memori",
+      "backups": "Pencadangan terbaru",
+      "backupOk": "Berhasil",
+      "backupFailed": "Gagal",
+      "instanceStatus": {
+        "ONLINE": "Daring",
+        "DEGRADED": "Menurun",
+        "OFFLINE": "Luring",
+        "MAINTENANCE": "Pemeliharaan",
+        "PROVISIONING": "Penyediaan",
+        "DECOMMISSIONED": "Dinonaktifkan"
+      },
+      "subscriptionStatus": {
+        "ACTIVE": "Aktif",
+        "PAST_DUE": "Lewat jatuh tempo",
+        "SUSPENDED": "Ditangguhkan",
+        "CANCELLED": "Dibatalkan",
+        "PROVISIONING": "Penyediaan"
+      },
+      "empty": "Anda tidak memiliki langganan hosting terkelola.",
+      "noBackups": "Belum ada pencadangan.",
+      "noInstance": "Server Anda sedang disiapkan. Detailnya akan muncul di sini setelah online."
+    },
+    "invoices": {
+      "title": "Faktur",
+      "number": "Faktur",
+      "date": "Diterbitkan",
+      "due": "Jatuh tempo",
+      "amount": "Jumlah",
+      "balance": "Sisa tagihan",
+      "status": "Status",
+      "pay": "Bayar sekarang",
+      "pdf": "Unduh PDF",
+      "statusValues": {
+        "PAID": "Lunas",
+        "SENT": "Terkirim",
+        "PARTIALLY_PAID": "Dibayar sebagian",
+        "OVERDUE": "Lewat jatuh tempo",
+        "DRAFT": "Draf",
+        "VOID": "Dibatalkan",
+        "VIEWED": "Sudah dilihat"
+      },
+      "empty": "Belum ada faktur.",
+      "actions": "Tindakan",
+      "generatingPdf": "Membuat PDF",
+      "linkUnavailable": "Tautan pembayaran tidak tersedia untuk faktur ini. Silakan hubungi dukungan.",
+      "openingPayment": "Membuka halaman pembayaran"
+    },
+    "tickets": {
+      "title": "Tiket dukungan",
+      "newTicket": "Tiket baru",
+      "subject": "Subjek",
+      "type": "Jenis",
+      "types": {
+        "support": "Dukungan teknis",
+        "implementation": "Permintaan implementasi",
+        "billing": "Pertanyaan penagihan"
+      },
+      "relatedTo": "Terkait dengan",
+      "relatedNone": "Tidak ada yang spesifik",
+      "message": "Jelaskan masalahnya",
+      "priority": "Prioritas",
+      "priorities": {
+        "LOW": "Rendah",
+        "MEDIUM": "Sedang",
+        "HIGH": "Tinggi",
+        "URGENT": "Mendesak"
+      },
+      "statusLabel": "Status",
+      "statuses": {
+        "OPEN": "Terbuka",
+        "IN_PROGRESS": "Sedang diproses",
+        "RESOLVED": "Terselesaikan",
+        "PENDING": "Menunggu",
+        "ON_HOLD": "Ditahan",
+        "CLOSED": "Ditutup"
+      },
+      "updated": "Diperbarui",
+      "create": "Kirim tiket",
+      "created": "Tiket {number} dibuat",
+      "empty": "Belum ada tiket.",
+      "errors": {
+        "subject": "Masukkan subjek",
+        "message": "Jelaskan masalahnya dengan beberapa kata"
+      },
+      "relatedLicense": "Lisensi",
+      "relatedHosting": "Hosting"
+    },
+    "clientOnly": {
+      "title": "Hanya akun pelanggan",
+      "body": "Client Hub ditujukan untuk akun pelanggan. Anda masuk dengan akun staf, sehingga data pelanggan tidak ditampilkan."
+    },
+    "errors": {
+      "generic": "Terjadi kesalahan. Silakan coba lagi.",
+      "network": "Tidak dapat menjangkau server. Periksa koneksi Anda.",
+      "forbidden": "Anda tidak memiliki akses ke bagian ini.",
+      "retry": "Coba lagi"
+    }
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
+    "home": "Kembali ke beranda"
+  },
+  "errorPage": {
+    "title": "Terjadi kesalahan",
+    "body": "Terjadi kesalahan tak terduga. Silakan coba lagi.",
+    "retry": "Coba lagi"
+  },
+  "pay": {
+    "notFound": "Tautan pembayaran ini tidak valid atau sudah kedaluwarsa.",
+    "error": "Terjadi kesalahan. Silakan coba lagi.",
+    "confirming": "Mengonfirmasi pembayaran Anda. Halaman ini diperbarui otomatis.",
+    "cancelled": "Pembayaran dibatalkan. Anda dapat memilih metode dan mencoba lagi.",
+    "paidThanks": "Pembayaran diterima. Terima kasih!",
+    "billedTo": "Ditagihkan kepada",
+    "description": "Deskripsi",
+    "qty": "Jml",
+    "subtotal": "Subtotal",
+    "tax": "Pajak",
+    "paid": "Dibayar",
+    "chooseMethod": "Pilih metode pembayaran",
+    "noMethods": "Tidak ada metode pembayaran tersedia. Hubungi pengirim.",
+    "instructions": "Petunjuk pembayaran",
+    "afterTransfer": "Pembayaran dikonfirmasi setelah pengirim menerimanya. Gunakan referensi di bawah.",
+    "redirecting": "Membuka pembayaran aman",
+    "secure": "Pembayaran diproses dengan aman. Kami tidak pernah melihat data kartu Anda."
+  }
+}
