@@ -3790,6 +3790,8 @@ model PricingPlan {
   maxInstallations     Int?
   /// NULL = unlimited users.
   maxUsers             Int?
+  /// Managed plans: users covered by the base hosting fee; every started block of 25 users above this adds a surcharge.
+  includedUsers        Int?
   includedUpdateMonths Int       @default(12)
   supportLevel         String? // "standard" | "priority"
   isFeatured           Boolean   @default(false)

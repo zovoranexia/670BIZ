@@ -39,12 +39,15 @@ export interface Plan {
   whiteLabel: boolean;
   maxInstallations: number | null;
   maxUsers: number | null;
+  includedUsers: number | null;
   includedUpdateMonths: number;
   supportLevel: string | null;
   isFeatured: boolean;
   isActive: boolean;
   sortOrder: number;
   prices: Price[];
+  /** What the plan still needs before the website can sell it (empty = sellable). */
+  missing?: string[];
 }
 
 const LOCALES = ['pt', 'tet', 'id'] as const;
@@ -65,6 +68,7 @@ interface Values {
   whiteLabel: boolean;
   maxInstallations: string;
   maxUsers: string;
+  includedUsers: string;
   includedUpdateMonths: string;
   supportLevel: string;
   isFeatured: boolean;
@@ -72,11 +76,11 @@ interface Values {
   sortOrder: string;
   tr: Record<Loc, Tr>;
 }
-const FIELDS = ['key', 'model', 'name', 'tagline', 'description', 'features', 'includesSourceCode', 'whiteLabel', 'maxInstallations', 'maxUsers', 'includedUpdateMonths', 'supportLevel', 'isFeatured', 'isActive', 'sortOrder', 'translations'] as const;
+const FIELDS = ['key', 'model', 'name', 'tagline', 'description', 'features', 'includesSourceCode', 'whiteLabel', 'maxInstallations', 'maxUsers', 'includedUsers', 'includedUpdateMonths', 'supportLevel', 'isFeatured', 'isActive', 'sortOrder', 'translations'] as const;
 
 const blankTr: Tr = { name: '', tagline: '', description: '' };
 const blank: Values = {
-  key: '', model: 'PERPETUAL_LICENSE', name: '', tagline: '', description: '', features: [], includesSourceCode: false, whiteLabel: true, maxInstallations: '', maxUsers: '', includedUpdateMonths: '12',
+  key: '', model: 'PERPETUAL_LICENSE', name: '', tagline: '', description: '', features: [], includesSourceCode: false, whiteLabel: true, maxInstallations: '', maxUsers: '', includedUsers: '', includedUpdateMonths: '12',
   supportLevel: '', isFeatured: false, isActive: true, sortOrder: '0', tr: { pt: blankTr, tet: blankTr, id: blankTr },
 };
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
@@ -85,7 +89,7 @@ function toValues(p: Plan): Values {
   const tr = (l: Loc): Tr => ({ name: str(p.translations?.[l]?.name), tagline: str(p.translations?.[l]?.tagline), description: str(p.translations?.[l]?.description) });
   return {
     key: p.key, model: p.model, name: p.name, tagline: p.tagline ?? '', description: p.description ?? '', features: (p.features ?? []).map((value) => ({ value })), includesSourceCode: p.includesSourceCode, whiteLabel: p.whiteLabel,
-    maxInstallations: p.maxInstallations === null ? '' : String(p.maxInstallations), maxUsers: p.maxUsers === null ? '' : String(p.maxUsers), includedUpdateMonths: String(p.includedUpdateMonths),
+    maxInstallations: p.maxInstallations === null ? '' : String(p.maxInstallations), maxUsers: p.maxUsers === null ? '' : String(p.maxUsers), includedUsers: p.includedUsers === null ? '' : String(p.includedUsers), includedUpdateMonths: String(p.includedUpdateMonths),
     supportLevel: p.supportLevel ?? '', isFeatured: p.isFeatured, isActive: p.isActive, sortOrder: String(p.sortOrder), tr: { pt: tr('pt'), tet: tr('tet'), id: tr('id') },
   };
 }
@@ -127,12 +131,17 @@ export function PlanFormSheet({ open, onOpenChange, plan }: { open: boolean; onO
         whiteLabel: z.boolean(),
         maxInstallations: intField(1, 1000, true),
         maxUsers: intField(1, null, true),
+        includedUsers: intField(1, 100_000, true),
         includedUpdateMonths: intField(0, 120, false),
         supportLevel: z.string().trim().max(30, t('planForm.errors.supportLevel')),
         isFeatured: z.boolean(),
         isActive: z.boolean(),
         sortOrder: intField(0, 10_000, false),
         tr: z.object({ pt: trSchema, tet: trSchema, id: trSchema }),
+      })
+      // A managed plan cannot be sold without knowing how many users its hosting fee covers.
+      .superRefine((v, ctx) => {
+        if (v.model === 'MANAGED_HYBRID' && v.includedUsers === '') ctx.addIssue({ code: 'custom', path: ['includedUsers'], message: t('planForm.errors.integer') });
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [t, editing],
@@ -153,7 +162,7 @@ export function PlanFormSheet({ open, onOpenChange, plan }: { open: boolean; onO
       const translations = mergeTranslations(plan?.translations ?? null, v.tr);
       const body = {
         model: v.model, name: v.name.trim(), tagline: emptyToNull(v.tagline), description: emptyToNull(v.description), features: v.features.map((f) => f.value.trim()).filter(Boolean),
-        includesSourceCode: v.includesSourceCode, whiteLabel: v.whiteLabel, maxInstallations: intOrNull(v.maxInstallations), maxUsers: intOrNull(v.maxUsers), includedUpdateMonths: Number(v.includedUpdateMonths),
+        includesSourceCode: v.includesSourceCode, whiteLabel: v.whiteLabel, maxInstallations: intOrNull(v.maxInstallations), maxUsers: intOrNull(v.maxUsers), includedUsers: v.model === 'MANAGED_HYBRID' ? intOrNull(v.includedUsers) : null, includedUpdateMonths: Number(v.includedUpdateMonths),
         supportLevel: emptyToNull(v.supportLevel), isFeatured: v.isFeatured, isActive: v.isActive, sortOrder: Number(v.sortOrder), translations,
       };
       if (editing) {
@@ -238,6 +247,11 @@ export function PlanFormSheet({ open, onOpenChange, plan }: { open: boolean; onO
         <Field id="pl-maxusers" label={t('planForm.maxUsers')} hint={t('planForm.blankMeansUnlimited')} error={err.maxUsers?.message}>
           {(a) => <Input {...a} {...form.register('maxUsers')} inputMode="numeric" />}
         </Field>
+        {form.watch('model') === 'MANAGED_HYBRID' ? (
+          <Field id="pl-incusers" label={t('planForm.includedUsers')} hint={t('planForm.includedUsersHint')} required error={err.includedUsers?.message}>
+            {(a) => <Input {...a} {...form.register('includedUsers')} inputMode="numeric" />}
+          </Field>
+        ) : null}
         <Field id="pl-updates" label={t('planForm.updateMonths')} required error={err.includedUpdateMonths?.message}>
           {(a) => <Input {...a} {...form.register('includedUpdateMonths')} inputMode="numeric" />}
         </Field>

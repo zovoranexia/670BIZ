@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ADDON_UNIT_LABELS, SUPPORTED_ADDON_KINDS } from '@670biz/shared';
 import { pageQuery } from '../common/pagination.js';
 
 const trimmed = (max: number) => z.string().trim().max(max);
@@ -183,6 +184,12 @@ export const backupBody = z.object({
 });
 
 // pricing admin
+/** A price the estimator can bill: a positive whole number of cents (at most 2 decimals), below ten million. */
+const priceMoney = z
+  .union([z.string(), z.number()])
+  .transform(String)
+  .pipe(z.string().regex(/^\d{1,7}(\.\d{1,2})?$/, 'Use a positive amount with at most 2 decimals, e.g. 99.00'))
+  .refine((v) => Number(v) > 0, 'The price must be greater than zero');
 const planFields = {
   name: trimmed(120).min(2),
   tagline: trimmed(200).nullable().optional(),
@@ -193,6 +200,8 @@ const planFields = {
   whiteLabel: z.boolean().optional(),
   maxInstallations: z.number().int().min(1).max(1000).nullable().optional(),
   maxUsers: z.number().int().min(1).nullable().optional(),
+  /** Managed plans: users covered by the base hosting fee (extra users are billed in blocks). Required to sell a managed plan. */
+  includedUsers: z.number().int().min(1).max(100_000).nullable().optional(),
   includedUpdateMonths: z.number().int().min(0).max(120).optional(),
   supportLevel: trimmed(30).nullable().optional(),
   isFeatured: z.boolean().optional(),
@@ -205,20 +214,21 @@ export const planPatch = z.object(planFields).partial();
 export const priceBody = z.object({
   kind: z.enum(['LICENSE_ONE_TIME', 'SETUP_FEE', 'HOSTING_MONTHLY', 'HOSTING_ANNUAL', 'SUPPORT_RENEWAL_ANNUAL']),
   currencyCode: z.string().trim().length(3).toUpperCase().optional(),
-  amount: money,
+  amount: priceMoney,
   isActive: z.boolean().optional(),
 });
-export const pricePatch = z.object({ amount: money.optional(), isActive: z.boolean().optional() });
+export const pricePatch = z.object({ amount: priceMoney.optional(), isActive: z.boolean().optional() });
 export const priceParams = z.object({ priceId: z.string().min(1).max(40) });
 
 const addonFields = {
   name: trimmed(120).min(2),
   description: trimmed(1000).nullable().optional(),
-  kind: z.enum(['ONE_TIME', 'RECURRING_MONTHLY', 'RECURRING_ANNUAL']).optional(),
+  kind: z.enum(SUPPORTED_ADDON_KINDS).optional(),
   appliesTo: planModel.nullable().optional(),
-  currencyCode: z.string().trim().length(3).toUpperCase().optional(),
-  amount: money,
-  unit: trimmed(40).nullable().optional(),
+  currencyCode: z.literal('USD').optional(),
+  amount: priceMoney,
+  /** How the add-on is counted; the estimator only understands these. */
+  unit: z.enum(ADDON_UNIT_LABELS).nullable().optional(),
   translations: z.record(z.string().max(8), z.record(z.string().max(40), z.unknown())).optional(),
   isActive: z.boolean().optional(),
   sortOrder: z.number().int().min(0).max(10_000).optional(),

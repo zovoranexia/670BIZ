@@ -99,6 +99,52 @@ export class QuotesService {
     return this.get(ctx, id);
   }
 
+  /**
+   * Public view by unguessable token (backs the /quote/[token] page). Exposes only what the customer needs;
+   * the first view moves a SENT quote to VIEWED. Unknown tokens and drafts answer 404 so tokens cannot be probed.
+   */
+  async viewByToken(token: string) {
+    const q = await this.prisma.quote.findUnique({
+      where: { publicToken: token },
+      include: {
+        lines: { orderBy: { position: 'asc' } },
+        contact: { select: { name: true } },
+        organization: { select: { name: true, logoUrl: true, brandPrimaryHex: true, brandAccentHex: true, invoiceFooter: true, defaultLocale: true } },
+      },
+    });
+    if (!q || q.status === 'DRAFT') throw notFound('Quote');
+    if (q.status === 'SENT') await this.prisma.quote.updateMany({ where: { id: q.id, status: 'SENT' }, data: { status: 'VIEWED', viewedAt: q.viewedAt ?? new Date() } });
+    const expired = !!q.expiryDate && q.expiryDate < toDate(todayStr()) && q.status !== 'ACCEPTED' && q.status !== 'CONVERTED';
+    const open = ['SENT', 'VIEWED'].includes(q.status) && !expired;
+    return {
+      quote: {
+        number: q.number,
+        status: expired && ['SENT', 'VIEWED'].includes(q.status) ? 'EXPIRED' : q.status === 'SENT' ? 'VIEWED' : q.status,
+        issueDate: q.issueDate, expiryDate: q.expiryDate, currencyCode: q.currencyCode, reference: q.reference, notes: q.notes, terms: q.terms,
+        subtotal: q.subtotal, discountTotal: q.discountTotal, taxTotal: q.taxTotal, total: q.total,
+        lines: q.lines.map((l) => ({ description: l.description, quantity: l.quantity, unitPrice: l.unitPrice, discountPercent: l.discountPercent, taxPercent: l.taxPercent, lineTotal: l.lineTotal })),
+        customer: { name: q.contact.name },
+      },
+      organization: { name: q.organization.name, logoUrl: q.organization.logoUrl, brandPrimaryHex: q.organization.brandPrimaryHex, brandAccentHex: q.organization.brandAccentHex, footer: q.organization.invoiceFooter, locale: q.organization.defaultLocale },
+      open,
+    };
+  }
+
+  /** Public decline by token. Idempotent; an accepted, converted or draft quote cannot be declined. */
+  async declineByToken(token: string) {
+    const q = await this.prisma.quote.findUnique({ where: { publicToken: token } });
+    if (!q || q.status === 'DRAFT') throw notFound('Quote');
+    if (q.status === 'DECLINED') return { number: q.number, status: 'DECLINED' };
+    if (!['SENT', 'VIEWED'].includes(q.status)) throw conflict('QUOTE_NOT_OPEN', `Only an open quote can be declined; this one is ${q.status.toLowerCase()}`);
+    // Conditional claim: an acceptance / conversion that lands between the read above and this write must win.
+    const claimed = await this.prisma.quote.updateMany({ where: { id: q.id, status: { in: ['SENT', 'VIEWED'] } }, data: { status: 'DECLINED', declinedAt: new Date() } });
+    if (claimed.count !== 1) {
+      const now = await this.prisma.quote.findUnique({ where: { id: q.id }, select: { status: true } });
+      if (now?.status !== 'DECLINED') throw conflict('QUOTE_NOT_OPEN', 'The quote status changed; reload the page');
+    }
+    return { number: q.number, status: 'DECLINED' };
+  }
+
   /** Public acceptance by unguessable token (no login). */
   async acceptByToken(token: string) {
     const q = await this.prisma.quote.findUnique({ where: { publicToken: token } });

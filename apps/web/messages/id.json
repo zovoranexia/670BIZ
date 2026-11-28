@@ -220,6 +220,9 @@
     "layerPipeline": "Pipeline prospek"
   },
   "pricing": {
+    "loading": "Memuat harga…",
+    "unavailable": "Harga tidak dapat dimuat saat ini. Silakan coba lagi.",
+    "retry": "Coba lagi",
     "eyebrow": "Harga",
     "title": "Dua cara memiliki 670Biz",
     "subtitle": "Pilih model yang sesuai dengan cara perusahaan Anda membeli perangkat lunak. Contoh harga ditampilkan dalam dolar AS.",
@@ -562,6 +565,7 @@
     "secondary": "Hubungi kami"
   },
   "footer": {
+    "legalNav": "Hukum",
     "description": "Suite bisnis serbaguna untuk perusahaan yang berkembang di Timor-Leste dan sekitarnya.",
     "product": "Produk",
     "company": "Perusahaan",
@@ -802,5 +806,46 @@
     "afterTransfer": "Pembayaran dikonfirmasi setelah pengirim menerimanya. Gunakan referensi di bawah.",
     "redirecting": "Membuka pembayaran aman",
     "secure": "Pembayaran diproses dengan aman. Kami tidak pernah melihat data kartu Anda."
+  },
+  "quote": {
+    "notFound": "Tautan penawaran ini tidak valid.",
+    "error": "Terjadi kesalahan. Silakan coba lagi.",
+    "sending": "Mengirim jawaban Anda",
+    "quoteLabel": "Penawaran",
+    "preparedFor": "Disiapkan untuk",
+    "issued": "Diterbitkan",
+    "validUntil": "Berlaku sampai",
+    "description": "Deskripsi",
+    "qty": "Jml",
+    "unitPrice": "Harga satuan",
+    "amount": "Jumlah",
+    "subtotal": "Subtotal",
+    "discount": "Diskon",
+    "tax": "Pajak",
+    "total": "Total",
+    "notes": "Catatan",
+    "terms": "Ketentuan",
+    "accept": "Terima penawaran",
+    "decline": "Tolak",
+    "confirmAcceptBody": "Dengan menerima, Anda menyetujui penawaran ini dan ketentuannya. {org} akan diberi tahu.",
+    "confirm": "Ya, terima",
+    "cancel": "Batal",
+    "confirmDeclineBody": "Tolak penawaran ini? {org} akan melihat bahwa Anda menolaknya.",
+    "confirmDecline": "Ya, tolak",
+    "acceptedThanks": "Penawaran diterima. Terima kasih! {org} akan menghubungi Anda.",
+    "declinedNote": "Anda menolak penawaran ini.",
+    "expiredNote": "Penawaran ini sudah kedaluwarsa. Hubungi {org} untuk penawaran baru.",
+    "statusValues": {
+      "VIEWED": "Menunggu jawaban Anda",
+      "ACCEPTED": "Diterima",
+      "DECLINED": "Ditolak",
+      "EXPIRED": "Kedaluwarsa",
+      "CONVERTED": "Diterima"
+    }
+  },
+  "legal": {
+    "updated": "Terakhir diperbarui: {date}",
+    "draftNotice": "Dokumen ini adalah templat yang belum ditinjau penasihat hukum. Lengkapi data yang ditandai dan minta tinjauan sebelum dipakai.",
+    "checkoutNote": "Sebelum memesan, baca <terms>ketentuan lisensi</terms> dan <privacy>kebijakan privasi</privacy>."
   }
 }

@@ -220,6 +220,9 @@
     "layerPipeline": "Lead pipeline"
   },
   "pricing": {
+    "loading": "Loading prices…",
+    "unavailable": "Prices could not be loaded right now. Please try again.",
+    "retry": "Try again",
     "eyebrow": "Pricing",
     "title": "Two ways to own 670Biz",
     "subtitle": "Pick the model that fits how your company buys software. Sample pricing shown in US dollars.",
@@ -562,6 +565,7 @@
     "secondary": "Talk to us"
   },
   "footer": {
+    "legalNav": "Legal",
     "description": "The all-in-one business suite for growing companies in Timor-Leste and beyond.",
     "product": "Product",
     "company": "Company",
@@ -802,5 +806,46 @@
     "afterTransfer": "Your payment is confirmed once the sender receives it. Use the reference below.",
     "redirecting": "Opening secure payment",
     "secure": "Payments are processed securely. We never see your card details."
+  },
+  "quote": {
+    "notFound": "This quote link is not valid.",
+    "error": "Something went wrong. Please try again.",
+    "sending": "Sending your answer",
+    "quoteLabel": "Quote",
+    "preparedFor": "Prepared for",
+    "issued": "Issued",
+    "validUntil": "Valid until",
+    "description": "Description",
+    "qty": "Qty",
+    "unitPrice": "Unit price",
+    "amount": "Amount",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "tax": "Tax",
+    "total": "Total",
+    "notes": "Notes",
+    "terms": "Terms",
+    "accept": "Accept quote",
+    "decline": "Decline",
+    "confirmAcceptBody": "By accepting you agree to this quote and its terms. {org} will be notified.",
+    "confirm": "Yes, accept",
+    "cancel": "Cancel",
+    "confirmDeclineBody": "Decline this quote? {org} will see that you declined it.",
+    "confirmDecline": "Yes, decline",
+    "acceptedThanks": "Quote accepted. Thank you! {org} will be in touch.",
+    "declinedNote": "You declined this quote.",
+    "expiredNote": "This quote has expired. Please contact {org} for a new one.",
+    "statusValues": {
+      "VIEWED": "Awaiting your answer",
+      "ACCEPTED": "Accepted",
+      "DECLINED": "Declined",
+      "EXPIRED": "Expired",
+      "CONVERTED": "Accepted"
+    }
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "draftNotice": "This document is a template that has not been reviewed by legal counsel yet. Complete the marked details and have it reviewed before relying on it.",
+    "checkoutNote": "Before you order, read the <terms>license terms</terms> and the <privacy>privacy policy</privacy>."
   }
 }

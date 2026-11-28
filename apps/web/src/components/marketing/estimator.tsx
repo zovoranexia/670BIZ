@@ -8,14 +8,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Minus, Plus } from 'lucide-react';
 import {
-  ADDONS,
-  PLANS,
   PRICED_MODULES,
   USER_BLOCK_SIZE,
   estimate,
   getPlan,
   type AddonDef,
   type BillingInterval,
+  type Catalog,
   type PlanModel,
 } from '@670biz/shared';
 import { Link } from '@/i18n/navigation';
@@ -27,6 +26,8 @@ import { BrandLoader } from '@/components/brand/brand-loader';
 import { submitQuoteRequest } from '@/lib/api';
 import { quoteContactSchema, type QuoteContactValues } from '@/lib/schemas';
 import { formatCents } from '@/lib/format';
+import { addonName, planText, usePricingCatalog } from '@/lib/pricing-catalog';
+import { CatalogState } from './catalog-state';
 import { cn } from '@/lib/utils';
 import { ESTIMATE_EVENT } from './pricing-section';
 import { Section, SectionHeader } from './section';
@@ -34,6 +35,20 @@ import { Section, SectionHeader } from './section';
 type Step = 0 | 1 | 2;
 
 export function Estimator({ standalone = false }: { standalone?: boolean }) {
+  const catalog = usePricingCatalog();
+  if (!catalog.data || catalog.data.plans.length === 0) {
+    const Wrapper = standalone ? 'div' : Section;
+    const props = standalone ? { className: 'container py-12' } : { id: 'estimator', 'aria-labelledby': 'estimator-title' };
+    return (
+      <Wrapper {...(props as object)}>
+        <CatalogState error={catalog.isError || !!catalog.data} onRetry={() => void catalog.refetch()} />
+      </Wrapper>
+    );
+  }
+  return <EstimatorFlow standalone={standalone} catalog={catalog.data} />;
+}
+
+function EstimatorFlow({ standalone, catalog }: { standalone: boolean; catalog: Catalog }) {
   const t = useTranslations('estimator');
   const tp = useTranslations('pricing');
   const tc = useTranslations('common');
@@ -41,8 +56,10 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
   const reduce = useReducedMotion();
 
   const [step, setStep] = useState<Step>(0);
-  const [model, setModel] = useState<PlanModel>('MANAGED_HYBRID');
-  const [planKey, setPlanKey] = useState('managed-business');
+  // Start on the featured (else first) managed plan, falling back to whatever the catalog offers.
+  const first = catalog.plans.find((p) => p.model === 'MANAGED_HYBRID' && p.featured) ?? catalog.plans.find((p) => p.model === 'MANAGED_HYBRID') ?? catalog.plans[0];
+  const [model, setModel] = useState<PlanModel>(first?.model ?? 'MANAGED_HYBRID');
+  const [planKey, setPlanKey] = useState(first?.key ?? '');
   const [interval, setInterval] = useState<BillingInterval>('ANNUAL');
   const [users, setUsers] = useState(25);
   const [modules, setModules] = useState<string[]>(['ACCOUNTING', 'SALES', 'INVENTORY']);
@@ -53,7 +70,7 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
   useEffect(() => {
     const onPick = (e: Event) => {
       const d = (e as CustomEvent<{ planKey: string; interval?: BillingInterval }>).detail;
-      const plan = getPlan(d.planKey);
+      const plan = getPlan(d.planKey, catalog);
       if (!plan) return;
       setModel(plan.model);
       setPlanKey(plan.key);
@@ -64,12 +81,12 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
     };
     window.addEventListener(ESTIMATE_EVENT, onPick);
     return () => window.removeEventListener(ESTIMATE_EVENT, onPick);
-  }, []);
+  }, [catalog]);
 
-  const plansForModel = PLANS.filter((p) => p.model === model);
-  const plan = getPlan(planKey)!;
-  const availableAddons = ADDONS.filter((a) => !a.appliesTo || a.appliesTo === model);
-  const result = useMemo(() => estimate({ planKey, interval, userCount: users, addons }), [planKey, interval, users, addons]);
+  const plansForModel = catalog.plans.filter((p) => p.model === model);
+  const plan = getPlan(planKey, catalog) ?? plansForModel[0];
+  const availableAddons = catalog.addons.filter((a) => !a.appliesTo || a.appliesTo === model);
+  const result = useMemo(() => estimate({ planKey: plan?.key ?? planKey, interval, userCount: users, addons }, catalog), [plan, planKey, interval, users, addons, catalog]);
 
   const form = useForm<QuoteContactValues>({
     resolver: zodResolver(quoteContactSchema((k) => t(`errors.${k as 'companyName'}`))),
@@ -98,7 +115,7 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
 
   const pickModel = (m: PlanModel) => {
     setModel(m);
-    setPlanKey(PLANS.find((p) => p.model === m)!.key);
+    setPlanKey(catalog.plans.find((p) => p.model === m)?.key ?? '');
     setAddons({});
   };
   const toggleModule = (m: string) => setModules((cur) => (cur.includes(m) ? cur.filter((x) => x !== m) : [...cur, m]));
@@ -110,13 +127,14 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
       return next;
     });
 
-  const planName = tp(`plans.${planKey}.name` as never);
+  const planName = plan ? planText(plan, tp, locale).name : '';
   const lineLabel = (l: (typeof result.lines)[number]): string => {
     if (l.kind === 'license') return t('lineLicense', { plan: planName });
     if (l.kind === 'setup') return t('lineSetup', { plan: planName });
     if (l.kind === 'hosting') return t('lineHosting', { plan: planName });
     if (l.kind === 'users') return t('lineUsers', { count: l.quantity });
-    return t(`addonNames.${l.ref}` as never) + (l.quantity > 1 ? ` × ${l.quantity}` : '');
+    const a = catalog.addons.find((x) => x.key === l.ref);
+    return (a ? addonName(a, t, locale) : l.ref) + (l.quantity > 1 ? ` × ${l.quantity}` : '');
   };
 
   const steps = [t('stepPlan'), t('stepScope'), t('stepContact')];
@@ -187,7 +205,7 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
                         <label key={p.key} className={cn('cursor-pointer rounded-xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-ring', planKey === p.key ? 'border-brand-primary bg-brand-tint' : 'border-border hover:border-border-strong')}>
                           <input type="radio" name="plan" className="sr-only" checked={planKey === p.key} onChange={() => setPlanKey(p.key)} />
                           <span className="flex items-center justify-between">
-                            <span className="font-bold">{tp(`plans.${p.key}.name` as never)}</span>
+                            <span className="font-bold">{planText(p, tp, locale).name}</span>
                             {p.featured ? <Badge tone="accent">{tp('mostPopular')}</Badge> : null}
                           </span>
                           <span className="tabular mt-1 block text-sm text-muted-foreground">
@@ -217,7 +235,7 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
                         </label>
                         <input id="est-users" type="range" min={5} max={500} step={5} value={users} onChange={(e) => setUsers(Number(e.target.value))} className="h-2 w-full cursor-pointer accent-[rgb(var(--brand-primary))]" aria-describedby="est-users-help" />
                         <p id="est-users-help" className="mt-1.5 text-xs text-muted-foreground">
-                          {tp('includesUsers', { count: plan.includedUsers ?? 0 })}. {t('userCountHelp', { size: USER_BLOCK_SIZE })}
+                          {tp('includesUsers', { count: plan?.includedUsers ?? 0 })}. {t('userCountHelp', { size: USER_BLOCK_SIZE })}
                         </p>
                       </div>
                     </>
@@ -248,11 +266,11 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
                         return (
                           <li key={a.key} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3.5">
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold">{t(`addonNames.${a.key}` as never)}</p>
+                              <p className="text-sm font-semibold">{addonName(a, t, locale)}</p>
                               <p className="tabular text-xs text-muted-foreground">{formatCents(a.amountCents, { whole: true })} · {t(`perUnit.${a.unit}`)}</p>
                             </div>
                             {a.quantifiable ? (
-                              <div className="flex items-center gap-1" role="group" aria-label={`${t('quantity')}: ${t(`addonNames.${a.key}` as never)}`}>
+                              <div className="flex items-center gap-1" role="group" aria-label={`${t('quantity')}: ${addonName(a, t, locale)}`}>
                                 <Button type="button" variant="outline" size="icon" className="h-9 w-9" onClick={() => setAddon(a, qty - 1)} disabled={qty === 0} aria-label={tc('decrease')}>
                                   <Minus className="h-4 w-4" aria-hidden="true" />
                                 </Button>
@@ -264,7 +282,7 @@ export function Estimator({ standalone = false }: { standalone?: boolean }) {
                             ) : (
                               <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold">
                                 <input type="checkbox" className="h-5 w-5 accent-[rgb(var(--brand-primary))]" checked={qty > 0} onChange={(e) => setAddon(a, e.target.checked ? 1 : 0)} />
-                                <span className="sr-only">{t(`addonNames.${a.key}` as never)}</span>
+                                <span className="sr-only">{addonName(a, t, locale)}</span>
                               </label>
                             )}
                           </li>

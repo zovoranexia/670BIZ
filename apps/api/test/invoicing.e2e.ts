@@ -236,6 +236,37 @@ describe('quotes and credit notes', () => {
     await t.http.post(`/api/quotes/${q.body.id}/convert`).set(sales.auth).expect(409);
   });
 
+  it('public quote page: view marks VIEWED, hides drafts and unknown tokens, decline is final', async () => {
+    const q = await t.http.post('/api/quotes').set(sales.auth).send({ contactId: ctx.contactId, lines: [{ description: 'Scope of work', quantity: 1, unitPrice: 120 }] }).expect(201);
+    const sent = await t.http.post(`/api/quotes/${q.body.id}/send`).set(sales.auth).expect(200);
+    const token = sent.body.publicToken as string;
+
+    const view = await t.http.get(`/api/public/quotes/${token}`).expect(200);
+    assert.equal(view.body.quote.number, q.body.number);
+    assert.equal(view.body.quote.status, 'VIEWED');
+    assert.equal(view.body.open, true);
+    assert.equal(dec(view.body.quote.total), 120);
+    assert.equal(view.body.quote.lines.length, 1);
+    assert.equal(view.body.organization.name.length > 0, true);
+    assert.equal('contactId' in view.body.quote || 'id' in view.body.quote, false, 'internal ids are not exposed');
+    assert.equal((await t.http.get(`/api/quotes/${q.body.id}`).set(sales.auth).expect(200)).body.status, 'VIEWED');
+
+    await t.http.get(`/api/public/quotes/${'x'.repeat(40)}`).expect(404);
+
+    await t.http.post(`/api/public/quotes/${token}/decline`).expect(200);
+    await t.http.post(`/api/public/quotes/${token}/decline`).expect(200); // idempotent
+    const after = await t.http.get(`/api/public/quotes/${token}`).expect(200);
+    assert.equal(after.body.quote.status, 'DECLINED');
+    assert.equal(after.body.open, false);
+    await t.http.post(`/api/public/quotes/${token}/accept`).expect(409);
+
+    // An accepted quote cannot be declined afterwards.
+    const q2 = await t.http.post('/api/quotes').set(sales.auth).send({ contactId: ctx.contactId, lines: [{ description: 'Other', quantity: 1, unitPrice: 10 }] }).expect(201);
+    const sent2 = await t.http.post(`/api/quotes/${q2.body.id}/send`).set(sales.auth).expect(200);
+    await t.http.post(`/api/public/quotes/${sent2.body.publicToken}/accept`).expect(200);
+    await t.http.post(`/api/public/quotes/${sent2.body.publicToken}/decline`).expect(409);
+  });
+
   it('credit note posts to the ledger and is applied against an invoice', async () => {
     const d = await newInvoice(accountant, [{ description: 'Returnable', quantity: 1, unitPrice: 200 }]);
     await t.http.post(`/api/invoices/${d.id}/send`).set(accountant.auth).expect(200);

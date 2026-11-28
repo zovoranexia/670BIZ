@@ -54,6 +54,10 @@ export function Footer() {
           <p>
             © {year} 670Biz. {t('rights')}
           </p>
+          <nav aria-label={t('legalNav')} className="flex gap-4">
+            <Link href="/terms" className="transition-colors hover:text-brand-primary">{t('terms')}</Link>
+            <Link href="/privacy" className="transition-colors hover:text-brand-primary">{t('privacy')}</Link>
+          </nav>
           <p>{t('madeIn')}</p>
         </div>
       </div>

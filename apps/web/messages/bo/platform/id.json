@@ -686,7 +686,9 @@
       "editAria": "Ubah paket {name}",
       "deleteAria": "Hapus paket {name}",
       "deleteTitle": "Hapus paket {name}?",
-      "deleteBody": "Paket yang memiliki pesanan, lisensi, langganan, atau permintaan penawaran tidak dapat dihapus; nonaktifkan saja."
+      "deleteBody": "Paket yang memiliki pesanan, lisensi, langganan, atau permintaan penawaran tidak dapat dihapus; nonaktifkan saja.",
+      "includedUsers": "Pengguna termasuk",
+      "notSellable": "Belum tampil di situs. Masih perlu: {items}."
     },
     "addons": {
       "new": "Add-on baru",
@@ -747,7 +749,9 @@
         "feature": "Maksimal 200 karakter",
         "integer": "Masukkan bilangan bulat yang valid dalam rentang yang diizinkan",
         "supportLevel": "Maksimal 30 karakter"
-      }
+      },
+      "includedUsers": "Pengguna termasuk dalam biaya hosting",
+      "includedUsersHint": "Wajib untuk paket terkelola. Pengguna di atas ini ditagih per blok 25."
     },
     "priceForm": {
       "title": "Harga {name}",
@@ -757,7 +761,7 @@
       "kind": "Jenis harga",
       "currency": "Mata uang",
       "amount": "Jumlah",
-      "amountHint": "Angka dengan hingga 4 desimal, misalnya 1500.00.",
+      "amountHint": "Lebih dari nol, maksimal 2 desimal, misalnya 990.00. Situs dan faktur hanya memakai harga USD.",
       "active": "Aktif",
       "toggleAria": "Aktif: {kind} dalam {currency}",
       "editAria": "Ubah {kind} dalam {currency}",
@@ -770,7 +774,7 @@
       "cancelEdit": "Batalkan pengubahan",
       "errors": {
         "currency": "Masukkan kode mata uang 3 huruf",
-        "amount": "Masukkan jumlah dengan hingga 4 desimal"
+        "amount": "Masukkan nominal di atas nol dengan maksimal 2 desimal"
       }
     },
     "addonForm": {
@@ -780,13 +784,14 @@
       "appliesTo": "Berlaku untuk",
       "bothModels": "Kedua model",
       "unit": "Satuan",
-      "unitHint": "Misalnya per instalasi, per hari, atau tetap.",
+      "unitHint": "Cara add-on dihitung. Per instalasi, gateway, dan hari memungkinkan pembeli memilih jumlah.",
       "isActiveHint": "Add-on nonaktif disembunyikan dari checkout.",
       "errors": {
         "slug": "Gunakan 2-59 huruf kecil, angka, atau tanda hubung, diawali huruf atau angka",
         "name": "Masukkan 2 sampai 120 karakter",
         "description": "Maksimal 1.000 karakter",
-        "unit": "Maksimal 40 karakter"
+        "unit": "Maksimal 40 karakter",
+        "kind": "Pilih jenis penagihan yang dapat ditagih oleh situs"
       }
     },
     "toast": {
@@ -805,6 +810,13 @@
       "PRICE_IN_USE": "Harga ini tercantum pada pesanan. Nonaktifkan saja.",
       "ADDON_KEY_TAKEN": "Add-on dengan kunci ini sudah ada.",
       "ADDON_IN_USE": "Add-on ini tercantum pada pesanan. Nonaktifkan saja."
+    },
+    "addonUnit": {
+      "flat": "Tetap (sekali)",
+      "perInstallation": "Per instalasi",
+      "perGateway": "Per gateway",
+      "perDay": "Per hari",
+      "perYear": "Per tahun"
     }
   }
 }

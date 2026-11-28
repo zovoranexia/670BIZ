@@ -686,7 +686,9 @@
       "editAria": "Edita planu {name}",
       "deleteAria": "Hamoos planu {name}",
       "deleteTitle": "Hamoos planu {name}?",
-      "deleteBody": "Planu ne'ebé iha enkomenda, lisensa, subskrisaun ka pedidu orsamentu la bele hamoos; desativa de'it."
+      "deleteBody": "Planu ne'ebé iha enkomenda, lisensa, subskrisaun ka pedidu orsamentu la bele hamoos; desativa de'it.",
+      "includedUsers": "Uzuáriu inklui",
+      "notSellable": "Seidauk hatudu iha website. Falta: {items}."
     },
     "addons": {
       "new": "Add-on foun",
@@ -747,7 +749,9 @@
         "feature": "Karakter 200 maksimu",
         "integer": "Hatama númeru intreiru válidu iha limite ne'ebé permite",
         "supportLevel": "Karakter 30 maksimu"
-      }
+      },
+      "includedUsers": "Uzuáriu inklui iha taxa hosting",
+      "includedUsersHint": "Presiza ba planu jere. Uzuáriu liu ida-ne'e fatura iha bloku 25."
     },
     "priceForm": {
       "title": "Presu husi {name}",
@@ -757,7 +761,7 @@
       "kind": "Tipu presu",
       "currency": "Moeda",
       "amount": "Montante",
-      "amountHint": "Númeru ho desimál to'o 4, ezemplu 1500.00.",
+      "amountHint": "Boot liu zero, to'o desimál 2, ezemplu 990.00. Website no fatura uza de'it folin USD.",
       "active": "Ativu",
       "toggleAria": "Ativu: {kind} iha {currency}",
       "editAria": "Edita {kind} iha {currency}",
@@ -770,7 +774,7 @@
       "cancelEdit": "Cancela edita",
       "errors": {
         "currency": "Hatama kódigu moeda letra 3",
-        "amount": "Hatama montante ho desimál to'o 4"
+        "amount": "Hatama montante boot liu zero ho desimál to'o 2"
       }
     },
     "addonForm": {
@@ -780,13 +784,14 @@
       "appliesTo": "Aplika ba",
       "bothModels": "Modelu rua hotu",
       "unit": "Unidade",
-      "unitHint": "Ezemplu ba instalasaun ida, ba loron ida ka fiksu.",
+      "unitHint": "Oinsá extra konta. Ba instalasaun, gateway no loron, kompradór bele hili kuantidade.",
       "isActiveHint": "Add-on la ativu subar husi checkout.",
       "errors": {
         "slug": "Uza letra ki'ik, númeru ka hífen 2-59, hahú ho letra ka númeru",
         "name": "Hatama karakter 2 to'o 120",
         "description": "Karakter 1.000 maksimu",
-        "unit": "Karakter 40 maksimu"
+        "unit": "Karakter 40 maksimu",
+        "kind": "Hili tipu kobransa neʼebé website bele fatura"
       }
     },
     "toast": {
@@ -805,6 +810,13 @@
       "PRICE_IN_USE": "Presu ida-ne'e hatudu iha enkomenda. Desativa de'it.",
       "ADDON_KEY_TAKEN": "Add-on ho xave ida-ne'e existe ona.",
       "ADDON_IN_USE": "Add-on ida-ne'e hatudu iha enkomenda. Desativa de'it."
+    },
+    "addonUnit": {
+      "flat": "Fiksu (dala ida)",
+      "perInstallation": "Ba instalasaun",
+      "perGateway": "Ba gateway",
+      "perDay": "Ba loron",
+      "perYear": "Ba tinan"
     }
   }
 }

@@ -14,6 +14,7 @@ import { MailService } from '../mail/mail.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { centsToDec, encodeMeta, normalizeDomain, type OrderMeta } from './licensing.util.js';
 import type { checkoutBody, quoteRequestBody } from './licensing.schemas.js';
+import { CatalogService } from './catalog.service.js';
 import { PlatformService } from './platform.service.js';
 
 interface ItemSpec {
@@ -43,8 +44,9 @@ export interface OrderResult {
 const PAYABLE = ['SENT', 'VIEWED', 'PARTIALLY_PAID', 'OVERDUE'];
 
 /**
- * Public quote requests, checkout and renewals. Prices are ALWAYS recomputed here with
- * the shared `estimate()`; nothing the browser sends about money is trusted.
+ * Public quote requests, checkout and renewals. Prices are ALWAYS recomputed here with the shared
+ * `estimate()` over the live catalog (the Platform > Pricing admin); nothing the browser sends about
+ * money is trusted. Orders store the price they were sold at, so later price edits never change them.
  */
 @Injectable()
 export class CheckoutService {
@@ -54,6 +56,7 @@ export class CheckoutService {
     @Inject(ENV) private readonly env: Env,
     private readonly prisma: PrismaService,
     private readonly platform: PlatformService,
+    private readonly catalog: CatalogService,
     private readonly numbering: NumberingService,
     private readonly invoices: InvoicesService,
     private readonly mail: MailService,
@@ -64,24 +67,25 @@ export class CheckoutService {
 
   /** Validates plan + add-on keys against the live catalog and prices with the shared estimator. */
   private async price(orgId: string, input: { planKey: string; interval?: BillingInterval; userCount?: number; addons?: Record<string, number> }): Promise<Priced> {
-    const db = this.prisma.tenant(orgId);
-    const plan = await db.pricingPlan.findFirst({ where: { key: input.planKey, isActive: true }, include: { prices: { where: { isActive: true } } } });
-    const def = getPlan(input.planKey);
-    if (!plan || !def || def.model !== plan.model) throw badRequest('UNKNOWN_PLAN', 'Unknown or unavailable plan');
+    const { catalog, planRows, addonRows: addonDbRows, incompletePlans } = await this.catalog.loadCatalog(orgId);
+    const plan = planRows.find((p) => p.key === input.planKey);
+    if (!plan) throw badRequest('UNKNOWN_PLAN', 'Unknown or unavailable plan');
+    const def = getPlan(input.planKey, catalog);
+    // Active but not fully priced in the admin yet: refuse instead of charging a wrong amount.
+    if (!def || def.model !== plan.model) throw badRequest('PLAN_NOT_PRICED', incompletePlans.includes(plan.key) ? 'This plan is not fully priced yet and cannot be ordered' : 'Unknown or unavailable plan');
 
     const requested = Object.entries(input.addons ?? {}).filter(([, q]) => q > 0);
-    const rows = requested.length ? await db.pricingAddon.findMany({ where: { key: { in: requested.map(([k]) => k) }, isActive: true }, select: { id: true, key: true, name: true, appliesTo: true } }) : [];
     const addonRows = new Map<string, { id: string; name: string }>();
     for (const [key] of requested) {
-      const row = rows.find((r) => r.key === key);
-      const addonDef = getAddon(key);
+      const row = addonDbRows.find((r) => r.key === key);
+      const addonDef = getAddon(key, catalog);
       if (!row || !addonDef) throw badRequest('UNKNOWN_ADDON', `Unknown add-on: ${key}`);
       if ((row.appliesTo && row.appliesTo !== plan.model) || (addonDef.appliesTo && addonDef.appliesTo !== plan.model)) {
         throw badRequest('ADDON_NOT_APPLICABLE', `Add-on "${key}" does not apply to this plan`);
       }
       addonRows.set(key, { id: row.id, name: row.name });
     }
-    const est = estimate({ planKey: plan.key, interval: input.interval ?? 'MONTHLY', userCount: input.userCount ?? 0, addons: Object.fromEntries(requested) });
+    const est = estimate({ planKey: plan.key, interval: input.interval ?? 'MONTHLY', userCount: input.userCount ?? 0, addons: Object.fromEntries(requested) }, catalog);
     return { plan, addonRows, est };
   }
 
@@ -261,8 +265,9 @@ export class CheckoutService {
     const openToken = open?.invoice?.payLinks[0]?.token;
     if (open?.invoice && openToken && PAYABLE.includes(open.invoice.status)) return { orderNumber: open.number, invoiceNumber: open.invoice.number, payToken: openToken };
 
-    const dbPrice = license.plan.prices.find((p) => p.kind === 'SUPPORT_RENEWAL_ANNUAL');
-    const unitAmount = getPlan(license.plan.key)?.renewalAnnualCents !== undefined ? centsToDec(getPlan(license.plan.key)!.renewalAnnualCents!) : dbPrice ? D(dbPrice.amount) : null;
+    // The renewal price is the one currently set in the pricing admin (invoices are in USD).
+    const dbPrice = license.plan.prices.find((p) => p.kind === 'SUPPORT_RENEWAL_ANNUAL' && p.currencyCode === 'USD' && D(p.amount).isPositive());
+    const unitAmount = dbPrice ? D(dbPrice.amount) : null;
     if (!unitAmount) throw conflict('NOT_RENEWABLE', 'No renewal price is configured for this plan');
     const created = await this.createOrder(ctx.orgId, {
       contactId: license.contactId, plan: license.plan, kind: 'RENEWAL', interval: null, licenseId: license.id,

@@ -329,7 +329,9 @@
       "editAria": "Edit plan {name}",
       "deleteAria": "Delete plan {name}",
       "deleteTitle": "Delete plan {name}?",
-      "deleteBody": "Plans with orders, licenses, subscriptions or quote requests cannot be deleted; deactivate them instead."
+      "deleteBody": "Plans with orders, licenses, subscriptions or quote requests cannot be deleted; deactivate them instead.",
+      "includedUsers": "Included users",
+      "notSellable": "Not on the website yet. Still needed: {items}."
     },
     "addons": {
       "new": "New add-on",
@@ -390,7 +392,9 @@
         "feature": "At most 200 characters",
         "integer": "Enter a valid whole number in the allowed range",
         "supportLevel": "At most 30 characters"
-      }
+      },
+      "includedUsers": "Users included in the hosting fee",
+      "includedUsersHint": "Required for managed plans. Users beyond this are billed in blocks of 25."
     },
     "priceForm": {
       "title": "Prices of {name}",
@@ -400,7 +404,7 @@
       "kind": "Price type",
       "currency": "Currency",
       "amount": "Amount",
-      "amountHint": "Digits with up to 4 decimals, for example 1500.00.",
+      "amountHint": "More than zero, up to 2 decimals, for example 990.00. Only USD prices are used by the website and invoices.",
       "active": "Active",
       "toggleAria": "Active: {kind} in {currency}",
       "editAria": "Edit {kind} in {currency}",
@@ -413,7 +417,7 @@
       "cancelEdit": "Cancel editing",
       "errors": {
         "currency": "Enter a 3-letter currency code",
-        "amount": "Enter an amount with up to 4 decimals"
+        "amount": "Enter an amount above zero with up to 2 decimals"
       }
     },
     "addonForm": {
@@ -423,13 +427,14 @@
       "appliesTo": "Applies to",
       "bothModels": "Both models",
       "unit": "Unit",
-      "unitHint": "For example per installation, per day or flat.",
+      "unitHint": "How the add-on is counted. Per installation, gateway and day let the buyer pick a quantity.",
       "isActiveHint": "Inactive add-ons are hidden from checkout.",
       "errors": {
         "slug": "Use 2-59 lowercase letters, digits or dashes, starting with a letter or digit",
         "name": "Enter 2 to 120 characters",
         "description": "At most 1,000 characters",
-        "unit": "At most 40 characters"
+        "unit": "At most 40 characters",
+        "kind": "Choose a billing type the website can charge"
       }
     },
     "toast": {
@@ -448,6 +453,13 @@
       "PRICE_IN_USE": "This price appears on orders. Deactivate it instead.",
       "ADDON_KEY_TAKEN": "An add-on with this key already exists.",
       "ADDON_IN_USE": "This add-on appears on orders. Deactivate it instead."
+    },
+    "addonUnit": {
+      "flat": "Flat (once)",
+      "perInstallation": "Per installation",
+      "perGateway": "Per gateway",
+      "perDay": "Per day",
+      "perYear": "Per year"
     }
   },
   "shared": {

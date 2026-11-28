@@ -16,6 +16,8 @@ import { createOrder } from '@/lib/api';
 import { ApiError } from '@/lib/http';
 import { checkoutSchema, type CheckoutValues } from '@/lib/schemas';
 import { formatCents } from '@/lib/format';
+import { planText, usePricingCatalog } from '@/lib/pricing-catalog';
+import { CatalogState } from './catalog-state';
 import { cn } from '@/lib/utils';
 
 const METHODS = [
@@ -32,7 +34,8 @@ export function CheckoutForm({ planKey, interval }: { planKey: string; interval:
   const tc = useTranslations('common');
   const te = useTranslations('estimator');
   const locale = useLocale();
-  const plan = getPlan(planKey);
+  const catalog = usePricingCatalog();
+  const plan = catalog.data ? getPlan(planKey, catalog.data) : undefined;
   // One key per checkout attempt: a double click or retry returns the same order instead of a second invoice.
   const idempotencyKey = useRef(typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `ck-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   const [done, setDone] = useState<{ orderNumber: string; invoiceNumber: string; payToken: string; name: string } | null>(null);
@@ -64,6 +67,13 @@ export function CheckoutForm({ planKey, interval }: { planKey: string; interval:
   // The API validates the host name (it also accepts URLs and strips them); show that failure on the field, not as a generic error.
   const domainInvalid = order.error instanceof ApiError && order.error.code === 'INVALID_DOMAIN';
 
+  if (!catalog.data) {
+    return (
+      <div className="container py-24">
+        <CatalogState error={catalog.isError} onRetry={() => void catalog.refetch()} />
+      </div>
+    );
+  }
   if (!plan) {
     return (
       <div className="container py-24 text-center">
@@ -75,8 +85,8 @@ export function CheckoutForm({ planKey, interval }: { planKey: string; interval:
     );
   }
 
-  const result = estimate({ planKey, interval, userCount: 0, addons: {} });
-  const planName = tp(`plans.${plan.key}.name` as never);
+  const result = estimate({ planKey, interval, userCount: 0, addons: {} }, catalog.data);
+  const planName = planText(plan, tp, locale).name;
   const selected = form.watch('paymentMethod');
 
   if (done) {

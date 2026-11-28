@@ -686,7 +686,9 @@
       "editAria": "Editar plano {name}",
       "deleteAria": "Eliminar plano {name}",
       "deleteTitle": "Eliminar o plano {name}?",
-      "deleteBody": "Planos com encomendas, licenças, subscrições ou pedidos de orçamento não podem ser eliminados; desative-os."
+      "deleteBody": "Planos com encomendas, licenças, subscrições ou pedidos de orçamento não podem ser eliminados; desative-os.",
+      "includedUsers": "Utilizadores incluídos",
+      "notSellable": "Ainda não aparece no site. Falta: {items}."
     },
     "addons": {
       "new": "Novo extra",
@@ -747,7 +749,9 @@
         "feature": "No máximo 200 caracteres",
         "integer": "Indique um número inteiro válido dentro do intervalo permitido",
         "supportLevel": "No máximo 30 caracteres"
-      }
+      },
+      "includedUsers": "Utilizadores incluídos na taxa de alojamento",
+      "includedUsersHint": "Obrigatório nos planos geridos. Os utilizadores acima disto são faturados em blocos de 25."
     },
     "priceForm": {
       "title": "Preços de {name}",
@@ -757,7 +761,7 @@
       "kind": "Tipo de preço",
       "currency": "Moeda",
       "amount": "Valor",
-      "amountHint": "Algarismos com até 4 casas decimais, por exemplo 1500.00.",
+      "amountHint": "Maior que zero, até 2 casas decimais, por exemplo 990.00. Só os preços em USD são usados pelo site e pelas faturas.",
       "active": "Ativo",
       "toggleAria": "Ativo: {kind} em {currency}",
       "editAria": "Editar {kind} em {currency}",
@@ -770,7 +774,7 @@
       "cancelEdit": "Cancelar edição",
       "errors": {
         "currency": "Indique um código de moeda de 3 letras",
-        "amount": "Indique um valor com até 4 casas decimais"
+        "amount": "Introduza um valor acima de zero com até 2 casas decimais"
       }
     },
     "addonForm": {
@@ -780,13 +784,14 @@
       "appliesTo": "Aplica-se a",
       "bothModels": "Ambos os modelos",
       "unit": "Unidade",
-      "unitHint": "Por exemplo por instalação, por dia ou valor fixo.",
+      "unitHint": "Como o extra é contado. Por instalação, gateway e dia permitem ao comprador escolher a quantidade.",
       "isActiveHint": "Os extras inativos ficam ocultos no checkout.",
       "errors": {
         "slug": "Utilize 2 a 59 letras minúsculas, algarismos ou hífenes, começando por letra ou algarismo",
         "name": "Indique entre 2 e 120 caracteres",
         "description": "No máximo 1000 caracteres",
-        "unit": "No máximo 40 caracteres"
+        "unit": "No máximo 40 caracteres",
+        "kind": "Escolha um tipo de cobrança que o site consiga faturar"
       }
     },
     "toast": {
@@ -805,6 +810,13 @@
       "PRICE_IN_USE": "Este preço consta de encomendas. Desative-o.",
       "ADDON_KEY_TAKEN": "Já existe um extra com esta chave.",
       "ADDON_IN_USE": "Este extra consta de encomendas. Desative-o."
+    },
+    "addonUnit": {
+      "flat": "Fixo (uma vez)",
+      "perInstallation": "Por instalação",
+      "perGateway": "Por gateway",
+      "perDay": "Por dia",
+      "perYear": "Por ano"
     }
   }
 }

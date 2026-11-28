@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Copy, Globe, RefreshCw, Trash2 } from 'lucide-react';
-import { getPlan } from '@670biz/shared';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/form';
@@ -38,7 +37,9 @@ function LicenseCard({ license }: { license: License }) {
   const [domain, setDomain] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const plan = getPlan(license.plan.key);
+  // The site's translated name for the standard plans; plans created in the backoffice show the name stored with them.
+  const nameKey = `plans.${license.plan.key}.name` as never;
+  const planName = tp.has(nameKey) ? tp(nameKey) : license.plan.name;
   const full = license.activeInstallations >= license.maxInstallations;
   const active = license.status === 'ACTIVE';
 
@@ -79,7 +80,7 @@ function LicenseCard({ license }: { license: License }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-sm text-muted-foreground">{t('plan')}</p>
-            <h2 className="font-display text-xl font-extrabold">{plan ? tp(`plans.${plan.key}.name` as never) : license.plan.name}</h2>
+            <h2 className="font-display text-xl font-extrabold">{planName}</h2>
           </div>
           <StatusBadge status={license.status} label={t(`statusValues.${license.status}`)} />
         </div>
