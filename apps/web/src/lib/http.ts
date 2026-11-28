@@ -53,20 +53,28 @@ function toError(res: Response, body: unknown): ApiError {
   return new ApiError(res.status, b.code ?? `HTTP_${res.status}`, b.message ?? res.statusText, b.details);
 }
 
-/** Exchange the refresh cookie for a new access token. Returns false when the session is gone. */
+/**
+ * Exchange the refresh cookie for a new access token. Resolves false only when the server says the
+ * session is gone (401/403). A transient failure (network down, 429, 5xx during a deploy) REJECTS with an
+ * ApiError instead: the cookie is still valid, so the caller must not treat it as "signed out".
+ */
 export function refreshSession(): Promise<boolean> {
   refreshInFlight ??= (async () => {
     try {
-      const res = await fetch('/api/auth/refresh', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      if (!res.ok) {
+      let res: Response;
+      try {
+        res = await fetch('/api/auth/refresh', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      } catch {
+        throw new ApiError(0, 'NETWORK_ERROR', 'Network error');
+      }
+      if (res.status === 401 || res.status === 403) {
         setAccessToken(null);
         return false;
       }
+      if (!res.ok) throw new ApiError(res.status, `HTTP_${res.status}`, res.statusText);
       const body = (await res.json()) as { accessToken: string };
       setAccessToken(body.accessToken);
       return true;
-    } catch {
-      return false;
     } finally {
       setTimeout(() => (refreshInFlight = null), 0);
     }

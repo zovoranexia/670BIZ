@@ -72,7 +72,7 @@ export class RecruitmentService {
     const db = this.prisma.tenant(ctx.orgId);
     const where: Prisma.JobOpeningWhereInput = { ...(q.status ? { status: q.status } : {}), ...(q.q ? { OR: [{ title: { contains: q.q, mode: 'insensitive' } }, { location: { contains: q.q, mode: 'insensitive' } }] } : {}) };
     const [rows, total] = await Promise.all([
-      db.jobOpening.findMany({ where, include: { department: { select: { id: true, name: true } }, _count: { select: { applications: true } } }, orderBy: [{ status: 'asc' }, { createdAt: 'desc' }], ...skipTake(q) }),
+      db.jobOpening.findMany({ where, include: { department: { select: { id: true, name: true } }, _count: { select: { applications: true } } }, orderBy: [{ status: 'asc' }, { createdAt: 'desc' }, { id: 'asc' }], ...skipTake(q) }),
       db.jobOpening.count({ where }),
     ]);
     return paged(rows.map(openingDto), total, q);

@@ -9,7 +9,8 @@ const utc = (d: string) => Date.parse(`${d}T00:00:00Z`);
 
 export const addDays = (d: string, n: number): string => new Date(utc(d) + n * DAY).toISOString().slice(0, 10);
 export const diffDays = (a: string, b: string): number => Math.round((utc(b) - utc(a)) / DAY);
-export const isDateString = (v: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(utc(v));
+/** A real calendar day (`Date.parse` alone accepts 2025-02-31 and rolls it over to 2025-03-03). */
+export const isDateString = (v: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(utc(v)) && new Date(utc(v)).toISOString().slice(0, 10) === v;
 
 /** Offset (local minus UTC, minutes) of a zone at an instant. */
 function offsetMinutes(tz: string, at: Date): number {
@@ -68,7 +69,8 @@ export function parseDuration(input: string): number | null {
   const s = input.trim().toLowerCase().replace(',', '.');
   if (!s) return null;
   let m: RegExpMatchArray | null;
-  if ((m = s.match(/^(\d{1,2}):([0-5]?\d)$/))) return Number(m[1]) * 60 + Number(m[2]);
+  if ((m = s.match(/^(\d{1,4}):([0-5]?\d)$/))) return Number(m[1]) * 60 + Number(m[2]);
+  if ((m = s.match(/^(\d+)\s*h\s*([0-5]?\d)$/))) return Number(m[1]) * 60 + Number(m[2]);
   if ((m = s.match(/^(?:(\d+(?:\.\d+)?)\s*h)?\s*(?:(\d+)\s*m(?:in)?)?$/)) && (m[1] || m[2])) return Math.round(Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0));
   if ((m = s.match(/^\d+(?:\.\d+)?$/))) return Math.round(Number(s) * 60);
   return null;

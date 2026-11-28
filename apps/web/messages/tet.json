@@ -324,7 +324,8 @@
         "supportPerpetual": "Fulan 12, depois renovasaun opsionál",
         "supportManaged": "Apoiu SLA durante subscreve"
       }
-    }
+    },
+    "saveAnnualUpTo": "Poupa to'o {amount} kada tinan"
   },
   "estimator": {
     "eyebrow": "Estimadór B2B",
@@ -459,7 +460,8 @@
       "email": "Hatama enderesu email neʼebé válidu",
       "terms": "Ita boot tenke simu termu atu kontinua",
       "generic": "Iha problema ruma. Favór koko fali.",
-      "country": "Hili ita nia nasaun"
+      "country": "Hili ita nia nasaun",
+      "domain": "Hatama naran domínio neʼebé válidu, ezemplu erp.ita-nia-kompañia.com"
     }
   },
   "auth": {
@@ -494,9 +496,34 @@
       "rateLimited": "Pedidu barak liu. Favor hein uitoan.",
       "network": "La konsege liga ba servidór. Verifika ita nia ligasaun.",
       "generic": "Iha problema. Favor koko fali.",
-      "validation": "Favor verifika kampu sira ne'ebé marka."
+      "validation": "Favor verifika kampu sira ne'ebé marka.",
+      "passwordMax": "Uza karaktér 128 de'it",
+      "passwordComplexity": "Uza letra no númeru ida ka liu",
+      "weakPassword": "Liafuan-pase ne'e komún liu. Hili seluk."
     },
-    "backofficeSoon": "Tama ona nu'udar {name}. Backoffice ba ita nia papél sei loke iha versaun tuir mai."
+    "backofficeSoon": "Tama ona nu'udar {name}. Backoffice ba ita nia papél sei loke iha versaun tuir mai.",
+    "forgotTitle": "Hamoris ita nia liafuan-pase",
+    "forgotSubtitle": "Hatama ita nia email no ami haruka ligasaun atu hili liafuan-pase foun.",
+    "sendReset": "Haruka ligasaun",
+    "sending": "Haruka hela",
+    "forgotSent": "Se iha konta ho email ne'e, ligasaun atu hamoris liafuan-pase iha dalan. Ligasaun ne'e vale ba oras 1.",
+    "backToSignIn": "Fila ba sai-tama",
+    "resetTitle": "Hili liafuan-pase foun",
+    "resetSubtitle": "Hili liafuan-pase ne'ebé ita la uza iha fatin seluk.",
+    "newPassword": "Liafuan-pase foun",
+    "resetPassword": "Troka liafuan-pase",
+    "resetting": "Rai hela",
+    "resetDone": "Ita nia liafuan-pase troka ona. Sai-tama ho liafuan-pase foun.",
+    "resetInvalid": "Ligasaun ne'e la loos, hotu tempu ka uza ona. Husu foun.",
+    "requestNewLink": "Husu ligasaun foun",
+    "passwordHint": "Karaktér 10 ka liu, ho letra no númeru ida ka liu.",
+    "inviteTitle": "Tama ba ita nia ekipa",
+    "inviteSubtitle": "Ita hetan konvite ba fatin serbisu 670Biz. Hatama ita nia naran no liafuan-pase atu hahú.",
+    "acceptInvite": "Tama ba ekipa",
+    "joining": "Tama hela",
+    "inviteInvalid": "Konvite ne'e la loos, hotu tempu ka uza ona. Husu ba ita nia administradór atu haruka foun.",
+    "inviteExisting": "Konvite simu ona. Ita iha konta ona: sai-tama ho konta ne'e atu loke fatin serbisu.",
+    "inviteExistingNote": "Iha ona konta 670Biz? Simu hela no sai-tama ho ita nia liafuan-pase atuál."
   },
   "faq": {
     "eyebrow": "FAQ",

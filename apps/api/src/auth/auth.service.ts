@@ -56,11 +56,11 @@ export class AuthService {
     const ok = await bcrypt.compare(password, user?.passwordHash ?? this.dummyHash);
     if (!user || !user.passwordHash || !ok || user.status !== 'ACTIVE' || user.deletedAt) {
       if (user && user.status === 'ACTIVE') {
-        const failed = user.failedLoginCount + 1;
-        await this.prisma.user.update({
-          where: { id: user.id },
-          data: { failedLoginCount: failed, lockedUntil: failed >= MAX_FAILED_LOGINS ? new Date(now.getTime() + LOCK_MINUTES * 60_000) : undefined },
-        });
+        // Atomic increment: read-modify-write would let parallel guesses all store "count + 1" and bypass the lockout.
+        const { failedLoginCount } = await this.prisma.user.update({ where: { id: user.id }, data: { failedLoginCount: { increment: 1 } }, select: { failedLoginCount: true } });
+        if (failedLoginCount >= MAX_FAILED_LOGINS) {
+          await this.prisma.user.update({ where: { id: user.id }, data: { lockedUntil: new Date(now.getTime() + LOCK_MINUTES * 60_000) } });
+        }
       }
       throw unauthorized('INVALID_CREDENTIALS', 'Email or password is incorrect');
     }
@@ -213,12 +213,13 @@ export class AuthService {
     const token = this.crypto.token(32);
     await this.prisma.authToken.create({ data: { userId: user.id, purpose: 'PASSWORD_RESET', tokenHash: this.crypto.sha256(token), expiresAt: new Date(Date.now() + 3_600_000) } });
     const orgId = await this.pickOrganization(user.id);
+    // SECURITY: deliberately NOT rendered from a MessageTemplate. Templates are editable by every organization the
+    // user belongs to, and this message carries a credential-resetting token: a tenant admin must not be able to
+    // rewrite it (e.g. to route the link through their own domain). `organizationId` only attributes the log row.
     await this.mail.enqueue({
       organizationId: orgId ?? undefined,
       to: user.email,
-      templateKey: orgId ? 'auth.password_reset' : undefined,
       locale: user.locale,
-      vars: { 'reset.url': `${this.env.APP_URL}/reset-password?token=${token}`, reset: { url: `${this.env.APP_URL}/reset-password?token=${token}` } },
       subject: 'Reset your password',
       text: `Reset your password using this link (valid 1 hour): ${this.env.APP_URL}/reset-password?token=${token}`,
       entityType: 'User',

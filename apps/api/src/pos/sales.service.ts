@@ -215,7 +215,7 @@ export class PosSalesService {
     });
     if (!inv) throw notFound('Sale');
     const [org, cashier, creditNotes] = await Promise.all([
-      db.organization.findUniqueOrThrow({ where: { id: ctx.orgId }, select: { name: true, legalName: true, taxId: true, addressLine1: true, city: true, phone: true } }),
+      db.organization.findUniqueOrThrow({ where: { id: ctx.orgId }, select: { name: true, legalName: true, taxId: true, addressLine1: true, city: true, phone: true, timezone: true } }),
       inv.createdById ? this.prisma.user.findUnique({ where: { id: inv.createdById }, select: { name: true } }) : null,
       db.creditNote.findMany({ where: { invoiceId, notes: { startsWith: RET_PREFIX } }, include: { lines: true }, orderBy: { createdAt: 'asc' } }),
     ]);
@@ -387,7 +387,7 @@ export class PosSalesService {
     const [inv, refunds, org, cashier] = await Promise.all([
       db.invoice.findUniqueOrThrow({ where: { id: cn.invoiceId }, select: { id: true, number: true, posSession: { select: { register: { select: { name: true, code: true, receiptHeader: true, receiptFooter: true } } } } } }),
       db.payment.findMany({ where: { direction: 'OUTBOUND', idempotencyKey: { startsWith: `${cn.notes}:` } }, orderBy: { createdAt: 'asc' }, select: { number: true, method: true, amount: true } }),
-      db.organization.findUniqueOrThrow({ where: { id: ctx.orgId }, select: { name: true, legalName: true, taxId: true, addressLine1: true, city: true, phone: true } }),
+      db.organization.findUniqueOrThrow({ where: { id: ctx.orgId }, select: { name: true, legalName: true, taxId: true, addressLine1: true, city: true, phone: true, timezone: true } }),
       cn.createdById ? this.prisma.user.findUnique({ where: { id: cn.createdById }, select: { name: true } }) : null,
     ]);
     return {

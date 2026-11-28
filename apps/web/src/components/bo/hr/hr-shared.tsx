@@ -9,6 +9,7 @@ import { FormSheet, useCan, useResource, useErrorMessage } from '@/components/bo
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, Input, Select, Textarea } from '@/components/ui/form';
+import { DEFAULT_TIMEZONE } from '@670biz/shared';
 import { ApiError, getAccessToken, refreshSession } from '@/lib/http';
 
 // ------------------------------------------------------------------ shared API shapes
@@ -40,7 +41,8 @@ export interface BankAccountRow {
 }
 
 export const ymd = (d: string | null | undefined) => (d ? d.slice(0, 10) : '');
-export const todayIso = () => new Date().toISOString().slice(0, 10);
+/** Today's business date in the organization time zone (UTC would be "yesterday" for the first 9 hours of a Dili day). */
+export const todayIso = () => new Intl.DateTimeFormat('en-CA', { timeZone: DEFAULT_TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 export const MONEY_RE = /^\d+(\.\d{1,4})?$/;
 export const fmtMinutes = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`;
 export const toOptions = (rows: { id: string; name: string }[] | undefined): Opt[] => (rows ?? []).map((r) => ({ value: r.id, label: r.name }));

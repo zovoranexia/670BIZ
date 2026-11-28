@@ -39,8 +39,10 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         <DropdownMenuRadioGroup
           value={locale}
           onValueChange={(next) => {
+            // Keep the query string: /checkout?plan=... and /pay/<token>?paid=1 are meaningless without it.
+            const query = Object.fromEntries(new URLSearchParams(window.location.search));
             // @ts-expect-error pathname and params are always valid together for the current route
-            router.replace({ pathname, params }, { locale: next });
+            router.replace({ pathname, params, query }, { locale: next });
           }}
         >
           {LOCALES.map((l) => (

@@ -5,9 +5,9 @@ import { dateString, pageQuery } from '../common/pagination.js';
 const id = z.string().min(1).max(40);
 
 /** Positive decimal string with at most 4 decimals ("1250", "12.5", "0.0001"). */
-export const positiveAmount = z.coerce.string().regex(/^\d+(\.\d{1,4})?$/, 'Use a positive amount with at most 4 decimals').refine((v) => /^\d+(\.\d{1,4})?$/.test(v) && D(v).gt(0), 'Amount must be greater than zero');
-/** Zero-or-positive decimal string. */
-export const nonNegativeAmount = z.coerce.string().regex(/^\d+(\.\d{1,4})?$/, 'Use an amount with at most 4 decimals');
+export const positiveAmount = z.coerce.string().regex(/^\d{1,15}(\.\d{1,4})?$/, 'Use a positive amount with at most 15 digits and 4 decimals').refine((v) => /^\d{1,15}(\.\d{1,4})?$/.test(v) && D(v).gt(0), 'Amount must be greater than zero');
+/** Zero-or-positive decimal string (Decimal(19,4): at most 15 integer digits, otherwise the database rejects it with a 500). */
+export const nonNegativeAmount = z.coerce.string().regex(/^\d{1,15}(\.\d{1,4})?$/, 'Use an amount with at most 15 digits and 4 decimals');
 const idempotencyKey = z.string().trim().min(8).max(80);
 const periodMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM');
 

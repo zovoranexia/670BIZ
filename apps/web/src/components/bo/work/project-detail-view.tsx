@@ -19,7 +19,7 @@ import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
 import { ProjectFormSheet } from './projects-view';
 import { TasksWorkspace } from './tasks-view';
 import { ProjectTimeTable } from './timesheets-view';
-import { Avatar, fieldErrors, MONEY_RE, nz, PersonSelect, useDuration, useStatusLabel, type Person, type ProjectRow } from './work-common';
+import { Avatar, fieldErrors, MONEY_RE, nz, PersonSelect, trimDecimal, useDuration, useStatusLabel, type Person, type ProjectRow } from './work-common';
 import { isDateString, todayIn } from './work-dates';
 
 interface Milestone {
@@ -98,7 +98,7 @@ function MilestoneSheet({ open, onClose, projectId, milestone }: { open: boolean
     [tc],
   );
   type Values = z.infer<typeof schema>;
-  const initial = (): Values => ({ name: milestone?.name ?? '', description: milestone?.description ?? '', dueDate: milestone?.dueDate ?? '', billAmount: milestone?.billAmount ? String(Number(milestone.billAmount)) : '', invoiceId: milestone?.invoiceId ?? '' });
+  const initial = (): Values => ({ name: milestone?.name ?? '', description: milestone?.description ?? '', dueDate: milestone?.dueDate ?? '', billAmount: milestone?.billAmount ? trimDecimal(milestone.billAmount) : '', invoiceId: milestone?.invoiceId ?? '' });
   const { register, handleSubmit, reset, formState } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: initial(), mode: 'onBlur' });
   useEffect(() => {
     if (open) {
@@ -165,7 +165,7 @@ function MilestoneSheet({ open, onClose, projectId, milestone }: { open: boolean
   );
 }
 
-function MilestonesTab({ projectId }: { projectId: string }) {
+function MilestonesTab({ projectId, currency }: { projectId: string; currency: string }) {
   const t = useTranslations('bo.work');
   const tc = useTranslations('bo.common');
   const locale = useLocale();
@@ -203,7 +203,7 @@ function MilestonesTab({ projectId }: { projectId: string }) {
                   <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                     {m.dueDate ? <span className={late ? 'font-semibold text-danger' : ''}>{late ? `${t('tasks.overdue')}: ` : ''}{formatDate(m.dueDate, locale)}</span> : <span>{t('project.milestones.noDate')}</span>}
                     <span className="tabular">{t('project.milestones.tasks', { done: m.doneTaskCount, total: m.taskCount })}</span>
-                    {m.billAmount ? <span className="tabular">{t('project.milestones.bill', { amount: formatMoney(m.billAmount, 'USD') })}</span> : null}
+                    {m.billAmount ? <span className="tabular">{t('project.milestones.bill', { amount: formatMoney(m.billAmount, currency) })}</span> : null}
                     {m.invoice ? (canInvoice ? <Link href={`/app/sales/invoices/${m.invoice.id}`} className="font-semibold text-brand-primary hover:underline">{m.invoice.number}</Link> : <span>{m.invoice.number}</span>) : null}
                   </p>
                 </div>
@@ -503,7 +503,7 @@ export function ProjectDetailView({ id }: { id: string }) {
         </div>
         <TabsContent value="overview"><Overview p={p} /></TabsContent>
         <TabsContent value="tasks">{tab === 'tasks' ? <TasksWorkspace projectId={id} /> : null}</TabsContent>
-        <TabsContent value="milestones">{tab === 'milestones' ? <MilestonesTab projectId={id} /> : null}</TabsContent>
+        <TabsContent value="milestones">{tab === 'milestones' ? <MilestonesTab projectId={id} currency={p.currencyCode ?? 'USD'} /> : null}</TabsContent>
         {canTime ? <TabsContent value="time">{tab === 'time' ? <ProjectTimeTable projectId={id} /> : null}</TabsContent> : null}
         {canContracts ? <TabsContent value="contracts">{tab === 'contracts' ? <ContractsTab projectId={id} /> : null}</TabsContent> : null}
         {canInvoices ? <TabsContent value="invoices">{tab === 'invoices' ? <InvoicesTab projectId={id} /> : null}</TabsContent> : null}

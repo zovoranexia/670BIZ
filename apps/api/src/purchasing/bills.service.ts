@@ -254,7 +254,8 @@ export class BillsService {
       if (locked.status === 'VOID') throw conflict('BILL_VOID', 'This bill is already void');
       const note = `[Voided ${todayStr()}: ${reason}]`;
       if (locked.status === 'DRAFT') {
-        await tx.bill.update({ where: { id }, data: { status: 'VOID', voidedAt: new Date(), balanceDue: 0, notes: note } });
+        const draft = await tx.bill.findUniqueOrThrow({ where: { id }, select: { notes: true } });
+        await tx.bill.update({ where: { id }, data: { status: 'VOID', voidedAt: new Date(), balanceDue: 0, notes: draft.notes ? `${draft.notes}\n${note}` : note } });
         await syncPoBilledStatus(tx, locked.purchaseOrderId);
         return;
       }

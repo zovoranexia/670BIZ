@@ -192,6 +192,8 @@ export function fieldErrors(e: unknown): Record<string, string> {
 /** '' -> null for optional text columns. */
 export const nz = (v: string): string | null => (v.trim() === '' ? null : v.trim());
 export const MONEY_RE = /^\d+(\.\d{1,4})?$/;
+/** "1500.2500" -> "1500.25" for an edit field, as a string operation (a Number() round trip would corrupt large amounts). */
+export const trimDecimal = (v: string): string => (v.includes('.') ? v.replace(/\.?0+$/, '') : v);
 
 export function Segment<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
   return (

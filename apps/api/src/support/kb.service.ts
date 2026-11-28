@@ -180,6 +180,8 @@ export class KbService {
     const cur = await db.kbArticle.findUnique({ where: { id } });
     if (!cur) throw notFound('Article');
     if (b.status && b.status !== cur.status) this.requirePublish(ctx);
+    // Turning a live article public is a publication too: it must not slip past the publish permission.
+    if (b.visibility === 'PUBLIC' && cur.visibility !== 'PUBLIC' && (b.status ?? cur.status) === 'PUBLISHED') this.requirePublish(ctx);
     if (b.categoryId && !(await db.kbCategory.findUnique({ where: { id: b.categoryId }, select: { id: true } }))) throw notFound('Category');
     const slug = b.slug ?? cur.slug;
     const locale = b.locale ?? cur.locale;

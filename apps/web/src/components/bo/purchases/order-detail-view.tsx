@@ -10,12 +10,17 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
 import { ApiError, api } from '@/lib/http';
 import { formatQty } from '../inventory/inventory-shared';
+import { parseScaled, scaledToString } from './money';
 import { OrderFormSheet } from './order-form';
 import { DocStatus, usePurchasingLookups, type OrderDetail } from './purchases-shared';
 
 const AMOUNT = /^\d+(\.\d{1,4})?$/;
 const today = () => new Date().toISOString().slice(0, 10);
-const remaining = (q: string, r: string) => Math.max(0, Number(q) - Number(r));
+/** Ordered minus received as an exact decimal string (floats would turn 0.3 - 0.1 into 0.19999999999999998); '' when nothing is left. */
+const remaining = (q: string, r: string): string => {
+  const left = (parseScaled(q) ?? 0n) - (parseScaled(r) ?? 0n);
+  return left > 0n ? scaledToString(left).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') : '';
+};
 
 function ReceiveSheet({ order, open, onOpenChange }: { order: OrderDetail; open: boolean; onOpenChange: (o: boolean) => void }) {
   const t = useTranslations('bo.purchases.orders.receive');
@@ -33,7 +38,7 @@ function ReceiveSheet({ order, open, onOpenChange }: { order: OrderDetail; open:
 
   useEffect(() => {
     if (!open) return;
-    setQty(Object.fromEntries(order.lines.map((l) => [l.id, String(remaining(l.quantity, l.receivedQuantity) || '')])));
+    setQty(Object.fromEntries(order.lines.map((l) => [l.id, remaining(l.quantity, l.receivedQuantity)])));
     setWarehouseId(order.warehouseId ?? '');
     setDate(today());
     setNotes('');

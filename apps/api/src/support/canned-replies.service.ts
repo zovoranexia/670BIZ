@@ -24,6 +24,15 @@ const SAMPLE: Record<string, string> = {
   'date.today': new Date().toISOString().slice(0, 10),
 };
 
+/** Today's calendar date (YYYY-MM-DD) in the organization's time zone; an unknown zone falls back to UTC. */
+function todayIn(timezone: string | null | undefined): string {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: timezone ?? 'UTC', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
 /** Replaces `{{a.b}}` placeholders from `vars`; placeholders without a value stay visible so the agent notices them. */
 export function renderCanned(body: string, vars: Record<string, string>): { body: string; unknown: string[] } {
   const unknown = new Set<string>();
@@ -103,9 +112,9 @@ export class CannedRepliesService {
   private async variables(ctx: AuthContext, ticketId: string | undefined): Promise<Record<string, string>> {
     const [agent, org] = await Promise.all([
       ctx.userId ? this.prisma.user.findUnique({ where: { id: ctx.userId }, select: { name: true, email: true } }) : null,
-      this.prisma.organization.findUnique({ where: { id: ctx.orgId }, select: { name: true } }),
+      this.prisma.organization.findUnique({ where: { id: ctx.orgId }, select: { name: true, timezone: true } }),
     ]);
-    const vars: Record<string, string> = { ...SAMPLE, 'date.today': new Date().toISOString().slice(0, 10), 'org.name': org?.name ?? SAMPLE['org.name']! };
+    const vars: Record<string, string> = { ...SAMPLE, 'date.today': todayIn(org?.timezone), 'org.name': org?.name ?? SAMPLE['org.name']! };
     if (agent) Object.assign(vars, { 'agent.name': agent.name, 'agent.email': agent.email });
     if (ticketId) {
       if (!can(ctx, 'ticket:read')) throw forbidden('MISSING_PERMISSION', 'Missing permission: ticket:read');

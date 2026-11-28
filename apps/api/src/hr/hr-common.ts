@@ -82,6 +82,8 @@ export function zonedToUtc(date: string, hhmm: string, tz: string): Date {
   utc = guess - tzOffsetMinutes(tz, new Date(utc)) * 60000;
   return new Date(utc);
 }
+/** Today's business date (YYYY-MM-DD) in the organization time zone: `todayStr()` is UTC, which is the previous day for the first 9 hours of a Dili day. */
+export const orgToday = (tz: string): string => localParts(new Date(), tz).date;
 export const hhmmToMinutes = (s: string): number => {
   const [h, m] = s.split(':').map(Number) as [number, number];
   return h * 60 + m;

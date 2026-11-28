@@ -162,8 +162,9 @@ function VaultForm({ open, onClose, item }: { open: boolean; onClose: () => void
   const initial = (): Values => ({ name: item?.name ?? '', type: item?.type ?? 'LOGIN', url: item?.url ?? '', username: item?.username ?? '', secret: '' });
   const { register, handleSubmit, reset, watch, formState } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: initial(), mode: 'onBlur' });
   useEffect(() => {
+    // Also reset on close so a typed secret does not linger in form state after the sheet is gone.
+    reset(open ? initial() : { name: '', type: 'LOGIN', url: '', username: '', secret: '' });
     if (open) {
-      reset(initial());
       setServerError(null);
       setServerErrors({});
       setShowSecret(false);
@@ -241,9 +242,19 @@ function ShareSheet({ item, onClose }: { item: VaultItem | null; onClose: () => 
   const people = usePeople();
   const detail = useResource<VaultItem>('vault', item ? `/work/vault/${item.id}` : null);
   const [selected, setSelected] = useState<string[]>([]);
+  const [seededFor, setSeededFor] = useState<string | null>(null);
+  // Seed once per item, from fresh data: a previous item's selection (or a background refetch) must never be what Save sends.
   useEffect(() => {
-    if (detail.data?.shares) setSelected(detail.data.shares.map((s) => s.userId));
-  }, [detail.data]);
+    if (!item) {
+      setSeededFor(null);
+      setSelected([]);
+      return;
+    }
+    if (detail.data?.id === item.id && detail.data.shares && !detail.isFetching && seededFor !== item.id) {
+      setSeededFor(item.id);
+      setSelected(detail.data.shares.map((s) => s.userId));
+    }
+  }, [item, detail.data, detail.isFetching, seededFor]);
   const save = useApiMutation<void>({
     resource: 'vault',
     mutationFn: () => api(`/work/vault/${item!.id}/shares`, { method: 'PUT', body: { userIds: selected } }),
@@ -259,7 +270,7 @@ function ShareSheet({ item, onClose }: { item: VaultItem | null; onClose: () => 
       footer={
         <>
           <Button type="button" variant="outline" size="sm" onClick={onClose}>{tc('actions.cancel')}</Button>
-          <Button type="button" size="sm" onClick={() => save.mutate()} disabled={save.isPending}>{tc('actions.save')}</Button>
+          <Button type="button" size="sm" onClick={() => save.mutate()} disabled={save.isPending || seededFor !== item?.id}>{tc('actions.save')}</Button>
         </>
       }
     >

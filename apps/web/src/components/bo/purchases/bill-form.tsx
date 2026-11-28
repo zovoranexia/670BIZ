@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormSheet, useApiMutation, useCan, useErrorMessage } from '@/components/bo';
+import { useQueryClient } from '@tanstack/react-query';
+import { FormSheet, boKey, useApiMutation, useCan, useErrorMessage } from '@/components/bo';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Select, Textarea } from '@/components/ui/form';
 import { ApiError, api } from '@/lib/http';
@@ -19,6 +20,7 @@ export function BillFormSheet({ open, onOpenChange, bill, initial, onSaved }: { 
   const tc = useTranslations('bo.common');
   const message = useErrorMessage();
   const canPost = useCan('bill:update');
+  const qc = useQueryClient();
   const editing = !!bill;
   const lookups = usePurchasingLookups('bills', open);
   const [supplierId, setSupplierId] = useState('');
@@ -65,11 +67,23 @@ export function BillFormSheet({ open, onOpenChange, bill, initial, onSaved }: { 
     setWarehouseId('');
   }, [open, bill?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const save = useApiMutation<{ body: Record<string, unknown> }, { id: string }>({
+  const save = useApiMutation<{ body: Record<string, unknown>; postAfter?: { warehouseId?: string } }, { id: string }>({
     resource: ['bills', 'purchase-orders', 'stock', 'products'],
     silentError: true,
-    successMessage: (_r, v) => (v.body.post ? t('posted') : editing ? t('updated') : t('created')),
-    mutationFn: ({ body }) => (editing ? api<{ id: string }>(`/purchasing/bills/${bill!.id}`, { method: 'PATCH', body }) : api<{ id: string }>('/purchasing/bills', { method: 'POST', body })),
+    successMessage: (_r, v) => (v.body.post || v.postAfter ? t('posted') : editing ? t('updated') : t('created')),
+    mutationFn: async ({ body, postAfter }) => {
+      if (!editing) return api<{ id: string }>('/purchasing/bills', { method: 'POST', body });
+      const saved = await api<{ id: string }>(`/purchasing/bills/${bill!.id}`, { method: 'PATCH', body });
+      if (!postAfter) return saved;
+      // Editing then posting is two calls (PATCH keeps the draft rules, POST posts it), kept inside one mutation so a failed
+      // post is reported in this sheet (which stays open) and the cache is refreshed after either outcome.
+      try {
+        return await api<{ id: string }>(`/purchasing/bills/${saved.id}/post`, { method: 'POST', body: postAfter.warehouseId ? { warehouseId: postAfter.warehouseId } : {} });
+      } catch (e) {
+        await qc.invalidateQueries({ queryKey: boKey('bills') });
+        throw e;
+      }
+    },
     onSuccess: (b) => {
       onOpenChange(false);
       onSaved?.(b.id);
@@ -95,18 +109,8 @@ export function BillFormSheet({ open, onOpenChange, bill, initial, onSaved }: { 
       if (warehouseId) body.warehouseId = warehouseId;
     }
     save.mutate(
-      { body },
+      { body, ...(editing && post ? { postAfter: { warehouseId: warehouseId || undefined } } : {}) },
       {
-        onSuccess: async (b) => {
-          // Editing then posting is two calls: PATCH keeps the draft rules, POST posts it.
-          if (editing && post) {
-            try {
-              await api(`/purchasing/bills/${b.id}/post`, { method: 'POST', body: warehouseId ? { warehouseId } : {} });
-            } catch (e) {
-              setServerError(e instanceof ApiError && e.message ? e.message : message(e));
-            }
-          }
-        },
         onError: (er) => {
           const server = fieldErrors(er);
           if (er instanceof ApiError && er.code === 'DUPLICATE_SUPPLIER_INVOICE') setFe({ supplierInvoiceNumber: er.message });

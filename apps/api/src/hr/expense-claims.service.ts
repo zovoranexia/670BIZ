@@ -6,10 +6,10 @@ import type { AuthContext } from '../common/auth-context.js';
 import { badRequest, conflict, forbidden, notFound, unprocessable } from '../common/errors.js';
 import { r4, sum, ZERO, type Dec } from '../common/money.js';
 import { NumberingService } from '../common/numbering.service.js';
-import { paged, skipTake, todayStr, toDate } from '../common/pagination.js';
+import { paged, skipTake, toDate } from '../common/pagination.js';
 import { PrismaService, type TenantTx } from '../prisma/prisma.service.js';
 import { HrContextService } from './hr-context.service.js';
-import { assertCan, can, m4, ymdReq } from './hr-common.js';
+import { assertCan, can, m4, orgToday, ymdReq } from './hr-common.js';
 import type { claimApprove, claimCreate, claimListQuery, claimPatch } from './hr.schemas.js';
 
 type ClaimRow = ExpenseClaim & { items?: ExpenseClaimItem[]; employee?: { id: string; employeeNo: string; firstName: string; lastName: string; userId: string | null } };
@@ -178,6 +178,7 @@ export class ExpenseClaimsService {
   async approve(ctx: AuthContext, id: string, b: z.infer<typeof claimApprove>) {
     await this.assertNotOwn(ctx, id);
     const db = this.prisma.tenant(ctx.orgId);
+    const tz = (await this.hr.config(ctx.orgId)).timezone;
     await db.$transaction(async (tx) => {
       await this.lockClaim(tx, ctx.orgId, id);
       const c = await tx.expenseClaim.findFirstOrThrow({ where: { id }, include: { items: true } });
@@ -203,7 +204,7 @@ export class ExpenseClaimsService {
       lines.push({ account: 'EXPENSE_CLAIMS_PAYABLE', credit: total, description: `Claim ${c.number}: ${c.title}` });
       const entry = await this.ledger.post(asLedgerTx(tx), {
         organizationId: ctx.orgId,
-        date: toDate(todayStr()),
+        date: toDate(orgToday(tz)),
         memo: `Expense claim ${c.number}`,
         sourceType: 'EXPENSE_CLAIM',
         sourceId: id,
@@ -227,6 +228,7 @@ export class ExpenseClaimsService {
   async pay(ctx: AuthContext, id: string, b: { bankAccountId?: string; date?: string }) {
     await this.assertNotOwn(ctx, id);
     const db = this.prisma.tenant(ctx.orgId);
+    const tz = (await this.hr.config(ctx.orgId)).timezone;
     await db.$transaction(async (tx) => {
       await this.lockClaim(tx, ctx.orgId, id);
       const c = await tx.expenseClaim.findFirstOrThrow({ where: { id } });
@@ -234,7 +236,8 @@ export class ExpenseClaimsService {
       if (c.status !== 'APPROVED') throw conflict('CLAIM_NOT_APPROVED', 'Only approved claims can be reimbursed');
       const bank = b.bankAccountId ? await tx.bankAccount.findFirst({ where: { id: b.bankAccountId } }) : await tx.bankAccount.findFirst({ where: { isDefault: true, isActive: true } });
       if (!bank || !bank.isActive) throw badRequest('NO_BANK_ACCOUNT', 'Choose an active bank or cash account to pay from');
-      const date = toDate(b.date ?? todayStr());
+      if (bank.currencyCode !== c.currencyCode) throw unprocessable('CURRENCY_MISMATCH', `The claim is in ${c.currencyCode} but the bank account is in ${bank.currencyCode}`);
+      const date = toDate(b.date ?? orgToday(tz));
       await this.ledger.post(asLedgerTx(tx), {
         organizationId: ctx.orgId,
         date,

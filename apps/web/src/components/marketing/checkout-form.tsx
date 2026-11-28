@@ -13,6 +13,7 @@ import { CountrySelect } from '@/components/ui/country-select';
 import { Field, Input } from '@/components/ui/form';
 import { BrandLoader } from '@/components/brand/brand-loader';
 import { createOrder } from '@/lib/api';
+import { ApiError } from '@/lib/http';
 import { checkoutSchema, type CheckoutValues } from '@/lib/schemas';
 import { formatCents } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -59,6 +60,9 @@ export function CheckoutForm({ planKey, interval }: { planKey: string; interval:
       }),
     onSuccess: (r, v) => setDone({ ...r, name: v.contactName }),
   });
+
+  // The API validates the host name (it also accepts URLs and strips them); show that failure on the field, not as a generic error.
+  const domainInvalid = order.error instanceof ApiError && order.error.code === 'INVALID_DOMAIN';
 
   if (!plan) {
     return (
@@ -137,7 +141,7 @@ export function CheckoutForm({ planKey, interval }: { planKey: string; interval:
                 {(a) => <Input {...a} {...form.register('taxId')} />}
               </Field>
               {plan.model === 'PERPETUAL_LICENSE' ? (
-                <Field id="c-domain" label={t('domain')} hint={t('domainHelp')} className="sm:col-span-2">
+                <Field id="c-domain" label={t('domain')} hint={t('domainHelp')} error={domainInvalid ? t('errors.domain') : undefined} className="sm:col-span-2">
                   {(a) => <Input {...a} placeholder="erp.yourcompany.com" inputMode="url" {...form.register('domain')} />}
                 </Field>
               ) : null}
@@ -199,7 +203,7 @@ export function CheckoutForm({ planKey, interval }: { planKey: string; interval:
               {t('terms')}
             </label>
             {form.formState.errors.terms ? <p role="alert" className="mt-1.5 text-xs font-medium text-danger">{form.formState.errors.terms.message}</p> : null}
-            {order.isError ? <p role="alert" className="mt-3 text-sm font-medium text-danger">{t('errors.generic')}</p> : null}
+            {order.isError && !domainInvalid ? <p role="alert" className="mt-3 text-sm font-medium text-danger">{t('errors.generic')}</p> : null}
 
             <Button type="submit" variant="accent" size="lg" className="mt-5 w-full" disabled={order.isPending}>
               {order.isPending ? t('placing') : t('placeOrder')}

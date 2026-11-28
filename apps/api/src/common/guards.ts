@@ -8,8 +8,11 @@ import { clientIp, type AppRequest, type AuthContext } from './auth-context.js';
 import { CryptoService } from './crypto.service.js';
 import { IS_PUBLIC, MODULE_KEY, NO_TENANT, PERMISSIONS_KEY } from './decorators.js';
 import { DomainError, forbidden, unauthorized } from './errors.js';
-import { QueueService } from '../queues/queue.service.js';
+import { QueueService, withTimeout } from '../queues/queue.service.js';
 import type { Response } from 'express';
+
+const REDIS_TIMEOUT_MS = 400;
+const REDIS_RETRY_AFTER_MS = 5_000;
 
 /**
  * Guard 1 of 3 (global): WHO is calling.
@@ -27,6 +30,7 @@ export class JwtAuthGuard implements CanActivate {
 
   /** Fallback counters when Redis is unavailable (single-process, resets each minute). */
   private readonly localWindows = new Map<string, { window: number; count: number }>();
+  private redisDownUntil = 0;
 
   /**
    * Per-key requests-per-minute limit (fixed one-minute window, counted in Redis so it holds across
@@ -39,11 +43,15 @@ export class JwtAuthGuard implements CanActivate {
     const window = Math.floor(Date.now() / 60_000);
     let count: number;
     try {
+      // While Redis is unreachable ioredis never rejects (commands queue up), so bound the wait and, after a
+      // failure, skip Redis for a few seconds instead of delaying every request by the timeout.
+      if (Date.now() < this.redisDownUntil) throw new Error('redis marked down');
       const redis = this.queues.getConnection();
       const key = `rl:apikey:${keyId}:${window}`;
-      count = await redis.incr(key);
-      if (count === 1) await redis.expire(key, 90);
+      count = await withTimeout(redis.incr(key), REDIS_TIMEOUT_MS);
+      if (count === 1) await withTimeout(redis.expire(key, 90), REDIS_TIMEOUT_MS);
     } catch {
+      if (Date.now() >= this.redisDownUntil) this.redisDownUntil = Date.now() + REDIS_RETRY_AFTER_MS;
       const w = this.localWindows.get(keyId);
       count = w && w.window === window ? w.count + 1 : 1;
       this.localWindows.set(keyId, { window, count });

@@ -53,11 +53,15 @@ export async function seedRbac(db: PrismaClient) {
     roleIds.set(key, role.id);
 
     const wanted = permissionsForRole(key).map((k) => idByKey.get(k)!);
-    await db.rolePermission.deleteMany({ where: { roleId: role.id } });
-    await db.rolePermission.createMany({
-      data: wanted.map((permissionId) => ({ roleId: role!.id, permissionId })),
-      skipDuplicates: true,
-    });
+    // One transaction: re-seeding a live system (update.sh) must never expose a window where the role has no
+    // permissions (the API caches that for 30 s and would answer 403 to every member of the role).
+    await db.$transaction([
+      db.rolePermission.deleteMany({ where: { roleId: role.id } }),
+      db.rolePermission.createMany({
+        data: wanted.map((permissionId) => ({ roleId: role!.id, permissionId })),
+        skipDuplicates: true,
+      }),
+    ]);
   }
   return roleIds;
 }

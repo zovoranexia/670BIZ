@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -60,6 +61,15 @@ export function DataTable<T>(p: DataTableProps<T>) {
   const meta = p.data?.meta;
   const showSkeleton = p.loading && !p.data;
   const hasFilter = !!p.search;
+
+  // After the last row of the last page is deleted the requested page no longer exists: the API answers an
+  // empty page with total > 0. Step back to the last real page instead of showing "no records" over a non-empty list.
+  const { onPage } = p;
+  const outOfRange = !!meta && meta.total > 0 && meta.page > meta.totalPages;
+  const lastPage = meta?.totalPages ?? 1;
+  useEffect(() => {
+    if (outOfRange) onPage(lastPage);
+  }, [outOfRange, lastPage, onPage]);
 
   return (
     <div className="space-y-3">
@@ -139,7 +149,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
               </tbody>
             </table>
           </div>
-          {!showSkeleton && rows.length === 0 ? (
+          {!showSkeleton && rows.length === 0 && !outOfRange ? (
             <div className="p-4">
               <EmptyState title={hasFilter ? t('noResults') : (p.emptyTitle ?? t('empty'))} action={hasFilter ? undefined : p.emptyAction}>
                 {hasFilter ? null : p.emptyBody}

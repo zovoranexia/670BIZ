@@ -7,6 +7,19 @@ export const QUEUES = ['mail', 'pdf', 'billing', 'webhooks', 'provisioning'] as 
 export type QueueName = (typeof QUEUES)[number];
 
 /**
+ * Rejects when `p` has not settled after `ms`. The shared Redis connection uses `maxRetriesPerRequest: null`
+ * (required by BullMQ), so while Redis is down ioredis queues commands and never rejects them: callers on a
+ * request path must bound the wait themselves.
+ */
+export function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  let timer: NodeJS.Timeout;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`timed out after ${ms}ms`)), ms);
+  });
+  return Promise.race([p, timeout]).finally(() => clearTimeout(timer));
+}
+
+/**
  * Producer side of BullMQ. The API only enqueues; the worker process (or the
  * embedded workers when EMBED_WORKERS=true) consumes. With DISABLE_QUEUES the
  * calls are no-ops, which keeps unit-ish tests free of Redis.

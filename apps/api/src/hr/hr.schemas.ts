@@ -3,7 +3,8 @@ import { dateString, pageQuery } from '../common/pagination.js';
 
 const id = z.string().min(1).max(40);
 const optStr = (max: number) => z.string().trim().max(max).nullable().optional();
-const money = z.coerce.string().regex(/^\d+(\.\d{1,4})?$/, 'Use a non-negative amount with up to 4 decimals');
+// 12 integer digits keeps every amount (and the sum of up to 50 claim lines) inside the Decimal(19,4) columns: larger values would be a 500.
+const money = z.coerce.string().regex(/^\d{1,12}(\.\d{1,4})?$/, 'Use a non-negative amount (up to 12 digits) with up to 4 decimals');
 const pct = z.coerce.string().regex(/^\d{1,3}(\.\d{1,4})?$/, 'Use a percentage between 0 and 100').refine((v) => Number(v) <= 100, 'Max 100');
 const currency = z.string().trim().length(3).transform((s) => s.toUpperCase());
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM');

@@ -32,15 +32,19 @@ export function RecordPaymentSheet({ open, onOpenChange, invoice }: { open: bool
   const [errors, setErrors] = useState<Record<string, string>>({});
   const key = useRef(newKey());
 
+  // Keyed on primitives: callers pass a fresh `invoice` object on every render, and a refetch (window focus) must not
+  // wipe what the user typed or regenerate the idempotency key of a payment that may already be in flight.
+  const invoiceId = invoice?.id;
+  const invoiceBalance = invoice?.balanceDue;
   useEffect(() => {
-    if (!open || !invoice) return;
+    if (!open || !invoiceId) return;
     key.current = newKey();
-    setAmount(invoice.balanceDue.replace(/0+$/, '').replace(/\.$/, '') || '0');
+    setAmount((invoiceBalance ?? '0').replace(/0+$/, '').replace(/\.$/, '') || '0');
     setMethod('BANK_TRANSFER');
     setDate(todayStr());
     setReference('');
     setErrors({});
-  }, [open, invoice]);
+  }, [open, invoiceId, invoiceBalance]);
   useEffect(() => {
     if (open && !bank && banks.length) setBank((banks.find((b) => b.isDefault) ?? banks[0]!).id);
   }, [open, bank, banks]);

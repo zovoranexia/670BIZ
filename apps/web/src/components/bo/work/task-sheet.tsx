@@ -108,6 +108,13 @@ export function TaskSheet({ open, onClose, taskId, defaults }: { open: boolean; 
     enabled: open && !!projectId,
   });
 
+  // The milestone <option>s arrive after the form was reset with the task's milestone: re-apply it so the select shows it
+  // (the browser would otherwise display "None" while the form still holds the id). A choice the user already made wins.
+  useEffect(() => {
+    if (open && task && milestones.data && projectId === (task.projectId ?? '') && !form.getFieldState('milestoneId', formState).isDirty) setValue('milestoneId', task.milestoneId ?? '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [milestones.data, task?.id, open]);
+
   const save = useApiMutation<Record<string, unknown>, TaskRow>({
     resource: ['tasks', 'projects', 'calendar'],
     silentError: true,

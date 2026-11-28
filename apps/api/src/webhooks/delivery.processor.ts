@@ -3,7 +3,7 @@ import type { Job } from 'bullmq';
 import { CryptoService } from '../common/crypto.service.js';
 import { ENV, type Env } from '../config/env.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { assertSafeWebhookUrl } from './url-guard.js';
+import { assertSafeWebhookUrl, postToVettedTarget } from './url-guard.js';
 
 const MAX_ATTEMPTS = 8;
 const AUTO_DISABLE_AFTER = 10;
@@ -47,16 +47,16 @@ export class WebhookDeliveryProcessor {
     let responseBody = '';
     try {
       // Re-validate at send time: DNS may have changed since the endpoint was saved (rebinding).
-      await assertSafeWebhookUrl(ep.url, this.env.ALLOW_PRIVATE_WEBHOOK_TARGETS, { requireHttps: this.env.NODE_ENV === 'production' });
-      const res = await fetch(ep.url, {
-        method: 'POST',
-        redirect: 'manual', // never follow redirects into internal addresses
-        headers: { 'Content-Type': 'application/json', 'User-Agent': '670Biz-Webhooks/1.0', 'X-670Biz-Event': delivery.event, 'X-670Biz-Event-Id': delivery.eventId, 'X-670Biz-Delivery': delivery.id, 'X-670Biz-Signature': signature },
+      const target = await assertSafeWebhookUrl(ep.url, this.env.ALLOW_PRIVATE_WEBHOOK_TARGETS, { requireHttps: this.env.NODE_ENV === 'production' });
+      // Connects to the vetted addresses only (no second DNS lookup) and never follows redirects.
+      const res = await postToVettedTarget(
+        target,
+        { 'Content-Type': 'application/json', 'User-Agent': '670Biz-Webhooks/1.0', 'X-670Biz-Event': delivery.event, 'X-670Biz-Event-Id': delivery.eventId, 'X-670Biz-Delivery': delivery.id, 'X-670Biz-Signature': signature },
         body,
-        signal: AbortSignal.timeout(10_000),
-      });
+        10_000,
+      );
       status = res.status;
-      responseBody = (await res.text()).slice(0, 500);
+      responseBody = res.body;
     } catch (e) {
       responseBody = (e as Error).message.slice(0, 500);
     }

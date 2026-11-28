@@ -45,7 +45,7 @@ export function safeUrl(raw: string, kind: 'link' | 'image' = 'link'): string | 
   const probe = url.replace(/[\u0000-\u0020\u007f-\u009f\u00ad\u200b-\u200f\u2028\u2029\ufeff]/g, '').toLowerCase();
   if (/^https?:\/\/[^/\s]/.test(probe)) return url;
   if (kind === 'link' && (/^mailto:[^\s]+$/.test(probe) || /^tel:[+\d().-]+$/.test(probe))) return url;
-  if (probe.startsWith('//') || probe.startsWith('\\')) return null; // protocol-relative / backslash tricks
+  if (/^[/\\]{2}/.test(probe) || probe.startsWith('\\')) return null; // protocol-relative: browsers read "/\host" like "//host"
   if (probe.startsWith('/') || (kind === 'link' && probe.startsWith('#'))) return url;
   // A relative path must not contain a scheme-like prefix ("a:b").
   const colon = probe.indexOf(':');
@@ -222,12 +222,27 @@ export function parseInline(src: string, depth = 0): Inline[] {
 // ------------------------------------------------------------------ blocks
 
 const FENCE = /^ {0,3}(`{3,}|~{3,})\s*([\w+#.-]*)\s*$/;
-const HEADING = /^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$/;
+// Linear-time on purpose: a lazy `(.*?)` followed by optional trailing groups backtracks quadratically on long runs of spaces.
+const HEADING = /^ {0,3}(#{1,6})[ \t]+([^\n]*)$/;
 const HR = /^ {0,3}([-*_])(?: *\1){2,} *$/;
 const QUOTE = /^ {0,3}> ?(.*)$/;
 const ITEM = /^( {0,3})([-*+]|\d{1,9}[.)])([ \t]+)(.*)$/;
 
 const isBlank = (l: string) => l.trim() === '';
+
+/** Heading text without the optional closing "#" sequence ("## Title ##") and trailing blanks. */
+function headingText(raw: string): string {
+  let end = raw.length;
+  while (end > 0 && (raw[end - 1] === ' ' || raw[end - 1] === '	')) end--;
+  let hashes = end;
+  while (hashes > 0 && raw[hashes - 1] === '#') hashes--;
+  if (hashes < end && hashes > 0 && (raw[hashes - 1] === ' ' || raw[hashes - 1] === '	')) {
+    end = hashes;
+    while (end > 0 && (raw[end - 1] === ' ' || raw[end - 1] === '	')) end--;
+  }
+  return raw.slice(0, end);
+}
+
 const startsBlock = (l: string) => FENCE.test(l) || HEADING.test(l) || HR.test(l) || QUOTE.test(l) || ITEM.test(l);
 
 export function parseBlocks(src: string, depth = 0): Block[] {
@@ -254,7 +269,7 @@ export function parseBlocks(src: string, depth = 0): Block[] {
 
     const heading = HEADING.exec(line);
     if (heading) {
-      blocks.push({ type: 'heading', level: heading[1]!.length as 1 | 2 | 3 | 4 | 5 | 6, children: parseInline(heading[2]!) });
+      blocks.push({ type: 'heading', level: heading[1]!.length as 1 | 2 | 3 | 4 | 5 | 6, children: parseInline(headingText(heading[2]!)) });
       i++;
       continue;
     }

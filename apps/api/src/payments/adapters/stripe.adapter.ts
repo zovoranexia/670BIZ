@@ -6,7 +6,7 @@ const API = 'https://api.stripe.com/v1';
 const TOLERANCE_SECONDS = 300;
 
 /** Currencies Stripe treats as zero-decimal (amount is NOT multiplied by 100). */
-const ZERO_DECIMAL = new Set(['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF']);
+export const ZERO_DECIMAL = new Set(['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF']);
 
 /** Stripe Checkout (hosted page). Credentials: { secretKey, webhookSecret }. */
 export class StripeAdapter implements PaymentGatewayAdapter {

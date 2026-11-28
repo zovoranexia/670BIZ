@@ -11,7 +11,8 @@ const addonQuantities = z.record(z.string().min(1).max(60), z.coerce.number().in
 const money = z.union([z.string(), z.number()]).transform(String).pipe(z.string().regex(/^\d+(\.\d{1,4})?$/, 'Use a non-negative amount with up to 4 decimals'));
 const pct = z.union([z.string(), z.number()]).transform(String).pipe(z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).refine((v) => Number(v) <= 100, 'Max 100'));
 const slug = z.string().trim().regex(/^[a-z0-9][a-z0-9-]{1,58}$/, 'Use lowercase letters, digits and dashes');
-const isoDate = z.coerce.date();
+/** Dates arrive as strings. A bare `z.coerce.date()` would turn `null`, `0` or `true` into 1970-01-01 instead of rejecting them. */
+const isoDate = z.string().trim().min(1).pipe(z.coerce.date());
 
 export const idParams = z.object({ id: z.string().min(1).max(40) });
 export const licenseActivationParams = z.object({ id: z.string().min(1).max(40), activationId: z.string().min(1).max(40) });

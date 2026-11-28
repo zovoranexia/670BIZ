@@ -38,7 +38,12 @@ export class AuthController {
 
   private cookieToken(req: AppRequest): string | undefined {
     const m = /(?:^|;\s*)refresh_token=([^;]+)/.exec(req.headers.cookie ?? '');
-    return m?.[1] ? decodeURIComponent(m[1]) : undefined;
+    if (!m?.[1]) return undefined;
+    try {
+      return decodeURIComponent(m[1]);
+    } catch {
+      return undefined; // malformed percent-encoding: treat like a missing cookie (401), not a 500
+    }
   }
 
   @Public()

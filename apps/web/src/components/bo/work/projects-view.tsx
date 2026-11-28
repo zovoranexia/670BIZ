@@ -12,7 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Field, Input, Select, Textarea } from '@/components/ui/form';
 import { api } from '@/lib/http';
 import { formatDate } from '@/lib/format';
-import { BILLING_TYPES, fieldErrors, MONEY_RE, nz, PersonSelect, PROJECT_STATUSES, useCustomerOptions, useDuration, useStatusLabel, type ProjectRow } from './work-common';
+import { BILLING_TYPES, fieldErrors, MONEY_RE, nz, PersonSelect, PROJECT_STATUSES, trimDecimal, useCustomerOptions, useDuration, useStatusLabel, type ProjectRow } from './work-common';
 import { isDateString } from './work-dates';
 
 const FORM_ID = 'project-form';
@@ -62,10 +62,10 @@ export function ProjectFormSheet({ open, onOpenChange, project, onSaved }: { ope
     contactId: p?.contactId ?? '',
     status: p?.status ?? 'PLANNING',
     billingType: p?.billingType ?? 'NON_BILLABLE',
-    fixedPrice: p?.fixedPrice ? String(Number(p.fixedPrice)) : '',
-    hourlyRate: p?.hourlyRate ? String(Number(p.hourlyRate)) : '',
-    budgetHours: p?.budgetHours ? String(Number(p.budgetHours)) : '',
-    budgetAmount: p?.budgetAmount ? String(Number(p.budgetAmount)) : '',
+    fixedPrice: p?.fixedPrice ? trimDecimal(p.fixedPrice) : '',
+    hourlyRate: p?.hourlyRate ? trimDecimal(p.hourlyRate) : '',
+    budgetHours: p?.budgetHours ? trimDecimal(p.budgetHours) : '',
+    budgetAmount: p?.budgetAmount ? trimDecimal(p.budgetAmount) : '',
     currencyCode: p?.currencyCode ?? '',
     startDate: p?.startDate ?? '',
     endDate: p?.endDate ?? '',

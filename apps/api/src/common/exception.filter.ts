@@ -37,6 +37,13 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
     // DB trigger guards (append-only ledger, balance, closed fiscal period) surface as raw errors.
     const msg = e instanceof Error ? e.message : '';
+    // Numeric overflow (SQLSTATE 22003: more digits than Decimal(19,4) etc. allows) is a client error, however Prisma wraps it:
+    // P2020, P2010 (raw query, meta.code 22003) or an unknown request error carrying the Postgres message.
+    const known = e instanceof Prisma.PrismaClientKnownRequestError ? e : undefined;
+    if (known?.code === 'P2020' || (known?.code === 'P2010' && (known.meta as { code?: string } | undefined)?.code === '22003') || /\b22003\b|numeric field overflow|Value out of range for the type/i.test(msg)) {
+      return { status: 422, body: { statusCode: 422, code: 'VALUE_OUT_OF_RANGE', message: 'A number in the request is outside the allowed range' } };
+    }
+    if (known?.code === 'P2000') return { status: 422, body: { statusCode: 422, code: 'VALUE_TOO_LONG', message: 'A value in the request is too long' } };
     if (/Ledger is append-only|Unbalanced journal entry|Cannot post to a closed fiscal period|Cross-tenant journal line/.test(msg)) {
       return { status: 422, body: { statusCode: 422, code: 'LEDGER_INTEGRITY', message: msg.split('\n').pop()?.replace(/^.*?ERROR:\s*/, '') ?? 'Ledger integrity violation' } };
     }

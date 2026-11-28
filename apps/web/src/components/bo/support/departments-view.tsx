@@ -139,7 +139,7 @@ function DepartmentFormSheet({ open, onOpenChange, department }: { open: boolean
   const t = useTranslations('bo.support');
   const tc = useTranslations('bo.common');
   const errorMessage = useErrorMessage();
-  const { agents } = useLookups(open);
+  const { agents, isLoading: agentsLoading } = useLookups(open);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const schema = useMemo(
@@ -171,7 +171,9 @@ function DepartmentFormSheet({ open, onOpenChange, department }: { open: boolean
     silentError: true,
     successMessage: department ? tc('toast.updated') : tc('toast.created'),
     mutationFn: (v) => {
-      const body = { name: v.name, email: v.email || null, isPublic: v.isPublic, isActive: v.isActive, memberIds: v.memberIds };
+      // A member who can no longer work tickets is not listed above, so it cannot be unticked: drop it here or the API refuses every save with INVALID_MEMBER.
+      const memberIds = !agentsLoading && agents.length ? v.memberIds.filter((id) => agents.some((a) => a.id === id)) : v.memberIds;
+      const body = { name: v.name, email: v.email || null, isPublic: v.isPublic, isActive: v.isActive, memberIds };
       return department ? api(`/support/departments/${department.id}`, { method: 'PATCH', body }) : api('/support/departments', { method: 'POST', body });
     },
     onSuccess: () => onOpenChange(false),

@@ -120,6 +120,10 @@ export class InvoicesService {
       const data: Prisma.InvoiceUncheckedUpdateInput = {};
       if (dto.issueDate) data.issueDate = toDate(dto.issueDate);
       if (dto.dueDate) data.dueDate = toDate(dto.dueDate);
+      if (dto.issueDate || dto.dueDate) {
+        const cur = await tx.invoice.findUniqueOrThrow({ where: { id }, select: { issueDate: true, dueDate: true } });
+        if (((data.dueDate as Date | undefined) ?? cur.dueDate) < ((data.issueDate as Date | undefined) ?? cur.issueDate)) throw badRequest('INVALID_DUE_DATE', 'Due date cannot be before the issue date');
+      }
       if (dto.reference !== undefined) data.reference = dto.reference;
       if (dto.notes !== undefined) data.notes = dto.notes;
       if (dto.terms !== undefined) data.terms = dto.terms;
@@ -136,6 +140,7 @@ export class InvoicesService {
         const totals = computeTotals(prepared, { shipping: ship });
         Object.assign(data, { ...totals, shippingAmount: D(ship), balanceDue: totals.total });
         if (dto.lines) {
+          await this.releaseBilledTime(tx, id);
           await tx.invoiceLine.deleteMany({ where: { invoiceId: id } });
           await tx.invoiceLine.createMany({ data: this.lineRows(prepared).map((r) => ({ ...r, invoiceId: id })) as never });
         }
@@ -143,6 +148,13 @@ export class InvoicesService {
       await tx.invoice.update({ where: { id }, data });
       return null;
     }).then(() => this.get(ctx, id));
+  }
+
+  /** Time entries billed onto this invoice's lines go back to APPROVED (billable again) when the lines are replaced or the invoice is voided. */
+  private async releaseBilledTime(tx: Db, invoiceId: string) {
+    const lines = await tx.invoiceLine.findMany({ where: { invoiceId }, select: { id: true } });
+    if (!lines.length) return;
+    await tx.timeEntry.updateMany({ where: { invoiceLineId: { in: lines.map((l) => l.id) }, status: 'BILLED' }, data: { status: 'APPROVED', invoiceLineId: null } });
   }
 
   async get(ctx: AuthContext, id: string) {
@@ -323,6 +335,7 @@ export class InvoicesService {
     await db.$transaction(async (tx) => {
       const locked = await this.lock(tx, ctx.orgId, id);
       if (locked.status === 'VOID') throw conflict('INVOICE_VOID', 'Invoice is already void');
+      await this.releaseBilledTime(tx, id);
       if (locked.status === 'DRAFT') {
         await tx.invoice.update({ where: { id }, data: { status: 'VOID', voidedAt: new Date(), voidReason: reason } });
         return;

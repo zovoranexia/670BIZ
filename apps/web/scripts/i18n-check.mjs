@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../messages/', import.meta.url));
 const LOCALES = ['en', 'pt', 'tet', 'id'];
 const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flat(v, p + k + '.') : [[p + k, v]]));
-const holders = (s) => [...new Set([...String(s).matchAll(/{(w+)[,}]/g)].map((m) => m[1]))].sort().join(',');
+const holders = (s) => [...new Set([...String(s).matchAll(/\{(\w+)[,}]/g)].map((m) => m[1]))].sort().join(',');
 const load = (f) => JSON.parse(readFileSync(f, 'utf8'));
 
 const groups = [{ name: 'site', file: (l) => join(root, l + '.json') }];

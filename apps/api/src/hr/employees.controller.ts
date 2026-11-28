@@ -25,7 +25,8 @@ export class EmployeesController {
   @RequirePermission('attendance:read')
   async me(@Ctx() ctx: AuthContext) {
     const employee = await this.employees.mine(ctx);
-    const [balances, today] = await Promise.all([this.leave.balances(ctx, {}), this.attendance.state(ctx)]);
+    // Pin to the caller's own record: without `employeeId`, holders of leave:approve (HR) would get EVERY employee's balances here.
+    const [balances, today] = await Promise.all([this.leave.balances(ctx, { employeeId: (employee as unknown as { id: string }).id }), this.attendance.state(ctx)]);
     return { employee, leaveBalances: balances, attendance: today };
   }
 

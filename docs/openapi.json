@@ -842,11 +842,11 @@
                         },
                         "debit": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "credit": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "description": {
                           "type": "string",
@@ -1033,7 +1033,7 @@
                   "openingBalance": {
                     "default": "0",
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "openingBalanceDate": {
                     "type": "string",
@@ -1752,7 +1752,7 @@
                   },
                   "amount": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "accountId": {
                     "type": "string",
@@ -2341,11 +2341,11 @@
                   },
                   "amount": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "feeAmount": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "feeAccountId": {
                     "type": "string",
@@ -2583,11 +2583,11 @@
                   },
                   "purchaseCost": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "salvageValue": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "usefulLifeMonths": {
                     "type": "integer",
@@ -2818,11 +2818,11 @@
                   },
                   "purchaseCost": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "salvageValue": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "usefulLifeMonths": {
                     "type": "integer",
@@ -2914,7 +2914,7 @@
                   },
                   "proceeds": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "bankAccountId": {
                     "type": "string",
@@ -3022,8 +3022,7 @@
                   "website": {
                     "nullable": true,
                     "type": "string",
-                    "maxLength": 200,
-                    "format": "uri"
+                    "maxLength": 200
                   },
                   "addressLine1": {
                     "nullable": true,
@@ -5036,11 +5035,13 @@
                 "properties": {
                   "prefix": {
                     "type": "string",
-                    "maxLength": 20
+                    "maxLength": 20,
+                    "pattern": "^[^\\u0000-\\u001f\\u007f\"\\\\]*$"
                   },
                   "suffix": {
                     "type": "string",
-                    "maxLength": 20
+                    "maxLength": 20,
+                    "pattern": "^[^\\u0000-\\u001f\\u007f\"\\\\]*$"
                   },
                   "padding": {
                     "type": "integer",
@@ -12453,8 +12454,14 @@
                   "whiteLabel": {
                     "type": "boolean"
                   },
-                  "updatesUntil": {},
-                  "supportUntil": {},
+                  "updatesUntil": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "supportUntil": {
+                    "type": "string",
+                    "minLength": 1
+                  },
                   "notes": {
                     "nullable": true,
                     "type": "string",
@@ -13334,7 +13341,9 @@
                     "maxLength": 40
                   },
                   "lastHealthCheckAt": {
-                    "nullable": true
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1
                   },
                   "uptimePercent30d": {
                     "nullable": true,
@@ -13348,7 +13357,9 @@
                     ]
                   },
                   "sslExpiresAt": {
-                    "nullable": true
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1
                   },
                   "diskUsagePercent": {
                     "nullable": true,
@@ -13479,7 +13490,9 @@
                     "maxLength": 40
                   },
                   "lastHealthCheckAt": {
-                    "nullable": true
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1
                   },
                   "uptimePercent30d": {
                     "nullable": true,
@@ -13493,7 +13506,9 @@
                     ]
                   },
                   "sslExpiresAt": {
-                    "nullable": true
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1
                   },
                   "diskUsagePercent": {
                     "nullable": true,
@@ -13588,7 +13603,10 @@
                       "FAILED"
                     ]
                   },
-                  "takenAt": {},
+                  "takenAt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
                   "sizeBytes": {
                     "type": "integer",
                     "minimum": 0,
@@ -13599,7 +13617,10 @@
                     "minLength": 1,
                     "maxLength": 300
                   },
-                  "retentionUntil": {},
+                  "retentionUntil": {
+                    "type": "string",
+                    "minLength": 1
+                  },
                   "error": {
                     "type": "string",
                     "maxLength": 500
@@ -14649,7 +14670,7 @@
                   },
                   "baseSalary": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "payFrequency": {
                     "type": "string",
@@ -14941,7 +14962,7 @@
                   },
                   "baseSalary": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "payFrequency": {
                     "type": "string",
@@ -16723,7 +16744,7 @@
                         },
                         "amount": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                         },
                         "accountId": {
                           "nullable": true,
@@ -16874,7 +16895,7 @@
                         },
                         "amount": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                         },
                         "accountId": {
                           "nullable": true,
@@ -17305,7 +17326,7 @@
                   "value": {
                     "default": "0",
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "isTaxable": {
                     "default": true,
@@ -17402,7 +17423,7 @@
                   },
                   "value": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "isTaxable": {
                     "type": "boolean"
@@ -17588,7 +17609,7 @@
                   "valueOverride": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "effectiveFrom": {
                     "type": "string",
@@ -18830,12 +18851,12 @@
                   "salaryMin": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "salaryMax": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "currencyCode": {
                     "nullable": true,
@@ -18976,12 +18997,12 @@
                   "salaryMin": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "salaryMax": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "currencyCode": {
                     "nullable": true,
@@ -19466,7 +19487,7 @@
                   },
                   "baseSalary": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,12}(\\.\\d{1,4})?$"
                   },
                   "userId": {
                     "nullable": true,
@@ -19870,12 +19891,12 @@
                   "salePrice": {
                     "default": "0",
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "costPrice": {
                     "default": "0",
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "taxRateId": {
                     "nullable": true,
@@ -19889,12 +19910,12 @@
                   "reorderLevel": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "reorderQuantity": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "incomeAccountId": {
                     "nullable": true,
@@ -20275,11 +20296,11 @@
                   },
                   "salePrice": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "costPrice": {
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "taxRateId": {
                     "nullable": true,
@@ -20293,12 +20314,12 @@
                   "reorderLevel": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "reorderQuantity": {
                     "nullable": true,
                     "type": "string",
-                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                   },
                   "incomeAccountId": {
                     "nullable": true,
@@ -21200,11 +21221,11 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "unitCost": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         }
                       },
                       "required": [
@@ -21286,11 +21307,11 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "unitCost": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         }
                       },
                       "required": [
@@ -21371,7 +21392,7 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         }
                       },
                       "required": [
@@ -24863,11 +24884,11 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "unitCost": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "taxRateId": {
                           "nullable": true,
@@ -25029,11 +25050,11 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "unitCost": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "taxRateId": {
                           "nullable": true,
@@ -25233,7 +25254,7 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         }
                       },
                       "required": [
@@ -25585,11 +25606,11 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "unitCost": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "taxRateId": {
                           "nullable": true,
@@ -25789,11 +25810,11 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "unitCost": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         },
                         "taxRateId": {
                           "nullable": true,
@@ -26111,7 +26132,7 @@
                         },
                         "amount": {
                           "type": "string",
-                          "pattern": "^\\d+(\\.\\d{1,4})?$"
+                          "pattern": "^\\d{1,15}(\\.\\d{1,4})?$"
                         }
                       },
                       "required": [

@@ -44,7 +44,8 @@ export function useSession() {
   // Keep the access token fresh: refresh a minute before the 15-minute token expires.
   useEffect(() => {
     if (!query.data) return;
-    const id = setInterval(() => void refreshSession(), 13 * 60_000);
+    // A failed background refresh is retried by the next 401 or the next tick; it must not surface as an unhandled rejection.
+    const id = setInterval(() => void refreshSession().catch(() => undefined), 13 * 60_000);
     return () => clearInterval(id);
   }, [query.data]);
   return query;
@@ -54,12 +55,24 @@ export function useAuthActions() {
   const qc = useQueryClient();
   const accept = (res: AuthResponse) => {
     setAccessToken(res.accessToken);
+    // A session that expired in place leaves the previous user's cached data behind; never show it to the next sign-in.
+    qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'session' });
     qc.setQueryData(SESSION_KEY, res.user);
     return res.user;
   };
   return {
     login: async (email: string, password: string) => accept(await api<AuthResponse>('/auth/login', { method: 'POST', auth: false, body: { email, password } })),
     register: async (input: { name: string; company?: string; email: string; password: string; locale: string }) => accept(await api<AuthResponse>('/auth/register', { method: 'POST', auth: false, body: input })),
+    /**
+     * Accept a team invitation. A new account is signed in straight away; an existing account is not (the API
+     * never signs someone in from a link) and must sign in with its own credentials.
+     */
+    acceptInvite: async (input: { token: string; name: string; password: string }) => {
+      const res = await api<AuthResponse | { accepted: true; requiresLogin: boolean }>('/auth/accept-invite', { method: 'POST', auth: false, body: input });
+      if ('accepted' in res) return { signedIn: false as const };
+      accept(res);
+      return { signedIn: true as const };
+    },
     /** Make another organization active: new access token + permissions, then drop all cached org data. */
     switchOrganization: async (organizationId: string) => {
       const res = await api<AuthResponse>('/auth/switch-organization', { method: 'POST', body: { organizationId } });

@@ -183,7 +183,7 @@ export class ContactsService {
     await this.checkRefs(ctx, b, id);
 
     const data: Record<string, unknown> = this.data(b);
-    if (b.customFields !== undefined) data.customFields = (await this.customFields.validate(ctx.orgId, 'CONTACT', b.customFields)) as Prisma.InputJsonValue;
+    if (b.customFields !== undefined) data.customFields = (await this.customFields.validate(ctx.orgId, 'CONTACT', b.customFields, current.customFields)) as Prisma.InputJsonValue;
     return db.contact.update({ where: { id }, data: data as never, include: { customerGroup: { select: { id: true, name: true } } } });
   }
 

@@ -37,17 +37,36 @@ export const loginSchema = (m: Msg) =>
   });
 export type LoginValues = z.infer<ReturnType<typeof loginSchema>>;
 
+/** Same rule as the API (`passwordSchema`): 10 to 128 characters with a letter and a digit. Mirrored so the user sees the reason next to the field. */
+const newPassword = (m: Msg) =>
+  z
+    .string()
+    .min(10, m('passwordMin'))
+    .max(128, m('passwordMax'))
+    .refine((p) => /[A-Za-z]/.test(p) && /\d/.test(p), m('passwordComplexity'));
+
 export const registerSchema = (m: Msg) =>
   z
     .object({
       name: z.string().trim().min(2, m('nameRequired')),
       company: z.string().trim().max(120).optional(),
       email: z.string().trim().email(m('email')),
-      password: z.string().min(10, m('passwordMin')),
+      password: newPassword(m),
       confirm: z.string(),
     })
     .refine((v) => v.password === v.confirm, { path: ['confirm'], message: m('mismatch') });
 export type RegisterValues = z.infer<ReturnType<typeof registerSchema>>;
+
+export const forgotSchema = (m: Msg) => z.object({ email: z.string().trim().email(m('email')) });
+export type ForgotValues = z.infer<ReturnType<typeof forgotSchema>>;
+
+export const resetSchema = (m: Msg) =>
+  z.object({ password: newPassword(m), confirm: z.string() }).refine((v) => v.password === v.confirm, { path: ['confirm'], message: m('mismatch') });
+export type ResetValues = z.infer<ReturnType<typeof resetSchema>>;
+
+export const inviteSchema = (m: Msg) =>
+  z.object({ name: z.string().trim().min(2, m('nameRequired')), password: newPassword(m), confirm: z.string() }).refine((v) => v.password === v.confirm, { path: ['confirm'], message: m('mismatch') });
+export type InviteValues = z.infer<ReturnType<typeof inviteSchema>>;
 
 /** Host only (no scheme, path or port), at least one dot, e.g. erp.company.com */
 export const DOMAIN_RE = /^(?=.{4,253}$)(?!-)([a-z0-9-]{1,63}(?<!-)\.)+[a-z]{2,63}$/i;

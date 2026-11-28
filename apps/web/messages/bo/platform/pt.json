@@ -640,7 +640,8 @@
       "backupRecorded": "Cópia de segurança registada"
     },
     "errors": {
-      "INSTANCE_EXISTS": "Esta subscrição já tem um servidor."
+      "INSTANCE_EXISTS": "Esta subscrição já tem um servidor.",
+      "SUBSCRIPTION_CANCELLED": "Uma subscrição cancelada não pode ser reativada. Crie uma nova encomenda."
     }
   },
   "pricing": {

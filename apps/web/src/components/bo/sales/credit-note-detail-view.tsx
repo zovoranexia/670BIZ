@@ -221,9 +221,11 @@ function ApplySheet({ open, onOpenChange, cn }: { open: boolean; onOpenChange: (
       setErr('');
     }
   }, [open]);
+  const chosenId = chosen?.id;
+  const chosenBalance = chosen?.balanceDue;
   useEffect(() => {
-    if (chosen) setAmount(minStr(cn.balance, chosen.balanceDue).replace(/0+$/, '').replace(/\.$/, ''));
-  }, [chosen, cn.balance]);
+    if (chosenId && chosenBalance) setAmount(minStr(cn.balance, chosenBalance).replace(/0+$/, '').replace(/\.$/, ''));
+  }, [chosenId, chosenBalance, cn.balance]);
 
   const apply = useApiMutation<void>({
     resource: SALES_RESOURCES,

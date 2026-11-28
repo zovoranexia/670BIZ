@@ -190,9 +190,10 @@ export function PosTill({ register, session, currency, onSessionChanged }: { reg
     },
   });
   const parkCart = useCallback(() => {
-    if (cart.lines.length === 0) return;
+    // A second F9 / click before the first park finished would park the same cart twice (and it could then be sold twice).
+    if (cart.lines.length === 0 || park.isPending || sale.isPending) return;
     park.mutate(cart.customer?.name ?? `${t('hold.cart')} ${new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}`);
-  }, [cart, locale, park, t]);
+  }, [cart, locale, park, sale.isPending, t]);
   const resume = useApiMutation<string, { cart: Cart | null }>({
     resource: ['pos-holds'],
     mutationFn: (id) => api<{ cart: Cart | null }>(`/pos/holds/${id}/resume`, { method: 'POST' }),
@@ -220,15 +221,17 @@ export function PosTill({ register, session, currency, onSessionChanged }: { reg
         searchRef.current?.select();
       } else if (e.key === 'F4') {
         e.preventDefault();
-        openPay();
+        // While the pay dialog is open (or a sale is being sent) F4 must not reset the sale in flight.
+        if (!payOpen && !sale.isPending) openPay();
       } else if (e.key === 'F9') {
         e.preventDefault();
-        parkCart();
+        // Never park the cart from behind an open dialog: the cart would vanish from under the pay screen.
+        if (!payOpen && !holdsOpen && !returnsOpen && !closeOpen && !movementOpen) parkCart();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [openPay, parkCart]);
+  }, [openPay, parkCart, payOpen, holdsOpen, returnsOpen, closeOpen, movementOpen, sale.isPending]);
 
   const meta = catalog.data?.meta;
 

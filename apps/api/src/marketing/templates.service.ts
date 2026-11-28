@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import type { AuthContext } from '../common/auth-context.js';
-import { badRequest, conflict, notFound, unprocessable } from '../common/errors.js';
+import { badRequest, conflict, forbidden, notFound, unprocessable } from '../common/errors.js';
+import { can } from '../crm/contacts.service.js';
 import { paged, skipTake, type PageQuery } from '../common/pagination.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { MessageDeliveryService } from './delivery.service.js';
@@ -80,8 +81,10 @@ export class TemplatesService {
     const org = await this.prisma.organization.findUnique({ where: { id: ctx.orgId }, select: { name: true } });
     let vars: Vars = sampleVars(org?.name ?? undefined);
     if (b.contactId) {
+      // A real contact's data is shown: the caller needs contact:read, and supplier-only rows follow the contact list's rule.
+      if (!can(ctx, 'contact:read')) throw forbidden('MISSING_PERMISSION', 'Missing permission: contact:read');
       const c = await this.prisma.tenant(ctx.orgId).contact.findFirst({ where: { id: b.contactId, deletedAt: null }, include: { company: { select: { name: true } } } });
-      if (!c) throw notFound('Contact');
+      if (!c || (c.isSupplier && !c.isCustomer && !can(ctx, 'supplier:read'))) throw notFound('Contact');
       vars = { ...vars, contact: contactVars(c) };
     }
     return {
@@ -104,7 +107,7 @@ export class TemplatesService {
     const res = await this.delivery.enqueueEmail({
       organizationId: ctx.orgId,
       to: user.email,
-      subject: `[Test] ${renderText(b.subject, vars)}`,
+      subject: `[Test] ${renderText(b.subject, vars).replace(/[\r\n]+/g, ' ').trim()}`,
       text: `${renderText(b.body, vars)}\n\n--\nThis is a test message. Variables were filled with sample data.`,
       html: `${renderHtml(b.body, vars)}<br><br>--<br>This is a test message. Variables were filled with sample data.`,
       templateKey: 'template-test',

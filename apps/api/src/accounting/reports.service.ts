@@ -9,6 +9,7 @@ interface BalanceRow {
   code: string;
   name: string;
   type: 'ASSET' | 'LIABILITY' | 'EQUITY' | 'REVENUE' | 'EXPENSE';
+  subtype: string | null;
   debit: Dec;
   credit: Dec;
 }
@@ -27,8 +28,8 @@ export class ReportsService {
 
   /** Per-account debit/credit totals for entries dated within [from, to] (from = null: since the beginning). */
   private async balances(orgId: string, from: string | null, to: string): Promise<BalanceRow[]> {
-    const rows = await this.prisma.$queryRaw<{ id: string; code: string; name: string; type: BalanceRow['type']; debit: Prisma.Decimal; credit: Prisma.Decimal }[]>(Prisma.sql`
-      SELECT a."id", a."code", a."name", a."type"::text AS "type", COALESCE(t.debit, 0) AS debit, COALESCE(t.credit, 0) AS credit
+    const rows = await this.prisma.$queryRaw<{ id: string; code: string; name: string; type: BalanceRow['type']; subtype: string | null; debit: Prisma.Decimal; credit: Prisma.Decimal }[]>(Prisma.sql`
+      SELECT a."id", a."code", a."name", a."type"::text AS "type", a."subtype"::text AS "subtype", COALESCE(t.debit, 0) AS debit, COALESCE(t.credit, 0) AS credit
       FROM "Account" a
       LEFT JOIN (
         SELECT l."accountId", SUM(l."debit") AS debit, SUM(l."credit") AS credit
@@ -66,7 +67,14 @@ export class ReportsService {
     };
     const revenue = section('REVENUE');
     const expenses = section('EXPENSE');
-    const cogs = expenses.lines.filter((l) => l.code.startsWith('5')).reduce<Dec>((s, l) => s.plus(l.amount), ZERO);
+    // Cost of goods sold = accounts of subtype COST_OF_GOODS_SOLD; accounts without a subtype fall back to the 5xxx code range.
+    const bySubtype = new Map(rows.map((r) => [r.id, r.subtype]));
+    const cogs = expenses.lines
+      .filter((l) => {
+        const st = bySubtype.get(l.accountId);
+        return st ? st === 'COST_OF_GOODS_SOLD' : l.code.startsWith('5');
+      })
+      .reduce<Dec>((s, l) => s.plus(l.amount), ZERO);
     const net = revenue.total.minus(expenses.total);
     return {
       from, to,
@@ -159,11 +167,13 @@ export class ReportsService {
   }
 
   /** Customer (AR) or supplier (AP) statement: every ledger line tagged with the contact, with running balance. */
-  async contactStatement(orgId: string, contactId: string, from: string, to: string) {
+  async contactStatement(orgId: string, contactId: string, from: string, to: string, opts: { portal?: boolean } = {}) {
     const contact = await this.prisma.contact.findFirst({ where: { id: contactId, organizationId: orgId }, select: { id: true, name: true, isCustomer: true, isSupplier: true } });
     if (!contact) throw badRequest('CONTACT_NOT_FOUND', 'Contact not found');
     const arAp = await this.prisma.account.findMany({ where: { organizationId: orgId, systemKey: { in: ['ACCOUNTS_RECEIVABLE', 'ACCOUNTS_PAYABLE'] } }, select: { id: true, systemKey: true } });
-    const ids = arAp.map((a) => a.id);
+    // Customer-facing callers (portal) only ever see the receivable side and never the staff-written memos.
+    const ids = arAp.filter((a) => !opts.portal || a.systemKey === 'ACCOUNTS_RECEIVABLE').map((a) => a.id);
+    if (!ids.length) return { contact, from, to, openingBalance: fmt(ZERO), lines: [], closingBalance: fmt(ZERO) };
     const sign = (id: string) => (arAp.find((a) => a.id === id)?.systemKey === 'ACCOUNTS_PAYABLE' ? -1 : 1);
     const [open] = await this.prisma.$queryRaw<{ net: Prisma.Decimal }[]>(Prisma.sql`
       SELECT COALESCE(SUM(l."debit" - l."credit"), 0) AS net FROM "JournalLine" l JOIN "JournalEntry" e ON e."id" = l."entryId"
@@ -175,13 +185,19 @@ export class ReportsService {
         AND e."entryDate" BETWEEN ${from}::date AND ${to}::date
       ORDER BY e."entryDate", e."entryNumber", l."lineNumber"`);
     // Positive balance = the contact owes us (AR) / we owe them (AP shown positive in its own direction).
-    const first = lines[0];
-    const dir = first ? sign(first.accountId) : 1;
+    // The direction comes from the contact's very first AR/AP line (not from the first line in the range), so the opening
+    // and closing balances keep the same sign when the chosen range has no movements.
+    const used = await this.prisma.$queryRaw<{ accountId: string }[]>(Prisma.sql`
+      SELECT DISTINCT l."accountId" FROM "JournalLine" l
+      WHERE l."organizationId" = ${orgId} AND l."contactId" = ${contactId} AND l."accountId" IN (${Prisma.join(ids)})`);
+    // A pure supplier (payable lines only) is shown in the payable direction. Everything else, including a contact that is
+    // both customer and supplier, is shown as "what they owe us": payable lines then net off against the receivable.
+    const dir = used.length > 0 && used.every((u) => sign(u.accountId) === -1) ? -1 : 1;
     let running = D(open?.net ?? 0).times(dir);
     const opening = running;
     const rows = lines.map((l) => {
       running = running.plus(D(l.debit).minus(l.credit).times(dir));
-      return { entryNumber: l.entryNumber, date: l.entryDate.toISOString().slice(0, 10), memo: l.memo, source: l.sourceType, debit: fmt(D(l.debit)), credit: fmt(D(l.credit)), balance: fmt(running) };
+      return { entryNumber: l.entryNumber, date: l.entryDate.toISOString().slice(0, 10), memo: opts.portal ? null : l.memo, source: l.sourceType, debit: fmt(D(l.debit)), credit: fmt(D(l.credit)), balance: fmt(running) };
     });
     return { contact, from, to, openingBalance: fmt(opening), lines: rows, closingBalance: fmt(running) };
   }
@@ -191,9 +207,9 @@ export class ReportsService {
 export function toCsv(header: string[], rows: (string | number | null | undefined)[][]): string {
   const esc = (v: string | number | null | undefined) => {
     const s = v === null || v === undefined ? '' : String(v);
-    // Neutralise spreadsheet formula injection (=, +, -, @ at cell start) on text cells.
+    // Neutralise spreadsheet formula injection (=, +, -, @, tab, CR or LF at cell start) on text cells.
     const isNumeric = /^-?\d+(\.\d+)?$/.test(s);
-    const safe = typeof v === 'string' && !isNumeric && /^[=+\-@]/.test(s) ? `'${s}` : s;
+    const safe = typeof v === 'string' && !isNumeric && /^[=+\-@\t\r\n]/.test(s) ? `'${s}` : s;
     return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
   };
   return [header, ...rows].map((r) => r.map(esc).join(',')).join('\r\n') + '\r\n';

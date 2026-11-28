@@ -29,6 +29,8 @@ interface CalEvent {
   allDay: boolean;
   location: string | null;
   attendeeUserIds: string[];
+  startsAt: string;
+  endsAt: string;
   startDate: string;
   endDate: string;
   startTime: string | null;
@@ -69,6 +71,16 @@ const TYPE_STYLE: Record<EventType, string> = {
 };
 const EV_FORM = 'event-form';
 
+/**
+ * The API reports a timed event's `endDate` as the day of its last instant, so an event that ends exactly at local
+ * midnight (e.g. 22:00-00:00) reports the START day with endTime 00:00. The form needs the real end day, otherwise the
+ * event would end before it starts and could not be saved without changing the times.
+ */
+function formEndDate(e: CalEvent): string {
+  const zeroLength = Date.parse(e.startsAt) === Date.parse(e.endsAt);
+  return !e.allDay && e.endTime === '00:00' && !zeroLength ? addDays(e.endDate, 1) : e.endDate;
+}
+
 // ------------------------------------------------------------------------------------------------ event form
 function EventSheet({ open, onClose, event, date, tz, people }: { open: boolean; onClose: () => void; event: CalEvent | null; date: string; tz: string; people: { id: string; name: string }[] }) {
   const t = useTranslations('bo.work');
@@ -107,7 +119,7 @@ function EventSheet({ open, onClose, event, date, tz, people }: { open: boolean;
     allDay: event?.allDay ?? false,
     startDate: event?.startDate ?? date,
     startTime: event?.startTime ?? '09:00',
-    endDate: event?.endDate ?? date,
+    endDate: event ? formEndDate(event) : date,
     endTime: event?.endTime ?? '10:00',
     location: event?.location ?? '',
     description: event?.description ?? '',
@@ -275,7 +287,7 @@ export function CalendarView() {
     if (fn) {
       e.preventDefault();
       let next = fn();
-      if (!isDateString(next)) next = addDays(monthStartOf(next.slice(0, 7) + '-01'), 27); // clamp e.g. 31 Jan + 1 month
+      if (!isDateString(next)) next = addDays(addMonths(monthStartOf(next), 1), -1); // clamp e.g. 31 Jan + 1 month -> 28/29 Feb
       go(next);
     } else if ((e.key === 'n' || e.key === 'N') && canCreate && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();

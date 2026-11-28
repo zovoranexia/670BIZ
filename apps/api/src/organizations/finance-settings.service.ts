@@ -167,6 +167,12 @@ export class FinanceSettingsService {
     }
     const data: Record<string, unknown> = {};
     for (const k of ['prefix', 'suffix', 'padding', 'resetPeriod'] as const) if (b[k] !== undefined) data[k] = b[k];
+    if (b.resetPeriod !== undefined) {
+      // A different reset period invalidates the stored period marker: clear it so the sequence adopts the current
+      // period and keeps counting (a stale "2026" marker under MONTHLY would restart the numbers at 1).
+      const current = await db.numberSequence.findFirst({ where: { key }, select: { resetPeriod: true } });
+      if (current?.resetPeriod !== b.resetPeriod) data.lastResetKey = null;
+    }
     if (Object.keys(data).length) await db.numberSequence.updateMany({ where: { key }, data: data as never });
     return (await this.listNumbering(ctx)).find((s) => s.key === key)!;
   }

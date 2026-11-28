@@ -218,6 +218,41 @@ describe('markdown renderer is inert for hostile input', () => {
     md.parseMarkdown('- '.repeat(20_000) + '\n' + '  - x\n'.repeat(5_000));
     assert.ok(Date.now() - started < 5_000, 'parsing hostile documents stays bounded');
   });
+
+  it('a heading-like line followed by a long run of blanks parses in linear time (no regex backtracking)', () => {
+    const started = Date.now();
+    md.parseMarkdown('a\n# a' + ' '.repeat(50_000) + 'x'); // quadratic with a lazy heading regex: ~7 s for this input
+    md.parseMarkdown('a\n#\ta' + '\t'.repeat(50_000) + 'x');
+    assert.ok(Date.now() - started < 1_500, `took ${Date.now() - started} ms`);
+    assert.equal(md.markdownToHtml('## Title ##  \n\n# C# '), '<h2>Title</h2>\n<h1>C#</h1>', 'closing hashes and trailing blanks are still stripped');
+  });
+
+  it('editor toolbar: list, heading and quote formats keep the text before the caret and the selection', async () => {
+    const { applyFormat } = (await import(pathToFileURL(resolve(process.cwd(), '../web/src/components/bo/support/markdown-format.ts')).href)) as {
+      applyFormat(text: string, start: number, end: number, kind: string): { text: string; start: number; end: number };
+    };
+    // caret at the end of a line of text: the line is prefixed, never replaced by the placeholder
+    assert.equal(applyFormat('Intro\nSome text', 15, 15, 'ul').text, 'Intro\n- Some text');
+    // a selection in the middle of a line keeps the words in front of it
+    assert.equal(applyFormat('hello world', 6, 11, 'heading').text, '## hello world');
+    // caret in the middle of a line, with text after it
+    assert.equal(applyFormat('abc def\nnext', 3, 3, 'quote').text, '> abc def\nnext');
+    // several selected lines are numbered
+    assert.equal(applyFormat('a\nb\nc', 0, 3, 'ol').text, '1. a\n2. b\nc');
+    // an empty line gets the placeholder
+    assert.equal(applyFormat('', 0, 0, 'ul').text, '- Item');
+    assert.equal(applyFormat('x\n\ny', 2, 2, 'heading').text, 'x\n## Heading\ny');
+    // wrap formats still wrap the selection
+    assert.equal(applyFormat('make bold', 5, 9, 'bold').text, 'make **bold**');
+  });
+
+  it('refuses "/\\host" and "\\/host": browsers read a slash-backslash prefix as a protocol-relative URL', () => {
+    for (const url of ['/\\evil.example/x', '\\/evil.example/x', '/\\/evil.example']) {
+      assert.equal(md.safeUrl(url, 'link'), null, JSON.stringify(url));
+      assert.equal(md.safeUrl(url, 'image'), null, JSON.stringify(url));
+    }
+    assert.equal(md.safeUrl('/app/support/kb', 'link'), '/app/support/kb');
+  });
 });
 
 // ================================================================== API
@@ -589,6 +624,23 @@ describe('support API', () => {
       await t.http.post('/api/support/tickets').set(A.agent.session.auth).send({ subject: 'Inactive dept', contactId: A.client.contactId, departmentId: empty.id }).expect(404);
     });
 
+    it('{{date.today}} is the calendar date in the organization time zone, not in UTC', async () => {
+      const today = (tz: string) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      const original = (await t.prisma.organization.findUniqueOrThrow({ where: { id: A.orgId }, select: { timezone: true } })).timezone;
+      try {
+        // UTC+14 and UTC-11 can never both share the UTC date: one of them exposes a UTC-based implementation.
+        for (const tz of ['Pacific/Kiritimati', 'Pacific/Pago_Pago']) {
+          await t.prisma.organization.update({ where: { id: A.orgId }, data: { timezone: tz } });
+          const before = today(tz);
+          const res = (await t.http.post('/api/support/canned-replies/render').set(A.agent.session.auth).send({ body: 'Today is {{date.today}}' }).expect(200)).body;
+          const after = today(tz);
+          assert.ok(res.body === `Today is ${before}` || res.body === `Today is ${after}`, `${tz}: ${res.body} (expected ${before})`);
+        }
+      } finally {
+        await t.prisma.organization.update({ where: { id: A.orgId }, data: { timezone: original } });
+      }
+    });
+
     it('canned replies: unique shortcut, private replies stay private, variables are filled from the ticket and unknown ones kept', async () => {
       const make = (b: object, as = A.owner) => t.http.post('/api/support/canned-replies').set(as.session.auth).send(b);
       const shortcut = `refund${uid()}`;
@@ -704,6 +756,28 @@ describe('support API', () => {
         await t.http.patch(`/api/support/kb/articles/${draft.id}`).set(A.agent.session.auth).send({ body: 'edited' }).expect(200);
       } finally {
         await t.prisma.membership.update({ where: { id: staffMembership.id }, data: { permissionOverrides: {} } });
+        t.app.get(AccessService).invalidate(A.orgId);
+      }
+    });
+
+    it('a role without the publish permission cannot expose a published internal article by making it public', async () => {
+      const live = (await art(A, { title: `Internal how-to ${RUN}`, body: 'staff only', status: 'PUBLISHED', visibility: 'INTERNAL' }).expect(201)).body;
+      const draftPublic = (await art(A, { title: `Draft public ${RUN}`, body: 'x', visibility: 'INTERNAL' }).expect(201)).body;
+      const membership = await t.prisma.membership.findFirstOrThrow({ where: { userId: A.agent.userId, organizationId: A.orgId } });
+      await t.prisma.membership.update({ where: { id: membership.id }, data: { permissionOverrides: { deny: ['kb_article:publish'] } } });
+      const { AccessService } = await import('../src/common/access.service.js');
+      t.app.get(AccessService).invalidate(A.orgId);
+      try {
+        const res = await t.http.patch(`/api/support/kb/articles/${live.id}`).set(A.agent.session.auth).send({ visibility: 'PUBLIC' });
+        assert.equal(res.status, 403, 'visibility PUBLIC on a published article is a publication');
+        assert.equal(res.body.code, 'MISSING_PERMISSION');
+        assert.equal((await t.prisma.kbArticle.findUniqueOrThrow({ where: { id: live.id } })).visibility, 'INTERNAL');
+        await t.http.get(`/api/public/kb/${A.slug}/${live.slug}`).expect(404);
+        // drafts and plain edits stay possible
+        await t.http.patch(`/api/support/kb/articles/${draftPublic.id}`).set(A.agent.session.auth).send({ visibility: 'PUBLIC' }).expect(200);
+        await t.http.patch(`/api/support/kb/articles/${live.id}`).set(A.agent.session.auth).send({ body: 'still internal' }).expect(200);
+      } finally {
+        await t.prisma.membership.update({ where: { id: membership.id }, data: { permissionOverrides: {} } });
         t.app.get(AccessService).invalidate(A.orgId);
       }
     });

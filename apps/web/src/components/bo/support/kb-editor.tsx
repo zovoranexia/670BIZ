@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Field, Input, Label, Select, Textarea } from '@/components/ui/form';
 import { api } from '@/lib/http';
 import { cn } from '@/lib/utils';
+import { applyFormat, type Format } from './markdown-format';
 import { MarkdownView } from './markdown-view';
 import { fieldErrors } from './support-shared';
 import { categoryOptions, KB_LOCALES, KB_STATUSES, KB_VISIBILITIES, slugifyClient, useKbCategories, type KbArticle } from './kb-shared';
@@ -20,46 +21,6 @@ export interface EditorSeed {
   /** Creating a translation of this article. */
   translationOf?: KbArticle | null;
   locale?: string;
-}
-
-type Format = 'bold' | 'italic' | 'heading' | 'ul' | 'ol' | 'quote' | 'code' | 'link';
-
-/** Wraps the selection (or inserts a template) for a markdown format; returns the new text and selection. */
-export function applyFormat(text: string, start: number, end: number, kind: Format): { text: string; start: number; end: number } {
-  const sel = text.slice(start, end);
-  const wrap = (mark: string, placeholder: string) => {
-    const inner = sel || placeholder;
-    return { text: text.slice(0, start) + mark + inner + mark + text.slice(end), start: start + mark.length, end: start + mark.length + inner.length };
-  };
-  const linePrefix = (prefix: (i: number) => string, placeholder: string) => {
-    const lineStart = text.lastIndexOf('\n', start - 1) + 1;
-    const block = (sel || placeholder).split('\n').map((l, i) => prefix(i) + l).join('\n');
-    const next = text.slice(0, lineStart) + block + text.slice(end);
-    return { text: next, start: lineStart, end: lineStart + block.length };
-  };
-  switch (kind) {
-    case 'bold':
-      return wrap('**', 'bold');
-    case 'italic':
-      return wrap('*', 'italic');
-    case 'code':
-      return wrap('`', 'code');
-    case 'heading':
-      return linePrefix(() => '## ', 'Heading');
-    case 'ul':
-      return linePrefix(() => '- ', 'Item');
-    case 'ol':
-      return linePrefix((i) => `${i + 1}. `, 'Item');
-    case 'quote':
-      return linePrefix(() => '> ', 'Quote');
-    case 'link': {
-      const label = sel || 'link text';
-      const url = 'https://';
-      const out = text.slice(0, start) + `[${label}](${url})` + text.slice(end);
-      const urlStart = start + label.length + 3;
-      return { text: out, start: urlStart, end: urlStart + url.length };
-    }
-  }
 }
 
 const FORM_ID = 'kb-article-form';
