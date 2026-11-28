@@ -360,11 +360,28 @@ export class InvoicingController {
 
 const tokenParam = z.object({ token: z.string().min(20).max(100) });
 
-/** Public quote acceptance by unguessable token (no login). */
+/** Public quote page (view, accept, decline) by unguessable token (no login). Backs /quote/[token]. */
 @ApiTags('Public quotes')
 @Controller('public/quotes')
 export class PublicQuotesController {
   constructor(private readonly quotes: QuotesService) {}
+
+  @Public()
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  @Get(':token')
+  @Validate({ params: tokenParam })
+  view(@Param('token') token: string) {
+    return this.quotes.viewByToken(token);
+  }
+
+  @Public()
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  @Post(':token/decline')
+  @HttpCode(200)
+  @Validate({ params: tokenParam })
+  decline(@Param('token') token: string) {
+    return this.quotes.declineByToken(token);
+  }
 
   @Public()
   @Throttle({ default: { limit: 20, ttl: 60_000 } })

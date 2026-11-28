@@ -220,6 +220,9 @@
     "layerPipeline": "Pipeline lead"
   },
   "pricing": {
+    "loading": "Karga folin sira…",
+    "unavailable": "La konsege karga folin sira agora. Favór koko fali.",
+    "retry": "Koko fali",
     "eyebrow": "Folin",
     "title": "Dalan rua atu sai nain 670Biz",
     "subtitle": "Hili modelu neʼebé loos ho oinsá ita boot nia kompañia sosa software. Folin ezemplu hatudu iha dolar amerikanu.",
@@ -562,6 +565,7 @@
     "secondary": "Koalia ho ami"
   },
   "footer": {
+    "legalNav": "Legál",
     "description": "Suite negósiu kompletu ba kompañia neʼebé kresce iha Timor-Leste no liu tan.",
     "product": "Produtu",
     "company": "Kompañia",
@@ -802,5 +806,46 @@
     "afterTransfer": "Pagamentu konfirma bainhira ema ne'ebé haruka simu. Uza referénsia iha okos.",
     "redirecting": "Loke pagamentu seguru",
     "secure": "Pagamentu prosesa ho seguru. Ami la hare ita nia dadus kartaun."
+  },
+  "quote": {
+    "notFound": "Liga proposta ida-ne'e la válidu.",
+    "error": "Iha buat ruma ne'ebé sala. Koko fali.",
+    "sending": "Haruka ita-boot nia resposta",
+    "quoteLabel": "Proposta",
+    "preparedFor": "Prepara ba",
+    "issued": "Data soru",
+    "validUntil": "Válidu to'o",
+    "description": "Deskrisaun",
+    "qty": "Kuant.",
+    "unitPrice": "Folin ba unidade",
+    "amount": "Montante",
+    "subtotal": "Subtotal",
+    "discount": "Desconto",
+    "tax": "Impostu",
+    "total": "Total",
+    "notes": "Nota",
+    "terms": "Kondisaun",
+    "accept": "Simu proposta",
+    "decline": "Rejeita",
+    "confirmAcceptBody": "Bainhira simu, ita-boot konkorda ho proposta ne'e no ninia kondisaun. {org} sei hetan notifikasaun.",
+    "confirm": "Sin, simu",
+    "cancel": "Kansela",
+    "confirmDeclineBody": "Rejeita proposta ne'e? {org} sei hatene katak ita-boot rejeita.",
+    "confirmDecline": "Sin, rejeita",
+    "acceptedThanks": "Proposta simu ona. Obrigadu! {org} sei kontaktu ita-boot.",
+    "declinedNote": "Ita-boot rejeita ona proposta ne'e.",
+    "expiredNote": "Proposta ne'e ona hotu tempu. Kontaktu {org} atu hetan foun.",
+    "statusValues": {
+      "VIEWED": "Hein ita-boot nia resposta",
+      "ACCEPTED": "Simu ona",
+      "DECLINED": "Rejeita ona",
+      "EXPIRED": "Hotu tempu",
+      "CONVERTED": "Simu ona"
+    }
+  },
+  "legal": {
+    "updated": "Atualiza ikus: {date}",
+    "draftNotice": "Dokumentu ne'e mak modelu ida ne'ebé seidauk revee husi konsellu jurídiku. Kompleta detalle sira ne'ebé marka no revee molok uza.",
+    "checkoutNote": "Molok halo pedidu, lee <terms>termu lisensa</terms> no <privacy>polítika privasidade</privacy>."
   }
 }

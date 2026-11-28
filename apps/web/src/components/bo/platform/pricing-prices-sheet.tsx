@@ -12,8 +12,9 @@ import { Switch } from '@/components/ui/switch';
 import { api } from '@/lib/http';
 import { formatMoney } from '@/lib/format';
 import { EmptyState, FormSheet, StatusBadge, useConfirm } from '@/components/bo';
-import { PRICE_KINDS, type Plan, type Price, type PriceKind } from './pricing-plan-form';
-import { applyApiFieldErrors, DECIMAL_RE, SwitchField, trimDecimal, useCodedMutation } from './platform2-ui';
+import { ALLOWED_PRICE_KINDS } from '@670biz/shared';
+import { type Plan, type Price, type PriceKind } from './pricing-plan-form';
+import { applyApiFieldErrors, SwitchField, trimDecimal, useCodedMutation } from './platform2-ui';
 
 interface Values {
   kind: PriceKind;
@@ -21,6 +22,8 @@ interface Values {
   amount: string;
   isActive: boolean;
 }
+/** What the website and invoices can bill: a positive amount in whole cents (at most 2 decimals). */
+const PRICE_RE = /^\d{1,7}(\.\d{1,2})?$/;
 const blank: Values = { kind: 'LICENSE_ONE_TIME', currencyCode: 'USD', amount: '', isActive: true };
 
 /**
@@ -32,13 +35,16 @@ export function PricesSheet({ open, onOpenChange, plan, canManage }: { open: boo
   const tc = useTranslations('bo.common');
   const confirm = useConfirm();
   const [editingId, setEditingId] = useState<string | null>(null);
+  // A perpetual plan has a license price and an optional renewal; a managed plan has setup, monthly and annual hosting.
+  const kinds = (plan ? ALLOWED_PRICE_KINDS[plan.model] : []) as readonly PriceKind[];
+  const blankFor = (): Values => ({ ...blank, kind: kinds[0] ?? blank.kind });
 
   const schema = useMemo(
     () =>
       z.object({
-        kind: z.enum(PRICE_KINDS),
+        kind: z.enum(['LICENSE_ONE_TIME', 'SETUP_FEE', 'HOSTING_MONTHLY', 'HOSTING_ANNUAL', 'SUPPORT_RENEWAL_ANNUAL']),
         currencyCode: z.string().trim().regex(/^[A-Za-z]{3}$/, t('priceForm.errors.currency')),
-        amount: z.string().trim().refine((v) => DECIMAL_RE.test(v), t('priceForm.errors.amount')),
+        amount: z.string().trim().refine((v) => PRICE_RE.test(v) && Number(v) > 0, t('priceForm.errors.amount')),
         isActive: z.boolean(),
       }),
     [t],
@@ -46,7 +52,7 @@ export function PricesSheet({ open, onOpenChange, plan, canManage }: { open: boo
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: blank });
   useEffect(() => {
     if (open) {
-      form.reset(blank);
+      form.reset(blankFor());
       setEditingId(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -60,7 +66,7 @@ export function PricesSheet({ open, onOpenChange, plan, canManage }: { open: boo
     successMessage: t('toast.priceSaved'),
     mutationFn: (v) => api(`/licensing/pricing/plans/${plan!.id}/prices`, { method: 'POST', body: { kind: v.kind, currencyCode: v.currencyCode.trim().toUpperCase(), amount: v.amount.trim(), isActive: v.isActive } }),
     onSuccess: () => {
-      form.reset(blank);
+      form.reset(blankFor());
       setEditingId(null);
     },
   });
@@ -143,7 +149,7 @@ export function PricesSheet({ open, onOpenChange, plan, canManage }: { open: boo
             <Field id="pr-kind" label={t('priceForm.kind')} error={err.kind?.message} className="sm:col-span-3">
               {(a) => (
                 <Select {...a} {...form.register('kind')}>
-                  {PRICE_KINDS.map((k) => (
+                  {kinds.map((k) => (
                     <option key={k} value={k}>
                       {t(`priceKind.${k}`)}
                     </option>
@@ -155,13 +161,13 @@ export function PricesSheet({ open, onOpenChange, plan, canManage }: { open: boo
               {(a) => <Input {...a} {...form.register('currencyCode')} maxLength={3} autoComplete="off" className="uppercase" />}
             </Field>
             <Field id="pr-amount" label={t('priceForm.amount')} hint={t('priceForm.amountHint')} error={err.amount?.message} className="sm:col-span-2">
-              {(a) => <Input {...a} {...form.register('amount')} inputMode="decimal" autoComplete="off" placeholder="1500.00" />}
+              {(a) => <Input {...a} {...form.register('amount')} inputMode="decimal" autoComplete="off" placeholder="990.00" />}
             </Field>
           </div>
           <SwitchField label={t('priceForm.active')} checked={form.watch('isActive')} onCheckedChange={(v) => form.setValue('isActive', v, { shouldDirty: true })} />
           <div className="flex justify-end gap-2">
             {editingId ? (
-              <Button type="button" variant="outline" size="sm" onClick={() => { form.reset(blank); setEditingId(null); }}>
+              <Button type="button" variant="outline" size="sm" onClick={() => { form.reset(blankFor()); setEditingId(null); }}>
                 {t('priceForm.cancelEdit')}
               </Button>
             ) : null}

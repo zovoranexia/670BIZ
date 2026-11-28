@@ -10595,6 +10595,52 @@
         ]
       }
     },
+    "/api/public/quotes/{token}": {
+      "get": {
+        "operationId": "PublicQuotesController_view",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Public quotes"
+        ]
+      }
+    },
+    "/api/public/quotes/{token}/decline": {
+      "post": {
+        "operationId": "PublicQuotesController_decline",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Public quotes"
+        ]
+      }
+    },
     "/api/public/quotes/{token}/accept": {
       "post": {
         "operationId": "PublicQuotesController_accept",
@@ -13741,6 +13787,12 @@
                     "minimum": 1,
                     "maximum": 9007199254740991
                   },
+                  "includedUsers": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  },
                   "includedUpdateMonths": {
                     "type": "integer",
                     "minimum": 0,
@@ -13857,6 +13909,12 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 9007199254740991
+                  },
+                  "includedUsers": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
                   },
                   "includedUpdateMonths": {
                     "type": "integer",
@@ -14140,7 +14198,6 @@
                     "type": "string",
                     "enum": [
                       "ONE_TIME",
-                      "RECURRING_MONTHLY",
                       "RECURRING_ANNUAL"
                     ]
                   },
@@ -14154,8 +14211,9 @@
                   },
                   "currencyCode": {
                     "type": "string",
-                    "minLength": 3,
-                    "maxLength": 3
+                    "enum": [
+                      "USD"
+                    ]
                   },
                   "amount": {
                     "anyOf": [
@@ -14170,7 +14228,13 @@
                   "unit": {
                     "nullable": true,
                     "type": "string",
-                    "maxLength": 40
+                    "enum": [
+                      "flat",
+                      "per installation",
+                      "per gateway",
+                      "per day",
+                      "per year"
+                    ]
                   },
                   "translations": {
                     "type": "object",
@@ -14249,7 +14313,6 @@
                     "type": "string",
                     "enum": [
                       "ONE_TIME",
-                      "RECURRING_MONTHLY",
                       "RECURRING_ANNUAL"
                     ]
                   },
@@ -14263,8 +14326,9 @@
                   },
                   "currencyCode": {
                     "type": "string",
-                    "minLength": 3,
-                    "maxLength": 3
+                    "enum": [
+                      "USD"
+                    ]
                   },
                   "amount": {
                     "anyOf": [
@@ -14279,7 +14343,13 @@
                   "unit": {
                     "nullable": true,
                     "type": "string",
-                    "maxLength": 40
+                    "enum": [
+                      "flat",
+                      "per installation",
+                      "per gateway",
+                      "per day",
+                      "per year"
+                    ]
                   },
                   "translations": {
                     "type": "object",

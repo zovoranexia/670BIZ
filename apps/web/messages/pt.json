@@ -220,6 +220,9 @@
     "layerPipeline": "Funil de leads"
   },
   "pricing": {
+    "loading": "A carregar preços…",
+    "unavailable": "Não foi possível carregar os preços neste momento. Tente novamente.",
+    "retry": "Tentar novamente",
     "eyebrow": "Preços",
     "title": "Duas formas de ter o 670Biz",
     "subtitle": "Escolha o modelo que melhor se adapta à forma como a sua empresa adquire software. Preços de exemplo apresentados em dólares americanos.",
@@ -562,6 +565,7 @@
     "secondary": "Fale connosco"
   },
   "footer": {
+    "legalNav": "Legal",
     "description": "A suite de gestão completa para empresas em crescimento em Timor-Leste e não só.",
     "product": "Produto",
     "company": "Empresa",
@@ -802,5 +806,46 @@
     "afterTransfer": "O pagamento é confirmado quando o emitente o receber. Use a referência abaixo.",
     "redirecting": "A abrir pagamento seguro",
     "secure": "Os pagamentos são processados em segurança. Nunca vemos os dados do seu cartão."
+  },
+  "quote": {
+    "notFound": "Esta ligação de proposta não é válida.",
+    "error": "Ocorreu um erro. Tente novamente.",
+    "sending": "A enviar a sua resposta",
+    "quoteLabel": "Proposta",
+    "preparedFor": "Preparada para",
+    "issued": "Emitida em",
+    "validUntil": "Válida até",
+    "description": "Descrição",
+    "qty": "Qtd.",
+    "unitPrice": "Preço unitário",
+    "amount": "Valor",
+    "subtotal": "Subtotal",
+    "discount": "Desconto",
+    "tax": "Imposto",
+    "total": "Total",
+    "notes": "Notas",
+    "terms": "Condições",
+    "accept": "Aceitar proposta",
+    "decline": "Recusar",
+    "confirmAcceptBody": "Ao aceitar, concorda com esta proposta e as suas condições. {org} será notificada.",
+    "confirm": "Sim, aceitar",
+    "cancel": "Cancelar",
+    "confirmDeclineBody": "Recusar esta proposta? {org} verá que a recusou.",
+    "confirmDecline": "Sim, recusar",
+    "acceptedThanks": "Proposta aceite. Obrigado! {org} entrará em contacto.",
+    "declinedNote": "Recusou esta proposta.",
+    "expiredNote": "Esta proposta expirou. Contacte {org} para obter uma nova.",
+    "statusValues": {
+      "VIEWED": "A aguardar a sua resposta",
+      "ACCEPTED": "Aceite",
+      "DECLINED": "Recusada",
+      "EXPIRED": "Expirada",
+      "CONVERTED": "Aceite"
+    }
+  },
+  "legal": {
+    "updated": "Última atualização: {date}",
+    "draftNotice": "Este documento é um modelo ainda não revisto por assessoria jurídica. Complete os dados assinalados e submeta-o a revisão antes de o utilizar.",
+    "checkoutNote": "Antes de encomendar, leia os <terms>termos da licença</terms> e a <privacy>política de privacidade</privacy>."
   }
 }

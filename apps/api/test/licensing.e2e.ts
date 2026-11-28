@@ -969,10 +969,11 @@ describe('admin back-office', () => {
     assert.equal(price.body.amount, '999.5');
     const again = await t.http.post(`/api/licensing/pricing/plans/${plan.body.id}/prices`).set(admin.auth).send({ kind: 'LICENSE_ONE_TIME', amount: 1000 }).expect(200);
     assert.equal(again.body.id, price.body.id, 'upsert by plan + kind + currency');
-    await t.http.patch(`/api/licensing/pricing/prices/${price.body.id}`).set(admin.auth).send({ isActive: false }).expect(200);
-
     const publicNow = await t.http.get('/api/public/plans').expect(200);
-    assert.ok(publicNow.body.plans.some((p: { key: string }) => p.key === key));
+    assert.ok(publicNow.body.plans.some((p: { key: string }) => p.key === key), 'a plan with its required price is offered');
+    await t.http.patch(`/api/licensing/pricing/prices/${price.body.id}`).set(admin.auth).send({ isActive: false }).expect(200);
+    assert.ok(!(await t.http.get('/api/public/plans').expect(200)).body.plans.some((p: { key: string }) => p.key === key), 'a plan whose only price is inactive cannot be sold, so it is not offered');
+    await t.http.patch(`/api/licensing/pricing/prices/${price.body.id}`).set(admin.auth).send({ isActive: true }).expect(200);
     await t.http.patch(`/api/licensing/pricing/plans/${plan.body.id}`).set(admin.auth).send({ isActive: false, name: 'Test Plan 2' }).expect(200);
     assert.ok(!(await t.http.get('/api/public/plans').expect(200)).body.plans.some((p: { key: string }) => p.key === key), 'inactive plans are hidden from the public catalog');
     assert.equal((await t.http.post('/api/public/orders').send(checkoutBody(`inactive-${uid()}@example.test`, { planKey: key })).expect(400)).body.code, 'UNKNOWN_PLAN');

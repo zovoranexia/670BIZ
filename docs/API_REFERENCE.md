@@ -9,7 +9,7 @@ All paths are under the API base URL (for example `https://example.com`). **Acce
 - **Public** - no authentication; the figure in brackets is the per-IP rate limit.
 - **Signed-in user** - any authenticated user, not tied to one organization (for example `/api/auth/me`).
 
-Total: **558 routes** in 52 groups.
+Total: **560 routes** in 52 groups.
 
 
 ## Accounting
@@ -562,9 +562,9 @@ Total: **558 routes** in 52 groups.
 | DELETE | `/api/licensing/pricing/addons/{id}` | `pricing_plan:manage` | - |
 | PATCH | `/api/licensing/pricing/addons/{id}` | `pricing_plan:manage` | body: name, description, kind, appliesTo, currencyCode, amount, unit, translations, isActive, sortOrder |
 | GET | `/api/licensing/pricing/plans` | `pricing_plan:read` | - |
-| POST | `/api/licensing/pricing/plans` | `pricing_plan:manage` | body: key*, model*, name*, tagline, description, features, translations, includesSourceCode, whiteLabel, maxInstallations, maxUsers, includedUpdateMonths, supportLevel, isFeatured, ... |
+| POST | `/api/licensing/pricing/plans` | `pricing_plan:manage` | body: key*, model*, name*, tagline, description, features, translations, includesSourceCode, whiteLabel, maxInstallations, maxUsers, includedUsers, includedUpdateMonths, supportLevel, ... |
 | DELETE | `/api/licensing/pricing/plans/{id}` | `pricing_plan:manage` | - |
-| PATCH | `/api/licensing/pricing/plans/{id}` | `pricing_plan:manage` | body: name, tagline, description, features, translations, includesSourceCode, whiteLabel, maxInstallations, maxUsers, includedUpdateMonths, supportLevel, isFeatured, isActive, sortOrder |
+| PATCH | `/api/licensing/pricing/plans/{id}` | `pricing_plan:manage` | body: name, tagline, description, features, translations, includesSourceCode, whiteLabel, maxInstallations, maxUsers, includedUsers, includedUpdateMonths, supportLevel, isFeatured, isActive, ... |
 | POST | `/api/licensing/pricing/plans/{id}/prices` | `pricing_plan:manage` | body: kind*, currencyCode, amount*, isActive |
 | DELETE | `/api/licensing/pricing/prices/{priceId}` | `pricing_plan:manage` | - |
 | PATCH | `/api/licensing/pricing/prices/{priceId}` | `pricing_plan:manage` | body: amount, isActive |
@@ -633,7 +633,9 @@ Total: **558 routes** in 52 groups.
 
 | Method | Path | Access | Input |
 |---|---|---|---|
+| GET | `/api/public/quotes/{token}` | Public (60/60s) | - |
 | POST | `/api/public/quotes/{token}/accept` | Public (20/60s) | - |
+| POST | `/api/public/quotes/{token}/decline` | Public (20/60s) | - |
 
 ## Purchasing
 

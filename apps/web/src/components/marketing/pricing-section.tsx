@@ -2,15 +2,17 @@
 
 import { useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Check, Infinity as InfinityIcon, KeyRound, Server, X } from 'lucide-react';
-import { PLANS, annualSavingCents, type BillingInterval, type PlanDef } from '@670biz/shared';
+import { annualSavingCents, type BillingInterval, type PlanDef } from '@670biz/shared';
 import { Link } from '@/i18n/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { formatCents } from '@/lib/format';
+import { planText, usePricingCatalog } from '@/lib/pricing-catalog';
+import { CatalogState } from './catalog-state';
 import { Reveal } from './reveal';
 import { Section, SectionHeader } from './section';
 
@@ -19,8 +21,19 @@ export const ESTIMATE_EVENT = '670biz:estimate';
 export function PricingSection() {
   const t = useTranslations('pricing');
   const [interval, setInterval] = useState<BillingInterval>('ANNUAL');
-  const perpetual = PLANS.filter((p) => p.model === 'PERPETUAL_LICENSE');
-  const managed = PLANS.filter((p) => p.model === 'MANAGED_HYBRID');
+  const catalog = usePricingCatalog();
+  const plans = catalog.data?.plans ?? [];
+  const perpetual = plans.filter((p) => p.model === 'PERPETUAL_LICENSE');
+  const managed = plans.filter((p) => p.model === 'MANAGED_HYBRID');
+
+  if (!catalog.data || plans.length === 0) {
+    return (
+      <Section id="pricing" className="bg-surface-sunken/60" aria-labelledby="pricing-title">
+        <SectionHeader id="pricing-title" eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')} />
+        <CatalogState error={catalog.isError || !!catalog.data} onRetry={() => void catalog.refetch()} />
+      </Section>
+    );
+  }
 
   return (
     <Section id="pricing" className="bg-surface-sunken/60" aria-labelledby="pricing-title">
@@ -52,7 +65,7 @@ export function PricingSection() {
         <TabsContent value="managed">
           <p className="mx-auto max-w-2xl text-center text-muted-foreground">{t('managedSummary')}</p>
           <div className="mt-8 flex justify-center">
-            <IntervalToggle value={interval} onChange={setInterval} />
+            <IntervalToggle value={interval} onChange={setInterval} managed={managed} />
           </div>
           <div className="mx-auto mt-8 grid max-w-4xl gap-6 md:grid-cols-2">
             {managed.map((p, i) => (
@@ -69,10 +82,10 @@ export function PricingSection() {
   );
 }
 
-function IntervalToggle({ value, onChange }: { value: BillingInterval; onChange: (v: BillingInterval) => void }) {
+function IntervalToggle({ value, onChange, managed }: { value: BillingInterval; onChange: (v: BillingInterval) => void; managed: readonly PlanDef[] }) {
   const t = useTranslations('pricing');
   // The saving differs per plan (it grows with the plan), so the badge names the best one instead of misquoting a single plan.
-  const saving = Math.max(0, ...PLANS.filter((p) => p.model === 'MANAGED_HYBRID').map(annualSavingCents));
+  const saving = Math.max(0, ...managed.map(annualSavingCents));
   const opts: { v: BillingInterval; label: string }[] = [
     { v: 'MONTHLY', label: t('intervalMonthly') },
     { v: 'ANNUAL', label: t('intervalAnnual') },
@@ -96,7 +109,7 @@ function IntervalToggle({ value, onChange }: { value: BillingInterval; onChange:
           </button>
         ))}
       </div>
-      <Badge tone="success">{t('saveAnnualUpTo', { amount: formatCents(saving, { whole: true }) })}</Badge>
+      {saving > 0 ? <Badge tone="success">{t('saveAnnualUpTo', { amount: formatCents(saving, { whole: true }) })}</Badge> : null}
     </div>
   );
 }
@@ -104,8 +117,9 @@ function IntervalToggle({ value, onChange }: { value: BillingInterval; onChange:
 function PlanCard({ plan, interval }: { plan: PlanDef; interval: BillingInterval }) {
   const t = useTranslations('pricing');
   const reduce = useReducedMotion();
+  const locale = useLocale();
   const perpetual = plan.model === 'PERPETUAL_LICENSE';
-  const features = t.raw(`plans.${plan.key}.features` as never) as string[];
+  const { name, tagline, features } = planText(plan, t, locale);
   const hosting = interval === 'MONTHLY' ? plan.hostingMonthlyCents : plan.hostingAnnualCents;
 
   const askQuote = () => {
@@ -121,14 +135,14 @@ function PlanCard({ plan, interval }: { plan: PlanDef; interval: BillingInterval
       )}
     >
       {plan.featured ? <Badge tone="accent" className="absolute -top-3 left-7 bg-brand-accent-strong text-brand-accent-fg dark:bg-brand-accent dark:text-brand-accent-fg">{t('mostPopular')}</Badge> : null}
-      <h3 className="font-display text-xl font-extrabold">{t(`plans.${plan.key}.name` as never)}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{t(`plans.${plan.key}.tagline` as never)}</p>
+      <h3 className="font-display text-xl font-extrabold">{name}</h3>
+      {tagline ? <p className="mt-1 text-sm text-muted-foreground">{tagline}</p> : null}
 
       {perpetual ? (
         <div className="mt-6">
           <p className="tabular font-display text-4xl font-extrabold">{formatCents(plan.licenseCents!, { whole: true })}</p>
           <p className="mt-1 text-sm font-medium text-muted-foreground">{t('oneTimePayment')}</p>
-          <p className="mt-3 text-xs text-muted-foreground">{t('renewal', { amount: formatCents(plan.renewalAnnualCents!, { whole: true }) })}</p>
+          {plan.renewalAnnualCents ? <p className="mt-3 text-xs text-muted-foreground">{t('renewal', { amount: formatCents(plan.renewalAnnualCents, { whole: true }) })}</p> : null}
         </div>
       ) : (
         <div className="mt-6 space-y-4">

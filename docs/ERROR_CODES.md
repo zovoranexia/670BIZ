@@ -10,7 +10,7 @@ Every error response has the same envelope; branch on `code`, never on the messa
 
 Besides the business codes below, every endpoint can return these platform errors: `VALIDATION_ERROR` (400, `details` lists the invalid fields), `UNAUTHORIZED` (401), `MISSING_PERMISSION` (403), `MODULE_DISABLED` (403), `NOT_FOUND` (404), and HTTP 429 when a rate limit is hit (`RATE_LIMITED` for an API key's own limit; see [API.md](API.md#rate-limits)).
 
-389 business codes. "Area" is the part of the API that raises it.
+391 business codes. "Area" is the part of the API that raises it.
 
 | Code | HTTP | Example message | Area |
 |---|---|---|---|
@@ -281,6 +281,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `PERMISSION_NOT_DECLARED` | 403 | Route has no permission requirement (deny by default) | common |
 | `PERMISSION_NOT_SEEDED` | 422 | Some permissions are not present in the database; run the seed | organizations |
 | `PLAN_IN_USE` | 409 | This plan has orders, licenses, subscriptions or quote requests. Deactivate it instead of deleting it. | licensing |
+| `PLAN_NOT_PRICED` | 400 | - | licensing |
 | `PLATFORM_NOT_CONFIGURED` | 400 | Registration is not available | auth, licensing |
 | `PO_HAS_BILLS` | 409 | This purchase order has bills | purchasing |
 | `PO_HAS_RECEIPTS` | 409 | Goods were already received: close the purchase order instead | purchasing |
@@ -294,6 +295,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `PO_SUPPLIER_MISMATCH` | 400 | The purchase order belongs to a different supplier | purchasing |
 | `POLICY_CHANGED` | 409 | The policy was changed by someone else. Reload and try again. | hr |
 | `PRICE_IN_USE` | 409 | This price appears on orders. Deactivate it instead of deleting it. | licensing |
+| `PRICE_KIND_NOT_ALLOWED` | 400 | A ... plan cannot have a ... price | licensing |
 | `PRIVILEGE_ESCALATION` | 403 | You cannot modify a role that has permissions you do not have yourself | organizations |
 | `PRODUCT_HAS_STOCK` | 409 | Stop tracking or change the type only after the on-hand quantity is zero | inventory |
 | `PRODUCT_NOT_FOUND` | 400 | One or more products do not exist | inventory, invoicing, pos, purchasing |
@@ -309,7 +311,7 @@ Besides the business codes below, every endpoint can return these platform error
 | `QUOTE_EXPIRED` | 409 | This quote has expired | invoicing, portal |
 | `QUOTE_FINAL` | 409 | A ... quote cannot be sent | invoicing, portal |
 | `QUOTE_NOT_DRAFT` | 409 | Only draft quotes can be edited | invoicing |
-| `QUOTE_NOT_OPEN` | 409 | Only a sent quote can be ...; this one is ... | invoicing |
+| `QUOTE_NOT_OPEN` | 409 | Only an open quote can be declined; this one is ... | invoicing |
 | `RANGE_TOO_LARGE` | 400 | Export at most 400 days at a time | hr, work |
 | `RATE_EXISTS` | 409 | A rate for this currency pair and date already exists | organizations |
 | `RATE_MISSING` | 422 | Some entries have no hourly rate. Set a project or member rate first. | work |

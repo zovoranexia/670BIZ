@@ -103,11 +103,16 @@ export function PricingView() {
                       </div>
                       <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(`model.${p.model}`)}</p>
                       {p.tagline ? <p className="text-sm text-muted-foreground">{p.tagline}</p> : null}
+                      {p.isActive && p.missing?.length ? (
+                        <p role="status" className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs font-medium">
+                          {t('plans.notSellable', { items: p.missing.map((m) => (m === 'INCLUDED_USERS' ? t('plans.includedUsers') : t(`priceKind.${m as 'SETUP_FEE'}`))).join(', ') })}
+                        </p>
+                      ) : null}
                       <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                         <dt className="text-muted-foreground">{t('plans.installations')}</dt>
                         <dd className="tabular text-right font-semibold">{p.maxInstallations ?? '-'}</dd>
-                        <dt className="text-muted-foreground">{t('plans.users')}</dt>
-                        <dd className="tabular text-right font-semibold">{p.maxUsers ?? t('plans.unlimited')}</dd>
+                        <dt className="text-muted-foreground">{p.model === 'MANAGED_HYBRID' ? t('plans.includedUsers') : t('plans.users')}</dt>
+                        <dd className="tabular text-right font-semibold">{p.model === 'MANAGED_HYBRID' ? (p.includedUsers ?? '-') : (p.maxUsers ?? t('plans.unlimited'))}</dd>
                         <dt className="text-muted-foreground">{t('plans.updates')}</dt>
                         <dd className="tabular text-right font-semibold">{t('plans.months', { count: p.includedUpdateMonths })}</dd>
                         <dt className="text-muted-foreground">{t('plans.support')}</dt>
