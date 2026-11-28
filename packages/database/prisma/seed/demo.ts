@@ -1,5 +1,5 @@
-import type { Employee, LeadStage, PrismaClient } from '@prisma/client';
-import type { SystemRole } from '@670biz/shared';
+import { Prisma, type Employee, type LeadStage, type PrismaClient } from '@prisma/client';
+import { DEMO_ORG_SLUG, DEMO_VIEWER_EMAIL, DEMO_VIEWER_ROLE, type SystemRole } from '@670biz/shared';
 import { D, addMonths, createBill, createInvoice, day, loadLedger, nextNo, postJournal, recordPayment, token } from './helpers';
 import { seedGateways, seedOrgDefaults } from './core';
 import { createBankAccount } from './platform';
@@ -25,7 +25,7 @@ export async function seedDemoOrg(
   roleIds: Map<SystemRole, string>,
   passwordHash: string,
 ): Promise<DemoResult | null> {
-  if (await db.organization.findUnique({ where: { slug: 'demo' } })) return null;
+  if (await db.organization.findUnique({ where: { slug: DEMO_ORG_SLUG } })) return null;
 
   const org = await db.organization.create({
     data: {
@@ -363,3 +363,42 @@ export async function seedDemoOrg(
   return { orgId, payUrlToken: payLink?.token ?? null };
 }
 
+
+// --------------------------------------------------------------------------- public shared demo (read-only)
+
+/** Resources a public visitor must never see even read-only: people, access control, integrations, logs and secrets. */
+const DEMO_HIDDEN = new Set(['user', 'role', 'api_key', 'webhook', 'activity_log', 'email_log', 'job_log', 'system_health', 'platform']);
+const DEMO_HIDDEN_PATTERN = /vault|secret|gateway|payroll_bank|credential/;
+
+/**
+ * The account behind the website's "Try demo" button: a passwordless user in the demo organization with a custom
+ * role that holds ONLY read permissions (and not for people, access control, integrations, logs or secrets).
+ * Idempotent; the API additionally refuses every write for this role. Needs the demo organization to exist.
+ */
+export async function seedDemoViewer(db: PrismaClient): Promise<{ email: string } | null> {
+  const org = await db.organization.findUnique({ where: { slug: DEMO_ORG_SLUG }, select: { id: true } });
+  if (!org) return null;
+
+  const permissions = await db.permission.findMany({ where: { action: 'read' }, select: { id: true, resource: true } });
+  const wanted = permissions.filter((p) => !DEMO_HIDDEN.has(p.resource) && !DEMO_HIDDEN_PATTERN.test(p.resource));
+
+  let role = await db.role.findFirst({ where: { organizationId: org.id, key: DEMO_VIEWER_ROLE } });
+  role = role ?? (await db.role.create({ data: { organizationId: org.id, key: DEMO_VIEWER_ROLE, name: 'Demo viewer', description: 'Public shared demo: read-only', isSystem: false } }));
+  await db.$transaction([
+    db.rolePermission.deleteMany({ where: { roleId: role.id } }),
+    db.rolePermission.createMany({ data: wanted.map((p) => ({ roleId: role!.id, permissionId: p.id })), skipDuplicates: true }),
+  ]);
+
+  // No password: it can only be entered through POST /auth/demo (which exists only when PUBLIC_DEMO_ENABLED=true).
+  const user = await db.user.upsert({
+    where: { email: DEMO_VIEWER_EMAIL },
+    update: { passwordHash: null, status: 'ACTIVE' },
+    create: { email: DEMO_VIEWER_EMAIL, name: 'Demo visitor', emailVerifiedAt: new Date() },
+  });
+  await db.membership.upsert({
+    where: { userId_organizationId: { userId: user.id, organizationId: org.id } },
+    update: { roleId: role.id, status: 'ACTIVE', permissionOverrides: Prisma.DbNull },
+    create: { userId: user.id, organizationId: org.id, roleId: role.id, joinedAt: new Date() },
+  });
+  return { email: DEMO_VIEWER_EMAIL };
+}

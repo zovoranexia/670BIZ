@@ -10,6 +10,7 @@ import { LanguageSwitcher } from './language-switcher';
 import { ThemeToggle } from './theme-toggle';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { TryDemoButton } from '@/components/marketing/try-demo-button';
 
 const LINKS = [
   { href: '/#modules', key: 'modules' },
@@ -58,6 +59,7 @@ export function Navbar() {
           <LanguageSwitcher />
           <ThemeToggle />
           <div className="ml-2 hidden items-center gap-2 lg:flex">
+            <TryDemoButton />
             <Button asChild variant="ghost" size="sm">
               <Link href="/login">{t('login')}</Link>
             </Button>
@@ -93,6 +95,7 @@ export function Navbar() {
                 ))}
               </nav>
               <div className="mt-auto flex flex-col gap-2">
+                <TryDemoButton size="md" onStarted={() => setOpen(false)} />
                 <SheetClose asChild>
                   <Button asChild variant="outline">
                     <Link href="/login">{t('login')}</Link>

@@ -1,7 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
-import { moduleOfPermission, type AppModuleKey, type PermissionKey } from '@670biz/shared';
+import { DEMO_VIEWER_ROLE, moduleOfPermission, type AppModuleKey, type PermissionKey } from '@670biz/shared';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { AccessService } from './access.service.js';
 import { clientIp, type AppRequest, type AuthContext } from './auth-context.js';
@@ -90,6 +90,33 @@ export class JwtAuthGuard implements CanActivate {
     } catch {
       throw unauthorized('INVALID_TOKEN', 'Access token is invalid or expired');
     }
+  }
+}
+
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+/**
+ * Global guard, right after authentication: the public demo account is READ-ONLY. Every write is refused here, even on
+ * routes that skip tenant resolution (password change, sign-out of all devices, switching organization), on top of the
+ * demo role holding only read permissions.
+ */
+@Injectable()
+export class DemoReadOnlyGuard implements CanActivate {
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly access: AccessService,
+  ) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, [context.getHandler(), context.getClass()])) return true;
+    const req = context.switchToHttp().getRequest<AppRequest>();
+    if (SAFE_METHODS.has(req.method)) return true;
+    const id = req.identity;
+    if (!id?.userId || !id.orgId) return true;
+    if ((await this.access.membership(id.userId, id.orgId))?.roleKey === DEMO_VIEWER_ROLE) {
+      throw forbidden('DEMO_READ_ONLY', 'The demo is read-only: you can browse everything, but changes are disabled. Create an account or request a quote to try changes.');
+    }
+    return true;
   }
 }
 

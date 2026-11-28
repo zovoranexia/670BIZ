@@ -11,10 +11,10 @@ import { resolve } from 'node:path';
 import { config } from 'dotenv';
 import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
-import { ALL_PERMISSIONS, SYSTEM_ROLES } from '@670biz/shared';
+import { ALL_PERMISSIONS, DEMO_VIEWER_EMAIL, SYSTEM_ROLES } from '@670biz/shared';
 import { seedCurrencies, seedRbac } from './seed/core';
 import { seedLicensingDemo, seedPlatformOrg } from './seed/platform';
-import { seedDemoOrg } from './seed/demo';
+import { seedDemoOrg, seedDemoViewer } from './seed/demo';
 
 config({ path: resolve(__dirname, '../../../.env') });
 
@@ -74,11 +74,14 @@ async function main() {
     console.log('-> demo organization (all business modules)');
     demoInfo = await seedDemoOrg(db, roleIds, passwordHash);
     if (!demoInfo) console.log('   demo org already exists, skipped');
+    console.log('-> public demo account (read-only viewer)');
+    await seedDemoViewer(db);
   }
 
   console.log('\nSeed complete.\n');
   console.log(`Platform:  ${adminEmail} (SUPER_ADMIN)`);
   if (withDemo) {
+    console.log(`Public demo: ${DEMO_VIEWER_EMAIL} (read-only, passwordless; enable with PUBLIC_DEMO_ENABLED=true on the API)`);
     console.log('Hub:       hubclient@670biz.test (perpetual), hybridclient@670biz.test (managed)');
     console.log('Demo org (/portal/demo):');
     for (const e of ['owner', 'admin', 'accountant', 'sales', 'hr', 'support', 'staff', 'portalclient']) console.log(`           ${e}@demo.670biz.test`);

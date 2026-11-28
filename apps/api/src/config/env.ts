@@ -31,6 +31,9 @@ const schema = z.object({
   COOKIE_DOMAIN: z.string().optional(),
   COOKIE_SECURE: bool.default(false),
 
+  /** Public, read-only shared demo ("Try demo" on the website). Needs the seeded demo organization. Run it on a separate demo deployment when possible. */
+  PUBLIC_DEMO_ENABLED: bool.default(false),
+
   SMTP_HOST: z.string().optional(),
   SMTP_PORT: z.coerce.number().int().default(587),
   SMTP_USER: z.string().optional(),

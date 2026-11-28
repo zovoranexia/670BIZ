@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, PackageMinus, TicketCheck, UserPlus } from 'l
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { DashboardPreview } from './dashboard-preview';
+import { TryDemoButton } from './try-demo-button';
 
 /**
  * Multi-layer parallax: background orbs (slowest), headline, dashboard preview,
@@ -83,6 +84,7 @@ export function Hero() {
             <Button asChild size="lg" variant="outline">
               <Link href="/#estimator">{t('ctaSecondary')}</Link>
             </Button>
+            <TryDemoButton size="lg" variant="ghost" />
           </motion.div>
           <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {points.map((p) => (

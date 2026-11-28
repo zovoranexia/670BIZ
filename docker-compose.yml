@@ -58,6 +58,8 @@ x-app-env: &app-env
   RELEASES_PATH: /app/storage/releases
   PASSWORD_HASH_ROUNDS: ${PASSWORD_HASH_ROUNDS:-12}
   EMBED_WORKERS: "false"
+  # Public read-only demo ("Try demo" button). Only on a deployment seeded with demo data; see docs/INSTALASI_APLIKASI.md.
+  PUBLIC_DEMO_ENABLED: ${PUBLIC_DEMO_ENABLED:-false}
   # Swagger UI / OpenAPI JSON are off in production; the spec is committed as docs/openapi.json.
   API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
   LOG_LEVEL: ${LOG_LEVEL:-info}

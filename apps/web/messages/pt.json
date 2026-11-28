@@ -860,5 +860,16 @@
     "updated": "Última atualização: {date}",
     "draftNotice": "Este documento é um modelo ainda não revisto por assessoria jurídica. Complete os dados assinalados e submeta-o a revisão antes de o utilizar.",
     "checkoutNote": "Antes de encomendar, leia os <terms>termos da licença</terms> e a <privacy>política de privacidade</privacy>."
+  },
+  "demo": {
+    "tryDemo": "Experimentar demo",
+    "starting": "A abrir a demo…",
+    "unavailable": "A demo não está disponível neste momento.",
+    "bannerTitle": "Modo demo.",
+    "bannerBody": "Explore à vontade: são dados de exemplo e as alterações estão desativadas.",
+    "requestQuote": "Pedir proposta",
+    "seePricing": "Ver preços",
+    "exit": "Sair da demo",
+    "readOnly": "A demo é só de leitura: pode ver tudo, mas as alterações estão desativadas."
   }
 }

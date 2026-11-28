@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import bcrypt from 'bcryptjs';
+import { DEMO_ORG_SLUG, DEMO_VIEWER_EMAIL, DEMO_VIEWER_ROLE } from '@670biz/shared';
 import { ENV, type Env } from '../config/env.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { AccessService } from '../common/access.service.js';
 import { CryptoService } from '../common/crypto.service.js';
-import { badRequest, conflict, forbidden, unauthorized } from '../common/errors.js';
+import { DomainError, badRequest, conflict, forbidden, unauthorized } from '../common/errors.js';
 import { MailService } from '../mail/mail.service.js';
 
 const MAX_FAILED_LOGINS = 5;
@@ -69,6 +70,27 @@ export class AuthService {
     await this.prisma.user.update({ where: { id: user.id }, data: { failedLoginCount: 0, lockedUntil: null, lastLoginAt: now } });
     const tokens = await this.issue(user.id, orgId, client);
     return { ...tokens, user: await this.profile(user.id, orgId) };
+  }
+
+  // ------------------------------------------------------------------ public demo
+
+  /**
+   * Session for the website's "Try demo" button: the passwordless read-only viewer of the demo organization.
+   * Only when PUBLIC_DEMO_ENABLED; refuses to run if that account were ever given a write permission.
+   */
+  async demoLogin(client: ClientInfo) {
+    if (!this.env.PUBLIC_DEMO_ENABLED) throw new DomainError(404, 'DEMO_DISABLED', 'The demo is not available');
+    const org = await this.prisma.organization.findUnique({ where: { slug: DEMO_ORG_SLUG }, select: { id: true, status: true } });
+    const user = await this.prisma.user.findUnique({ where: { email: DEMO_VIEWER_EMAIL }, select: { id: true, status: true, deletedAt: true } });
+    const member = org && user ? await this.access.membership(user.id, org.id) : null;
+    if (!org || org.status !== 'ACTIVE' || !user || user.status !== 'ACTIVE' || user.deletedAt || member?.roleKey !== DEMO_VIEWER_ROLE) {
+      throw new DomainError(503, 'DEMO_UNAVAILABLE', 'The demo is not set up on this server');
+    }
+    if ([...member.permissions].some((p) => !p.endsWith(':read'))) {
+      throw new DomainError(503, 'DEMO_UNAVAILABLE', 'The demo account is misconfigured');
+    }
+    const tokens = await this.issue(user.id, org.id, client);
+    return { ...tokens, user: await this.profile(user.id, org.id) };
   }
 
   private async pickOrganization(userId: string, slug?: string): Promise<string | null> {

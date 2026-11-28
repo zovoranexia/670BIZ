@@ -57,6 +57,23 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  @Get('demo')
+  @ApiOperation({ summary: 'Is the public read-only demo available on this server?' })
+  demoStatus() {
+    return { enabled: this.env.PUBLIC_DEMO_ENABLED };
+  }
+
+  @Public()
+  @Throttle(AUTH_THROTTLE)
+  @Post('demo')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Start a session in the public, read-only demo (404 unless the demo is enabled)' })
+  async demo(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.respond(res, await this.auth.demoLogin({ ip: clientIp(req), userAgent: req.headers['user-agent'] }));
+  }
+
+  @Public()
   @Throttle(AUTH_THROTTLE)
   @Post('register')
   @Validate({ body: registerSchema })

@@ -8,7 +8,7 @@ import { AuthService } from './auth/auth.service.js';
 import { AuditInterceptor } from './common/audit.interceptor.js';
 import { CommonModule } from './common/common.module.js';
 import { AllExceptionsFilter } from './common/exception.filter.js';
-import { JwtAuthGuard, OrganizationGuard, PermissionsGuard } from './common/guards.js';
+import { DemoReadOnlyGuard, JwtAuthGuard, OrganizationGuard, PermissionsGuard } from './common/guards.js';
 import { ValidationInterceptor } from './common/validation.interceptor.js';
 import { ENV, loadEnv, type Env } from './config/env.js';
 import { HealthController } from './health/health.controller.js';
@@ -37,6 +37,7 @@ import { FEATURE_MODULES } from './modules.js';
     // Order matters: throttle -> authenticate -> resolve tenant -> authorize.
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: DemoReadOnlyGuard },
     { provide: APP_GUARD, useClass: OrganizationGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },
     { provide: APP_INTERCEPTOR, useClass: ValidationInterceptor },
