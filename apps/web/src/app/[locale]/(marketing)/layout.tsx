@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { BackToTop } from '@/components/layout/back-to-top';
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
 
@@ -24,6 +25,7 @@ export default async function MarketingLayout({
       <Navbar />
       <main id="main">{children}</main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
