@@ -24,8 +24,6 @@ interface ItemSpec {
   description: string;
   quantity: number;
   unitAmount: Dec;
-  /** Items billed on the order invoice. Recurring HOSTING items are billed by the hosting RecurringInvoice instead. */
-  invoiced: boolean;
 }
 
 interface Priced {
@@ -96,19 +94,19 @@ export class CheckoutService {
       const unitAmount = centsToDec(l.unitCents);
       switch (l.kind) {
         case 'license':
-          return { kind: 'LICENSE', priceId: priceOf('LICENSE_ONE_TIME'), description: `${p.plan.name} - perpetual license`, quantity: l.quantity, unitAmount, invoiced: true };
+          return { kind: 'LICENSE', priceId: priceOf('LICENSE_ONE_TIME'), description: `${p.plan.name} - perpetual license`, quantity: l.quantity, unitAmount };
         case 'setup':
-          return { kind: 'SETUP_FEE', priceId: priceOf('SETUP_FEE'), description: `${p.plan.name} - setup and implementation`, quantity: l.quantity, unitAmount, invoiced: true };
+          return { kind: 'SETUP_FEE', priceId: priceOf('SETUP_FEE'), description: `${p.plan.name} - setup and implementation`, quantity: l.quantity, unitAmount };
         case 'hosting':
-          return { kind: 'HOSTING', priceId: priceOf(interval === 'MONTHLY' ? 'HOSTING_MONTHLY' : 'HOSTING_ANNUAL'), description: `${p.plan.name} - managed hosting (${interval.toLowerCase()})`, quantity: l.quantity, unitAmount, invoiced: false };
+          return { kind: 'HOSTING', priceId: priceOf(interval === 'MONTHLY' ? 'HOSTING_MONTHLY' : 'HOSTING_ANNUAL'), description: `${p.plan.name} - managed hosting (${interval.toLowerCase()})`, quantity: l.quantity, unitAmount };
         case 'users':
-          return { kind: 'HOSTING', description: `Additional users, blocks of ${USER_BLOCK_SIZE} (${interval.toLowerCase()})`, quantity: l.quantity, unitAmount, invoiced: false };
+          return { kind: 'HOSTING', description: `Additional users, blocks of ${USER_BLOCK_SIZE} (${interval.toLowerCase()})`, quantity: l.quantity, unitAmount };
         case 'addon': {
           const row = p.addonRows.get(l.ref)!;
-          return { kind: 'ADDON', addonId: row.id, description: row.name, quantity: l.quantity, unitAmount, invoiced: true };
+          return { kind: 'ADDON', addonId: row.id, description: row.name, quantity: l.quantity, unitAmount };
         }
         default:
-          return { kind: 'SUPPORT_RENEWAL', description: l.ref, quantity: l.quantity, unitAmount, invoiced: true };
+          return { kind: 'SUPPORT_RENEWAL', description: l.ref, quantity: l.quantity, unitAmount };
       }
     });
   }
@@ -122,7 +120,7 @@ export class CheckoutService {
     const addonKeys = priced ? [...priced.addonRows.keys()] : [];
     const est = priced?.est;
     const breakdown = est
-      ? { currency: 'USD', computedBy: 'server', ...est, oneTime: money(est.oneTimeCents), recurring: money(est.recurringCents), firstYear: money(est.firstYearCents) }
+      ? { currency: 'USD', computedBy: 'server', ...est, oneTime: money(est.oneTimeCents), recurring: money(est.recurringCents), dueNow: money(est.dueNowCents), firstYear: money(est.firstYearCents) }
       : null;
 
     const row = await db.$transaction(async (tx) => {
@@ -214,8 +212,9 @@ export class CheckoutService {
   /** Order + items + ISSUED invoice (via InvoicesService under the platform system context). */
   private async createOrder(orgId: string, spec: { contactId: string; plan: { id: string; model: PlanModel; name: string }; kind: OrderKind; interval: BillingInterval | null; items: ItemSpec[]; meta: OrderMeta; licenseId?: string }): Promise<OrderResult> {
     const db = this.prisma.tenant(orgId);
-    const invoiced = spec.items.filter((i) => i.invoiced);
-    const total = sum(invoiced.map((i) => D(i.unitAmount).times(i.quantity)));
+    // Every item is billed on the order invoice: managed hosting (and extra users) is billed IN ADVANCE for the first
+    // period here, and the hosting RecurringInvoice starts one period later, so nothing is billed twice.
+    const total = sum(spec.items.map((i) => D(i.unitAmount).times(i.quantity)));
     if (!total.isPositive()) throw badRequest('NOTHING_TO_PAY', 'The order total must be greater than zero');
 
     const order = await db.$transaction(async (tx) => {
@@ -236,7 +235,7 @@ export class CheckoutService {
         {
           contactId: spec.contactId, currencyCode: 'USD', reference: order.number, shippingAmount: '0', issue: true,
           notes: `Order ${order.number}`,
-          lines: invoiced.map((i) => ({ description: i.quantity > 1 ? `${i.description} x ${i.quantity}` : i.description, quantity: String(i.quantity), unitPrice: D(i.unitAmount).toFixed(4), discountPercent: '0' })),
+          lines: spec.items.map((i) => ({ description: i.quantity > 1 ? `${i.description} x ${i.quantity}` : i.description, quantity: String(i.quantity), unitPrice: D(i.unitAmount).toFixed(4), discountPercent: '0' })),
         },
         { source: 'LICENSE_ORDER' },
       );
@@ -271,7 +270,7 @@ export class CheckoutService {
     if (!unitAmount) throw conflict('NOT_RENEWABLE', 'No renewal price is configured for this plan');
     const created = await this.createOrder(ctx.orgId, {
       contactId: license.contactId, plan: license.plan, kind: 'RENEWAL', interval: null, licenseId: license.id,
-      items: [{ kind: 'SUPPORT_RENEWAL', priceId: dbPrice?.id, description: `${license.plan.name} - updates and support renewal (12 months) for ${license.key}`, quantity: 1, unitAmount, invoiced: true }],
+      items: [{ kind: 'SUPPORT_RENEWAL', priceId: dbPrice?.id, description: `${license.plan.name} - updates and support renewal (12 months) for ${license.key}`, quantity: 1, unitAmount }],
       meta: { notes: `Renewal of ${license.key}` },
     });
     return { orderNumber: created.orderNumber, invoiceNumber: created.invoiceNumber, payToken: created.payToken };

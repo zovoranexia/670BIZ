@@ -128,11 +128,12 @@ describe('pricing admin drives what is sold', () => {
     const input = { planKey: plan.key, interval: 'ANNUAL' as const, userCount: 45, addons: { [akey]: 3 } };
     const expected = estimate(input, await webCatalog());
     const co = await t.http.post('/api/public/orders').send(buyer(input)).expect(201);
-    // Invoiced now: setup + add-on; the hosting fee (and extra user blocks) is billed by the hosting subscription.
+    // Invoiced now: setup + add-ons + the FIRST hosting period (billed in advance); the hosting subscription's own invoice starts one period later.
     assert.equal(expected.oneTimeCents, 40_000 + 3 * 8_025);
-    assert.deepEqual(await invoiceTotal(co.body.orderNumber), { order: (expected.oneTimeCents / 100).toFixed(2), invoice: (expected.oneTimeCents / 100).toFixed(2) });
     // 45 users, 10 included: 35 extra = 2 blocks of 25 at 20% of the monthly 60.00 x 10 months = 120.00 each, on top of 600.00.
     assert.equal(expected.recurringCents, 60_000 + 2 * 12_000);
+    assert.equal(expected.dueNowCents, expected.oneTimeCents + expected.recurringCents);
+    assert.deepEqual(await invoiceTotal(co.body.orderNumber), { order: (expected.dueNowCents / 100).toFixed(2), invoice: (expected.dueNowCents / 100).toFixed(2) });
 
     const q = await t.http.post('/api/public/quote-requests').send(buyer(input)).expect(201);
     const row = await t.prisma.b2BQuoteRequest.findFirstOrThrow({ where: { number: q.body.reference } });

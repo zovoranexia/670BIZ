@@ -163,7 +163,7 @@ export class ProvisioningService implements OnModuleInit {
 
     const startDate = toDate(todayStr());
     const frequency = interval === 'MONTHLY' ? 'MONTHLY' : 'YEARLY';
-    const firstRun = nextRun(startDate, frequency, 1); // the setup invoice covers day one; hosting bills one period later
+    const firstRun = nextRun(startDate, frequency, 1); // the order invoice already billed the first hosting period in advance; the recurring invoice starts one period later
     const subNumber = await this.numbering.next(tx as never, orgId, 'HOSTING');
 
     const recurring = await tx.recurringInvoice.create({

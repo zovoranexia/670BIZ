@@ -202,7 +202,7 @@ export function CheckoutForm({ planKey, interval }: { planKey: string; interval:
             </ul>
 
             <dl className="mt-4 space-y-2 rounded-xl bg-surface-sunken p-4 text-sm">
-              <div className="flex justify-between"><dt className="font-medium">{te('dueUpFront')}</dt><dd className="tabular text-base font-extrabold text-brand-primary">{formatCents(result.oneTimeCents)}</dd></div>
+              <div className="flex justify-between"><dt className="font-medium">{te('dueUpFront')}</dt><dd className="tabular text-base font-extrabold text-brand-primary">{formatCents(result.dueNowCents)}</dd></div>
               {result.recurringCents > 0 ? (
                 <div className="flex justify-between"><dt className="text-muted-foreground">{interval === 'MONTHLY' ? te('recurringMonthly') : te('recurringAnnual')}</dt><dd className="tabular font-semibold">{formatCents(result.recurringCents)}</dd></div>
               ) : null}
