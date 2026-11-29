@@ -76,8 +76,8 @@ bagian 4.2):
 |---|---|---|
 | Perpetual Standard | 1.490 sekali bayar; perpanjangan 299/tahun | Kode sumber, white-label, pengguna tak terbatas, 1 instalasi produksi |
 | Perpetual Enterprise | 2.990 sekali bayar; perpanjangan 599/tahun | Standard + REST API v2, webhook keluar, dukungan prioritas tahun pertama, 2 instalasi |
-| Managed Business | Setup 990; hosting 149/bulan atau 1.490/tahun | Kustomisasi merek, migrasi data, integrasi gateway lokal, pelatihan, VPS terkelola, backup harian |
-| Managed Enterprise | Setup 2.490; hosting 349/bulan atau 3.490/tahun | Business + sumber daya khusus, SLA prioritas, onboarding diperluas, API dan webhook |
+| Managed Business | Setup 490; hosting 149/bulan atau 1.490/tahun | Kustomisasi merek, migrasi data, integrasi gateway lokal, pelatihan, VPS terkelola, backup harian |
+| Managed Enterprise | Setup 1.490; hosting 349/bulan atau 3.490/tahun | Business + sumber daya khusus, SLA prioritas, onboarding diperluas, API dan webhook |
 
 Tambahan (add-on) yang tersedia: instalasi produksi tambahan, migrasi data, integrasi gateway pembayaran lokal,
 pelatihan staf per hari, paket kustomisasi merek, dan peningkatan dukungan prioritas.
