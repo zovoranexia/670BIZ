@@ -193,6 +193,8 @@ services:
         NEXT_PUBLIC_API_URL: ${API_URL}
         NEXT_PUBLIC_DEFAULT_LOCALE: ${DEFAULT_LOCALE:-en}
         NEXT_PUBLIC_DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Asia/Dili}
+        # Main website only: the separate public-demo deployment, e.g. https://demo.670biz.tl (see .env.example).
+        NEXT_PUBLIC_DEMO_URL: ${DEMO_URL:-}
     <<: [*restart, *logging]
     environment:
       NODE_ENV: production

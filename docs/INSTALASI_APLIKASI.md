@@ -320,6 +320,7 @@ Berkas `.env.example` mendokumentasikan setiap variabel. Compose meneruskannya k
 | `LICENSE_SIGNING_SECRET` | 32+ karakter | Menandatangani kunci lisensi dan token bayar. **Mengubahnya membatalkan kunci yang sudah terbit** |
 | `COOKIE_SECURE` | `true` di produksi | Cookie penyegar hanya lewat HTTPS. Pada HTTP biasa Anda tidak bisa tetap masuk |
 | `PUBLIC_DEMO_ENABLED` | `false` (produksi) | Menyalakan demo publik baca-saja (tombol *Try demo*). Hanya untuk instalasi demo terpisah; lihat bagian demo publik di bawah |
+| `DEMO_URL` | kosong, atau `https://demo.domainanda.com` | Hanya di instalasi **utama**: alamat instalasi demo terpisah. Tombol *Try demo* menjadi tautan ke sana. Tertanam saat build: ubah lalu `docker compose build web` |
 | `COOKIE_DOMAIN` | kosong | Biarkan kosong (cookie khusus host). Isi `.domain` hanya bila web dan API berada di subdomain bersaudara dan Anda paham akibatnya |
 
 ### 5.4 Email
@@ -378,6 +379,29 @@ Calon pelanggan bisa mencoba lebih dulu lewat tombol **Try demo** di website. Me
   di produksi.
 - Karena demo baca-saja, datanya tidak berubah dan tidak perlu direset berkala. Untuk memperbarui tanggal contoh,
   buat ulang database demo.
+
+#### Menghubungkan website utama ke instalasi demo terpisah
+
+Website utama (`domainanda.com`) dan demo (`demo.domainanda.com`) adalah dua instalasi dengan database masing-masing.
+Tombol *Try demo* di website utama mengarah ke demo lewat `DEMO_URL`:
+
+| | Instalasi utama (produksi) | Instalasi demo |
+|---|---|---|
+| `DOMAIN` | `domainanda.com` | `demo.domainanda.com` |
+| `APP_URL`, `API_URL` | `https://domainanda.com` | `https://demo.domainanda.com` |
+| `PUBLIC_DEMO_ENABLED` | `false` | `true` |
+| `DEMO_URL` | `https://demo.domainanda.com` | kosong |
+| `SEED_DEFAULT_PASSWORD` | kata sandi admin produksi | kata sandi **lain** yang kuat |
+
+1. Pasang instalasi demo seperti instalasi biasa (bagian 4), dengan `.env` kolom kanan. Isi data demo dengan
+   `docker compose --profile bootstrap run --rm -e SEED_DEMO_DATA=true bootstrap` (layanan `bootstrap` bawaannya
+   memaksa `SEED_DEMO_DATA=false`).
+2. Pastikan tombol *Try demo* sudah muncul di `https://demo.domainanda.com` dan berfungsi.
+3. Di instalasi utama, isi `DEMO_URL`, lalu `docker compose build web && docker compose up -d --no-build web`.
+
+Tombol di website utama lalu membuka `https://demo.domainanda.com/<bahasa>?demo=1`, dan instalasi demo langsung
+memasukkan pengunjung ke perusahaan contoh tanpa klik kedua. Parameter `?demo=1` hanya berlaku bila
+`PUBLIC_DEMO_ENABLED=true` di instalasi itu; di instalasi lain diabaikan.
 
 ## 6. Konfigurasi setelah masuk pertama kali
 

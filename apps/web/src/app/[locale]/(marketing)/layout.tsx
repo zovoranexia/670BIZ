@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BackToTop } from '@/components/layout/back-to-top';
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
+import { DemoAutoStart } from '@/components/marketing/try-demo-button';
 
 export default async function MarketingLayout({
   children,
@@ -26,6 +27,7 @@ export default async function MarketingLayout({
       <main id="main">{children}</main>
       <Footer />
       <BackToTop />
+      <DemoAutoStart />
     </>
   );
 }
